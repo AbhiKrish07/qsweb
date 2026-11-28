@@ -46,15 +46,17 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
         className={`product-visual visual-custom-image ${compact ? "compact" : ""}`}
         style={{
           width: "100%",
-          height: compact ? "220px" : "320px",
-          borderRadius: "16px",
+          height: compact ? "230px" : "320px",
+          borderRadius: "14px",
           overflow: "hidden",
           background: "var(--card)",
           position: "relative",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          border: "1px solid var(--line)",
+          border: "1px solid rgba(255,255,255,0.08)",
+          margin: "14px 0 16px",
+          boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
         }}
         aria-hidden="true"
       >
@@ -74,7 +76,7 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
           style={{
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 40%)",
+            background: "linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 40%)",
             pointerEvents: "none",
           }}
         />
@@ -181,49 +183,49 @@ function ProductCard({ product, featured = false }: { product: Product; featured
   return (
     <div className={`product-card ${featured ? "featured" : ""}`}>
       <div className="card-meta">
-        <span>
+        <span className="card-meta-category">
           {product.index} — {getCategoryLabel(product.category)}
         </span>
         <span className={`status status-${product.color}`}>{product.status}</span>
       </div>
 
-      <Link href={projectHref}>
+      <Link href={projectHref} className="product-visual-link">
         <ProductVisual product={product} compact={!featured} />
       </Link>
 
       <div className="card-copy">
-        <div>
-          <Link href={projectHref}>
-            <h3>{product.name}</h3>
+        <div className="card-title-row">
+          <Link href={projectHref} className="product-title-link">
+            <h3 className="product-card-title">{product.name}</h3>
           </Link>
-          <p>{product.oneLiner}</p>
+          <Link href={projectHref} className="circle-arrow" aria-label={`Open ${product.name}`}>
+            <MoveUpRight size={15} />
+          </Link>
         </div>
-        <Link href={projectHref} className="circle-arrow" aria-label={`Open ${product.name}`}>
-          <MoveUpRight size={16} />
-        </Link>
+        <p className="product-card-desc">{product.oneLiner}</p>
       </div>
 
       <div className="card-tags">
         {product.tags.map((tag) => (
-          <span key={tag}>{tag}</span>
+          <span key={tag} className="product-tag">{tag}</span>
         ))}
       </div>
 
       <div className="project-card-interactive-links">
         <Link href={projectHref} className="project-quick-link" title="Open Interactive App & Demo">
-          <Globe size={12} />
+          <Globe size={13} />
           <span>Interactive App</span>
         </Link>
         <a href={codeHref} target="_blank" rel="noreferrer" className="project-quick-link" title="View Source Code on GitHub">
-          <Github size={12} />
+          <Github size={13} />
           <span>Source Code</span>
         </a>
         <Link href={rationaleHref} className="project-quick-link" title="Read Architectural Rationale">
-          <FileCode size={12} />
+          <FileCode size={13} />
           <span>Why Needed</span>
         </Link>
         <Link href={specsHref} className="project-quick-link" title="View System Architecture & Specs">
-          <Layers size={12} />
+          <Layers size={13} />
           <span>System Specs</span>
         </Link>
       </div>
