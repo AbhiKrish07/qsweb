@@ -24,6 +24,17 @@ import ServicePage from "./pages/ServicePage";
 import CommandPalette from "./components/CommandPalette";
 import ContactModal from "./components/ContactModal";
 import GooeyNav, { GooeyNavItem } from "./components/GooeyNav";
+import Dock, { DockItemData } from "./components/Dock";
+import {
+  Sparkles,
+  Layers,
+  Eye,
+  BookOpen,
+  Cpu,
+  ShieldCheck,
+  FolderGit2,
+  Mail,
+} from "lucide-react";
 import { isSoundEnabled, toggleSound, playClick } from "./lib/sound";
 
 function ScrollToTop() {
@@ -822,7 +833,7 @@ function Footer({ onOpenContact }: { onOpenContact: () => void }) {
 }
 
 function AppShell() {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [dark, setDark] = useState<boolean>(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("quiet-studio-theme");
@@ -987,6 +998,232 @@ function AppShell() {
 
   const isAgencyHome = studioMode === "agent" && location === "/";
 
+  const dockItems: DockItemData[] = useMemo(() => {
+    return [
+      {
+        icon: <Sparkles size={20} color={studioMode === "agent" ? "#ff5a1f" : "currentColor"} />,
+        label: "Agency Studio",
+        active: studioMode === "agent",
+        onClick: () => {
+          playClick();
+          handleStudioModeChange("agent");
+          if (location !== "/") setLocation("/");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        menu: [
+          {
+            label: "About Quiet Studio",
+            onClick: () => {
+              handleStudioModeChange("agent");
+              setLocation("/#agence");
+            },
+          },
+          {
+            label: "Core Services",
+            onClick: () => {
+              handleStudioModeChange("agent");
+              setLocation("/#expertises");
+            },
+          },
+          {
+            label: "Selected Work (08 Cases)",
+            onClick: () => {
+              handleStudioModeChange("agent");
+              setLocation("/#realisations");
+            },
+          },
+          {
+            label: "Creative OS",
+            onClick: () => {
+              handleStudioModeChange("agent");
+              setLocation("/#workspace");
+            },
+          },
+          {
+            label: "Transparent Pricing",
+            onClick: () => {
+              handleStudioModeChange("agent");
+              setLocation("/#pricing");
+            },
+          },
+          {
+            label: "FAQ",
+            onClick: () => {
+              handleStudioModeChange("agent");
+              setLocation("/#faq");
+            },
+          },
+        ],
+      },
+      {
+        icon: <Layers size={20} color={studioMode === "human" ? "#ff5a1f" : "currentColor"} />,
+        label: "Products Mode",
+        active: studioMode === "human",
+        onClick: () => {
+          playClick();
+          handleStudioModeChange("human");
+          if (location !== "/") setLocation("/");
+          setTimeout(() => {
+            const el = document.getElementById("apps");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          }, 100);
+        },
+        menu: [
+          {
+            label: "Things in Motion (#apps)",
+            onClick: () => {
+              handleStudioModeChange("human");
+              setLocation("/#apps");
+            },
+          },
+          {
+            label: "System Models & Runtimes",
+            onClick: () => setLocation("/models"),
+          },
+          {
+            label: "Research & Systems",
+            onClick: () => setLocation("/research"),
+          },
+        ],
+      },
+      { separator: true },
+      {
+        icon: <Eye size={19} />,
+        label: "Capture",
+        active: location === "/products/capture",
+        onClick: () => {
+          playClick();
+          setLocation("/products/capture");
+        },
+        menu: [
+          {
+            label: "View Capture System Rationale",
+            onClick: () => setLocation("/products/capture"),
+          },
+          {
+            label: "Open Live Web App ↗",
+            onClick: () => window.open("https://capture-beta-two.vercel.app", "_blank"),
+          },
+          {
+            label: "GitHub Source (capturerecursion) ↗",
+            onClick: () => window.open("https://github.com/AbhiKrish07/capturerecursion", "_blank"),
+          },
+        ],
+      },
+      {
+        icon: <BookOpen size={19} />,
+        label: "LearnLoop",
+        active: location === "/products/learnloop",
+        onClick: () => {
+          playClick();
+          setLocation("/products/learnloop");
+        },
+        menu: [
+          {
+            label: "View LearnLoop Architecture",
+            onClick: () => setLocation("/products/learnloop"),
+          },
+          {
+            label: "Open Live Web App ↗",
+            onClick: () => window.open("https://learnloop-qs.vercel.app", "_blank"),
+          },
+          {
+            label: "GitHub Source (learnloop) ↗",
+            onClick: () => window.open("https://github.com/AbhiKrish07/learnloop", "_blank"),
+          },
+        ],
+      },
+      {
+        icon: <Cpu size={19} />,
+        label: "Zen AI",
+        active: location === "/products/zen-ai",
+        onClick: () => {
+          playClick();
+          setLocation("/products/zen-ai");
+        },
+        menu: [
+          {
+            label: "View Zen AI Specs",
+            onClick: () => setLocation("/products/zen-ai"),
+          },
+          {
+            label: "GitHub Source (zen-ai) ↗",
+            onClick: () => window.open("https://github.com/AbhiKrish07/zen-ai", "_blank"),
+          },
+        ],
+      },
+      {
+        icon: <ShieldCheck size={19} />,
+        label: "Q-UPI Quantum",
+        active: location === "/products/quantum",
+        onClick: () => {
+          playClick();
+          setLocation("/products/quantum");
+        },
+        menu: [
+          {
+            label: "View IBM Quantum Telemetry",
+            onClick: () => setLocation("/products/quantum"),
+          },
+          {
+            label: "Open Live Demo ↗",
+            onClick: () => window.open("https://ibmquant.vercel.app", "_blank"),
+          },
+          {
+            label: "GitHub Source (IBMQUANT) ↗",
+            onClick: () => window.open("https://github.com/AbhiKrish07/IBMQUANT", "_blank"),
+          },
+        ],
+      },
+      {
+        icon: <FolderGit2 size={19} />,
+        label: "More Projects",
+        active: ["/products/sctm", "/products/blitz-v5", "/products/campus-quicksplit", "/products/autonav-fsd"].includes(location),
+        menu: [
+          {
+            label: "SCTM — Tensor Memory Logic",
+            onClick: () => setLocation("/products/sctm"),
+          },
+          {
+            label: "Blitz V5 — Autonomous Agent OS",
+            onClick: () => setLocation("/products/blitz-v5"),
+          },
+          {
+            label: "Campus QuickSplit — FinTech GDG",
+            onClick: () => setLocation("/products/campus-quicksplit"),
+          },
+          {
+            label: "AutoNav FSD — Sensor Safety Net",
+            onClick: () => setLocation("/products/autonav-fsd"),
+          },
+          { separator: true },
+          {
+            label: "All Repositories (@AbhiKrish07) ↗",
+            onClick: () => window.open("https://github.com/AbhiKrish07", "_blank"),
+          },
+        ],
+      },
+      { separator: true },
+      {
+        icon: <Search size={18} />,
+        label: "Search (⌘K)",
+        onClick: () => {
+          playClick();
+          setCommandOpen(true);
+        },
+      },
+      {
+        icon: <Mail size={18} />,
+        label: "Book Sprint",
+        badge: "Open",
+        onClick: () => {
+          playClick();
+          setContactOpen(true);
+        },
+      },
+    ];
+  }, [studioMode, location]);
+
   return (
     <div className={`app-shell ${isAgencyHome ? "agency-shell" : ""}`}>
       <ScrollToTop />
@@ -1045,6 +1282,33 @@ function AppShell() {
 
       <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+
+      {/* Floating Bottom Quick-Travel Dock (React Bits Component) */}
+      <div
+        className="quiet-dock-portal"
+        style={{
+          position: "fixed",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "92px",
+          pointerEvents: "none",
+          zIndex: 9995,
+        }}
+      >
+        <Dock
+          items={dockItems}
+          position="bottom"
+          theme={dark ? "dark" : "light"}
+          baseItemSize={44}
+          magnification={64}
+          panelHeight={60}
+          gap={8}
+          distance={180}
+          accentColor="#ff5a1f"
+          badgeColor="#ff5a1f"
+        />
+      </div>
 
       <Toaster theme={dark ? "dark" : "light"} position="bottom-right" toastOptions={{ className: "q-toast" }} />
     </div>

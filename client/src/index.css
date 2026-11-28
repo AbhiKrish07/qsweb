@@ -7966,6 +7966,10 @@ main.vx--allegee,
    ========================================================================== */
 
 /* Realisations showcase cards spacing and baseline alignment */
+body {
+  padding-bottom: 76px;
+}
+
 .qr {
   display: flex !important;
   flex-direction: column !important;

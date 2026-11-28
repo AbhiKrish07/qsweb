@@ -33,6 +33,7 @@ import Strands from "@/components/Strands";
 import HalftoneReveal from "@/components/HalftoneReveal";
 import TextLoop from "@/components/TextLoop";
 import AgencySection from "@/components/AgencySection";
+import CardSwap, { CardSwapItem } from "@/components/CardSwap";
 import { BLOG_POSTS } from "@/pages/Notes";
 
 if (typeof window !== "undefined") {
@@ -519,6 +520,22 @@ export default function Home({
     [activeCategory, query]
   );
 
+  const cardSwapItems: CardSwapItem[] = useMemo(() => {
+    return displayProducts.map((p) => ({
+      title: p.name,
+      image: p.image,
+      category: getCategoryLabel(p.category),
+      oneLiner: p.oneLiner,
+      slug: p.slug,
+      alt: p.name,
+      icon: (
+        <span style={{ color: "var(--orange, #ff5a1f)", display: "flex", alignItems: "center" }}>
+          {p.category === "flagship" ? <Globe size={13} /> : p.category === "open-source" ? <Github size={13} /> : <Layers size={13} />}
+        </span>
+      ),
+    }));
+  }, [displayProducts]);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -964,6 +981,101 @@ export default function Home({
                   <ArrowRight size={14} className="tab-arrow" />
                 </button>
               ))}
+            </div>
+
+            {/* Interactive 3D Stacked Card Deck (React Bits CardSwap Component) */}
+            <div
+              className="card-swap-deck-stage"
+              style={{
+                position: "relative",
+                width: "100%",
+                minHeight: "440px",
+                marginTop: "32px",
+                marginBottom: "32px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255, 90, 31, 0.12) 0%, transparent 70%), linear-gradient(180deg, rgba(24, 22, 30, 0.75) 0%, rgba(14, 13, 18, 0.95) 100%)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                borderRadius: "22px",
+                padding: "28px 20px 24px",
+                overflow: "hidden",
+                boxShadow: "0 28px 70px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08)",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  width: "100%",
+                  maxWidth: "880px",
+                  marginBottom: "20px",
+                  flexWrap: "wrap",
+                  gap: "12px",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <span
+                    style={{
+                      width: "8px",
+                      height: "8px",
+                      borderRadius: "50%",
+                      background: "var(--orange, #ff5a1f)",
+                      boxShadow: "0 0 10px rgba(255, 90, 31, 0.7)",
+                    }}
+                  />
+                  <span
+                    style={{
+                      font: "700 11px/1 'DM Mono', monospace",
+                      color: "var(--orange, #ff5a1f)",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    Interactive 3D Deck • React Bits
+                  </span>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                  <span
+                    style={{
+                      font: "500 11px/1 'DM Mono', monospace",
+                      color: "rgba(255,255,255,0.5)",
+                      letterSpacing: "0.03em",
+                    }}
+                  >
+                    Drag or click front card to fling &amp; swap
+                  </span>
+                </div>
+              </div>
+
+              <div style={{ width: "100%", height: "350px", position: "relative" }}>
+                <CardSwap
+                  items={cardSwapItems}
+                  width={460}
+                  height={300}
+                  cardDistance={58}
+                  verticalDistance={50}
+                  depth={85}
+                  skewAmount={5}
+                  visibleCards={4}
+                  delay={3600}
+                  autoplay={true}
+                  pauseOnHover={true}
+                  draggable={true}
+                  speed={1}
+                  bounce={0.35}
+                  parallax={0.5}
+                  hoverSpread={0.14}
+                  dim={0.52}
+                  cardRadius={18}
+                  theme="dark"
+                  onCardClick={() => {
+                    playClick();
+                  }}
+                />
+              </div>
             </div>
 
             <div className="product-grid" style={{ marginTop: "28px" }}>
