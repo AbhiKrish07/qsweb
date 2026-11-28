@@ -599,7 +599,7 @@
 
 .products-section { background:var(--background); padding: 6vw 9.2vw; }
 .section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; }
-.section-heading h2 { font:700 clamp(2.8rem, 5.5vw, 5.5rem)/1.02 "Cabinet Grotesk", "Space Grotesk", sans-serif; letter-spacing:-0.04em; text-transform:uppercase; margin:20px 0 0; }
+.section-heading h2 { font:700 clamp(3.6rem, 7vw, 8.5rem)/.82 "Space Grotesk", sans-serif; letter-spacing:-.09em; text-transform:uppercase; margin:34px 0 0; }
 .heading-note { max-width: 240px; margin: 0 0 5px; color: var(--muted-ink); font-size: 13px; line-height: 1.5; }
 .category-tabs { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top: 3.5vw; }
 .category-tab { display:flex; align-items:center; gap:12px; border:0; background:transparent; color:var(--muted-ink); padding:18px 20px; text-align:left; font:500 11px/1.3 "DM Mono",monospace; text-transform:uppercase; letter-spacing:0.04em; transition:color .2s ease, background .2s ease; cursor:pointer; position:relative; }

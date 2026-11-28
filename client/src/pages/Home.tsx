@@ -47,17 +47,17 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
         className={`product-visual visual-custom-image ${compact ? "compact" : ""}`}
         style={{
           width: "100%",
-          height: compact ? "230px" : "320px",
-          borderRadius: "14px",
+          aspectRatio: "16 / 10",
+          borderRadius: "12px",
           overflow: "hidden",
-          background: "var(--card)",
+          background: "#0d0e12",
           position: "relative",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          border: "1px solid rgba(255,255,255,0.08)",
+          border: "1px solid rgba(255,255,255,0.1)",
           margin: "14px 0 16px",
-          boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
+          boxShadow: "0 10px 28px rgba(0,0,0,0.45)",
         }}
         aria-hidden="true"
       >
@@ -68,18 +68,11 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
             width: "100%",
             height: "100%",
             objectFit: "cover",
+            objectPosition: "top center",
             display: "block",
             transition: "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
           loading="lazy"
-        />
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: "linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 40%)",
-            pointerEvents: "none",
-          }}
         />
       </div>
     );
@@ -165,19 +158,15 @@ function ProductCard({ product, featured = false }: { product: Product; featured
   
   // Distinct rationale/essay link per product
   const rationaleHref =
-    product.slug === "zen-ai"
-      ? "/blog/ai-as-a-proactive-life-partner"
-      : product.slug === "learnloop"
+    product.slug === "learnloop"
       ? "/blog/why-vertical-models-beat-general-ai"
       : product.slug === "sctm"
-      ? "/research/interface-as-reflex"
+      ? "/research/sctm-memory-architecture"
       : "/thesis";
 
   // Distinct system/specs link per product
   const specsHref =
-    product.slug === "zen-ai"
-      ? "/system"
-      : product.slug === "learnloop"
+    product.slug === "learnloop"
       ? "/templates"
       : "/research";
 
@@ -221,10 +210,24 @@ function ProductCard({ product, featured = false }: { product: Product; featured
           <Github size={13} />
           <span>Source Code</span>
         </a>
-        <Link href={rationaleHref} className="project-quick-link" title="Read Architectural Rationale">
-          <FileCode size={13} />
-          <span>Why Needed</span>
-        </Link>
+        {product.paperUrl ? (
+          <a
+            href={product.paperUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="project-quick-link"
+            style={{ color: "var(--orange)", fontWeight: 600 }}
+            title="Read Published Paper on Zenodo (DOI: 10.5281/zenodo.24623646)"
+          >
+            <Sparkles size={13} />
+            <span>Zenodo Paper (DOI) ↗</span>
+          </a>
+        ) : (
+          <Link href={rationaleHref} className="project-quick-link" title="Read Architectural Rationale">
+            <FileCode size={13} />
+            <span>Why Needed</span>
+          </Link>
+        )}
         <Link href={specsHref} className="project-quick-link" title="View System Architecture & Specs">
           <Layers size={13} />
           <span>System Specs</span>
@@ -949,7 +952,7 @@ export default function Home({
                   <em>motion.</em>
                 </h2>
                 <p className="section-description" style={{ marginTop: "12px", color: "var(--muted-ink)", maxWidth: "520px" }}>
-                  All 8 production applications, research engines, and open-core systems built for zero friction, complete privacy, and continuous flow.
+                  All 6 production applications, research engines, and open-core systems built for zero friction, complete privacy, and continuous flow.
                 </p>
               </div>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
@@ -983,99 +986,42 @@ export default function Home({
               ))}
             </div>
 
-            {/* Interactive 3D Stacked Card Deck (React Bits CardSwap Component) */}
+            {/* Seamless 3D Stacked Card Deck (React Bits CardSwap) - Native Canvas, No AI Container */}
             <div
-              className="card-swap-deck-stage"
               style={{
-                position: "relative",
                 width: "100%",
-                minHeight: "440px",
-                marginTop: "32px",
-                marginBottom: "32px",
+                height: "360px",
+                position: "relative",
+                margin: "24px 0 36px",
                 display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
                 justifyContent: "center",
-                background: "radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255, 90, 31, 0.12) 0%, transparent 70%), linear-gradient(180deg, rgba(24, 22, 30, 0.75) 0%, rgba(14, 13, 18, 0.95) 100%)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-                borderRadius: "22px",
-                padding: "28px 20px 24px",
-                overflow: "hidden",
-                boxShadow: "0 28px 70px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08)",
+                alignItems: "center",
               }}
             >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  width: "100%",
-                  maxWidth: "880px",
-                  marginBottom: "20px",
-                  flexWrap: "wrap",
-                  gap: "12px",
+              <CardSwap
+                items={cardSwapItems}
+                width={480}
+                height={320}
+                cardDistance={60}
+                verticalDistance={52}
+                depth={90}
+                skewAmount={5}
+                visibleCards={4}
+                delay={3800}
+                autoplay={true}
+                pauseOnHover={true}
+                draggable={true}
+                speed={1}
+                bounce={0.35}
+                parallax={0.5}
+                hoverSpread={0.14}
+                dim={0.52}
+                cardRadius={16}
+                theme="dark"
+                onCardClick={() => {
+                  playClick();
                 }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                  <span
-                    style={{
-                      width: "8px",
-                      height: "8px",
-                      borderRadius: "50%",
-                      background: "var(--orange, #ff5a1f)",
-                      boxShadow: "0 0 10px rgba(255, 90, 31, 0.7)",
-                    }}
-                  />
-                  <span
-                    style={{
-                      font: "700 11px/1 'DM Mono', monospace",
-                      color: "var(--orange, #ff5a1f)",
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    Interactive 3D Deck • React Bits
-                  </span>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-                  <span
-                    style={{
-                      font: "500 11px/1 'DM Mono', monospace",
-                      color: "rgba(255,255,255,0.5)",
-                      letterSpacing: "0.03em",
-                    }}
-                  >
-                    Drag or click front card to fling &amp; swap
-                  </span>
-                </div>
-              </div>
-
-              <div style={{ width: "100%", height: "350px", position: "relative" }}>
-                <CardSwap
-                  items={cardSwapItems}
-                  width={460}
-                  height={300}
-                  cardDistance={58}
-                  verticalDistance={50}
-                  depth={85}
-                  skewAmount={5}
-                  visibleCards={4}
-                  delay={3600}
-                  autoplay={true}
-                  pauseOnHover={true}
-                  draggable={true}
-                  speed={1}
-                  bounce={0.35}
-                  parallax={0.5}
-                  hoverSpread={0.14}
-                  dim={0.52}
-                  cardRadius={18}
-                  theme="dark"
-                  onCardClick={() => {
-                    playClick();
-                  }}
-                />
-              </div>
+              />
             </div>
 
             <div className="product-grid" style={{ marginTop: "28px" }}>
@@ -1150,7 +1096,7 @@ export default function Home({
                   <em>foundations.</em>
                 </h2>
                 <p className="section-description">
-                  Peer-reviewed whitepapers on Sparse Confident Tensor Memory and discrete authority gating.
+                  Peer-reviewed whitepapers and open-access published research on Sparse Confident Tensor Memory and discrete authority gating.
                 </p>
               </div>
               <Link href="/research" className="outline-button">
@@ -1158,8 +1104,52 @@ export default function Home({
               </Link>
             </div>
 
-            <div className="research-preview-card" style={{ marginTop: "4vw" }}>
-              <div className="research-preview-index">04 / GATING</div>
+            {/* Published SCTM Research Paper (Zenodo Record 24623646) */}
+            <div className="research-preview-card" style={{ marginTop: "4vw", borderColor: "rgba(255, 90, 31, 0.35)", background: "radial-gradient(ellipse 70% 50% at 90% 50%, rgba(255, 90, 31, 0.12) 0%, transparent 70%), var(--card)" }}>
+              <div className="research-preview-index" style={{ color: "var(--orange)" }}>01 / SCTM</div>
+              <div className="research-preview-copy">
+                <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap", marginBottom: "8px" }}>
+                  <span className="meta-label" style={{ color: "var(--orange)", fontWeight: 700 }}>
+                    PUBLISHED RESEARCH PAPER • ZENODO
+                  </span>
+                  <span style={{ font: "500 10px 'DM Mono', monospace", color: "var(--muted-ink)", border: "1px solid var(--line)", padding: "2px 8px", borderRadius: "4px" }}>
+                    DOI: 10.5281/zenodo.24623646
+                  </span>
+                </div>
+                <h3>Sparse Confident Tensor Memory (SCTM): Solving Retrieval Drift in Autonomous AI</h3>
+                <p>
+                  A mathematical formulation for attention gating that suppresses distractor tokens prior to key-value cache commitment. Eliminates retrieval drift and attention degradation in multi-turn agent systems.
+                </p>
+                <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", marginTop: "18px" }}>
+                  <a
+                    href="https://zenodo.org/records/24623646"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="primary-button"
+                    style={{ padding: "10px 18px", fontSize: "11px", display: "inline-flex", alignItems: "center", gap: "8px" }}
+                  >
+                    <span>Read Zenodo Publication (DOI)</span> <ArrowUpRight size={13} />
+                  </a>
+                  <Link
+                    href="/research/sctm-memory-architecture"
+                    className="outline-button"
+                    style={{ padding: "10px 18px", fontSize: "11px", display: "inline-flex", alignItems: "center", gap: "8px" }}
+                  >
+                    <span>Architecture Whitepaper &amp; Simulator</span> <ArrowRight size={13} />
+                  </Link>
+                </div>
+              </div>
+              <div className="research-preview-art">
+                <div className="research-orbit" />
+                <div className="research-orbit orbit-b" />
+                <span>
+                  SCTM<span>.</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="research-preview-card" style={{ marginTop: "24px" }}>
+              <div className="research-preview-index">02 / GATING</div>
               <div className="research-preview-copy">
                 <span className="meta-label">ZERO-TRUST SYSTEMS WHITEPAPER</span>
                 <h3>Discrete Authority Gating for Proactive Agents</h3>

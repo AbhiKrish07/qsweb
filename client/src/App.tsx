@@ -89,9 +89,9 @@ const MEGA_MENUS = {
     allLink: { text: "All Selected Work", href: "/#realisations" },
     items: [
       {
-        title: "Zen AI Engine",
-        desc: "Local-first neural runtime with 0.2ms inference latency and zero telemetry.",
-        href: "/products/zen-ai",
+        title: "Capture Engine",
+        desc: "Thought, without the tax. Ambient context capture with zero friction.",
+        href: "/products/capture",
         shape: "sceau",
         color: "#ff5a1f",
       },
@@ -1023,7 +1023,7 @@ function AppShell() {
             },
           },
           {
-            label: "Selected Work (08 Cases)",
+            label: "Selected Work (06 Projects)",
             onClick: () => {
               handleStudioModeChange("agent");
               setLocation("/#realisations");
@@ -1132,20 +1132,28 @@ function AppShell() {
       },
       {
         icon: <Cpu size={19} />,
-        label: "Zen AI",
-        active: location === "/products/zen-ai",
+        label: "SCTM Research",
+        active: location === "/products/sctm",
         onClick: () => {
           playClick();
-          setLocation("/products/zen-ai");
+          setLocation("/products/sctm");
         },
         menu: [
           {
-            label: "View Zen AI Specs",
-            onClick: () => setLocation("/products/zen-ai"),
+            label: "Read Published Paper (Zenodo DOI) ↗",
+            onClick: () => window.open("https://zenodo.org/records/24623646", "_blank"),
           },
           {
-            label: "GitHub Source (zen-ai) ↗",
-            onClick: () => window.open("https://github.com/AbhiKrish07/zen-ai", "_blank"),
+            label: "Open Traffic Telemetry Simulator ↗",
+            onClick: () => window.open("https://sctm.vercel.app", "_blank"),
+          },
+          {
+            label: "View SCTM System Rationale",
+            onClick: () => setLocation("/products/sctm"),
+          },
+          {
+            label: "GitHub Source (SCTM) ↗",
+            onClick: () => window.open("https://github.com/AbhiKrish07/SCTM", "_blank"),
           },
         ],
       },
@@ -1175,16 +1183,8 @@ function AppShell() {
       {
         icon: <FolderGit2 size={19} />,
         label: "More Projects",
-        active: ["/products/sctm", "/products/blitz-v5", "/products/campus-quicksplit", "/products/autonav-fsd"].includes(location),
+        active: ["/products/campus-quicksplit", "/products/autonav-fsd"].includes(location),
         menu: [
-          {
-            label: "SCTM — Tensor Memory Logic",
-            onClick: () => setLocation("/products/sctm"),
-          },
-          {
-            label: "Blitz V5 — Autonomous Agent OS",
-            onClick: () => setLocation("/products/blitz-v5"),
-          },
           {
             label: "Campus QuickSplit — FinTech GDG",
             onClick: () => setLocation("/products/campus-quicksplit"),

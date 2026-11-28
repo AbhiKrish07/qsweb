@@ -15,6 +15,8 @@ export interface ResearchArticleData {
   callout?: string;
   tags: string[];
   flagship?: boolean;
+  zenodoUrl?: string;
+  doi?: string;
 }
 
 export const researchArticles: ResearchArticleData[] = [
@@ -22,14 +24,17 @@ export const researchArticles: ResearchArticleData[] = [
     slug: "sctm-memory-architecture",
     index: "01",
     title: "Sparse Confident Tensor Memory: Architecture Whitepaper.",
-    date: "18.09.26",
+    date: "Published 2026",
     readTime: "12 MIN READ",
     category: "AI Memory",
     flagship: true,
-    excerpt: "Current LLM context windows degrade severely under distractor noise. SCTM introduces isotropic whitening and discrete authority gating to maintain crisp memory traces over long sessions.",
-    tags: ["SCTM", "AI Memory", "PyTorch", "Isotropic Whitening", "Context Retrieval"],
+    zenodoUrl: "https://zenodo.org/records/24623646",
+    doi: "10.5281/zenodo.24623646",
+    excerpt: "Published research on Sparse Confident Tensor Memory (SCTM). Solves attention degradation and retrieval drift in autonomous AI through isotropic whitening and discrete authority gating.",
+    tags: ["SCTM", "Published Paper", "Zenodo DOI", "AI Memory", "PyTorch", "Isotropic Whitening"],
     callout: "The challenge of long-context LLMs is not expanding the window size—it is maintaining signal purity when 90% of the window is distractor noise.",
     content: [
+      "Published research paper on the Zenodo Open Science Repository: https://zenodo.org/records/24623646 (DOI: 10.5281/zenodo.24623646).",
       "Modern Large Language Models boast context windows exceeding 1 million tokens. However, empirical benchmarking reveals a fundamental flaw: attention mechanisms suffer from severe accuracy degradation when distractor noise or irrelevant conversational history fills the key-value cache.",
       "In standard Softmax attention, every token receives a non-zero weight. Over long sessions, low-signal tokens compound, causing 'attention pollution' and hallucinated retrievals.",
       "Quiet Studio introduces Sparse Confident Tensor Memory (SCTM). SCTM applies an isotropic whitening transformation over incoming token activations, centering the activation space and decorrelating dimensions.",
@@ -291,10 +296,15 @@ export function ResearchJournal() {
     <div className="research-page">
       {/* Flagship SCTM Research Header Banner */}
       <section className="sctm-flagship-banner">
-        <div className="section-marker">[ FLAGSHIP RESEARCH — QUIET STUDIO JOURNAL ]</div>
+        <div className="section-marker">[ FLAGSHIP RESEARCH — PUBLISHED ON ZENODO OPEN SCIENCE ]</div>
         <div className="flagship-layout">
           <div>
-            <span className="flagship-tag">{flagshipArticle.category}</span>
+            <div style={{ display: "flex", gap: "10px", alignItems: "center", marginBottom: "12px", flexWrap: "wrap" }}>
+              <span className="flagship-tag">{flagshipArticle.category}</span>
+              <span style={{ font: "600 10.5px/1 'DM Mono', monospace", color: "var(--orange)", border: "1px solid rgba(255, 90, 31, 0.4)", padding: "4px 8px", borderRadius: "4px" }}>
+                DOI: 10.5281/zenodo.24623646
+              </span>
+            </div>
             <h1>
               Sparse Confident<br />
               <em>Tensor Memory.</em>
@@ -303,11 +313,22 @@ export function ResearchJournal() {
             <div className="flagship-meta">
               <span>{flagshipArticle.date}</span>
               <span>{flagshipArticle.readTime}</span>
-              <span>PARADIGM SHIFT</span>
+              <span>ZENODO RECORD 24623646</span>
             </div>
-            <Link href={`/research/${flagshipArticle.slug}`} className="primary-button" style={{ marginTop: "24px" }}>
-              Read Full Whitepaper <ArrowUpRight size={14} />
-            </Link>
+            <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "24px" }}>
+              <a
+                href="https://zenodo.org/records/24623646"
+                target="_blank"
+                rel="noreferrer"
+                className="primary-button"
+                style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
+              >
+                <span>Read on Zenodo ↗</span> <ArrowUpRight size={14} />
+              </a>
+              <Link href={`/research/${flagshipArticle.slug}`} className="outline-button" style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <span>Architecture Whitepaper</span> <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
           <div className="flagship-art-box">
             <div className="flagship-sphere" />

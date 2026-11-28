@@ -93,35 +93,32 @@ memory.insert(clean_kv)`,
     appUrl: "/research",
   },
   {
-    id: "zen-kernel-v1",
-    name: "Zen OS Local Runtime",
-    tagline: "Ultra-compact Apple Silicon and Linux edge NPU kernel with zero telemetry.",
+    id: "capture-runtime-v1",
+    name: "Capture Context Engine",
+    tagline: "Ultra-compact local-first ambient memory and screen context synthesis runtime.",
     category: "Local Runtime",
-    latency: "0.2ms",
-    contextWindow: "16,000 Tokens",
+    latency: "3.2s",
+    contextWindow: "128,000 Tokens",
     precision: "100% Deterministic",
-    parameters: "450M Edge Core",
-    architecture: "Quantized Rust Core Engine",
-    license: "MIT",
-    description: "The core engine powering Zen AI. Engineered entirely in Rust, it executes compiled quantization weights directly on edge hardware with zero background analytics, zero cloud latency, and complete cryptographic privacy.",
-    useCase: "Offline local-first assistants, personal data processing, embedded hardware control.",
+    parameters: "Edge Context Core",
+    architecture: "Local Vector Context Engine",
+    license: "Proprietary Core",
+    description: "The core engine powering Capture. Engineered for instant screen intent synthesis and local vector indexing with zero network round trips and zero background telemetry.",
+    useCase: "Ambient screen context capture, local intent parsing, private searchable intelligence.",
     specs: [
-      { label: "Language", value: "Pure Rust 2024" },
+      { label: "Runtime", value: "Local TypeScript / Rust" },
       { label: "Telemetry", value: "Strict Zero" },
-      { label: "RAM Footprint", value: "< 240 MB" },
-      { label: "Platform", value: "macOS / Linux" },
+      { label: "RAM Footprint", value: "< 180 MB" },
+      { label: "Platform", value: "macOS / Web" },
     ],
-    codeSnippet: `// Rust Zero-Telemetry Runtime
-use zen_ai_core::{Kernel, InferenceConfig};
+    codeSnippet: `// Capture Ambient Context Runtime
+import { CaptureEngine } from "@quiet-studio/capture";
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let kernel = Kernel::load_quantized("weights/zen-v1.gguf")?;
-    let response = kernel.infer("ambient::summarize_thread")?;
-    println!("Execution Latency: {}us", response.latency_micros);
-    Ok(())
-}`,
+const engine = new CaptureEngine({ localOnly: true });
+const fragment = await engine.captureIntent();
+console.log("Synthesized local context in:", fragment.latencyMs);`,
     paperUrl: "/blog/why-vertical-models-beat-general-ai",
-    appUrl: "/products/zen-ai",
+    appUrl: "/products/capture",
   },
   {
     id: "discrete-gating-v1",

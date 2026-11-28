@@ -119,10 +119,10 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       { value: "0%", label: "Unmotivated AI Slop", sublabel: "Bespoke, intentional interfaces" },
     ],
     featuredProduct: {
-      name: "Zen AI Runtime System",
-      slug: "zen-ai",
+      name: "Capture Context Engine",
+      slug: "capture",
       tag: "FLAGSHIP PRODUCT",
-      description: "A serene, local-first open source AI engine running on-device neural quantizations with 0.2ms latency and zero telemetry.",
+      description: "Ambient screen context and intent capture built for creative directors and software engineers who build fast.",
       image: "/assets/quiet/craft-design-system.jpg",
     },
   },

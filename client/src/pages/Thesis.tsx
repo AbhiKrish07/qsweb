@@ -66,18 +66,18 @@ const initialExplorations: ExplorationItem[] = [
     updatedAt: "2 days ago",
   },
   {
-    id: "zen-ai-engine",
+    id: "quicksplit-engine",
     signal: "04",
-    name: "Zen AI Engine",
+    name: "Campus QuickSplit Network Solver",
     type: "Open source",
     status: "Preparing release",
-    progress: 92,
+    progress: 95,
     color: "orange",
-    detail: "A serene, local-first open source AI assistant layer for effortless workflows.",
-    thesis: "AI interfaces should be quiet, local-first, and zero-latency—working alongside human intention without constant telemetry or bloated UI.",
-    tags: ["Open Source", "Local AI", "Rust", "Zero Latency"],
+    detail: "Net-flow circular debt minimization and collaborative peer settlement.",
+    thesis: "Campus peer debts are directed networks. Net-flow minimization reduces circular obligations down to minimal single-hop payments.",
+    tags: ["Open Source", "Flutter", "Algorithms", "FinTech"],
     upvotes: 112,
-    milestone: "Finalizing macOS binary sign & CLI docs",
+    milestone: "Zero-loss circular debt settlement tested",
     updatedAt: "This week",
   },
   {
@@ -96,18 +96,18 @@ const initialExplorations: ExplorationItem[] = [
     updatedAt: "This week",
   },
   {
-    id: "blitz-v5-hud",
+    id: "autonav-fsd-pipeline",
     signal: "06",
-    name: "Blitz V5 Autonomous HUD",
-    type: "Open source",
+    name: "AutoNav FSD Sensor Net",
+    type: "Research",
     status: "In progress",
-    progress: 85,
+    progress: 90,
     color: "orange",
-    detail: "Autonomous multimodal voice, vision, and system control HUD.",
-    thesis: "Voice and ambient telemetry shouldn't require complex cloud roundtrips for real-time operating system control.",
-    tags: ["Python", "FastAPI", "Voice Telemetry", "HUD"],
+    detail: "Decoupled occupancy gatekeeper and deterministic risk justification pipeline.",
+    thesis: "Physical occupancy must be decoupled from classifier confidence so physical hazards are never dropped under sensor noise.",
+    tags: ["Python", "FastAPI", "Sensor Safety", "HUD"],
     upvotes: 42,
-    milestone: "Optimizing local speech-to-action pipeline under 80ms",
+    milestone: "10Hz WebSocket streaming telemetry validated",
     updatedAt: "4 days ago",
   },
 ];
@@ -125,7 +125,7 @@ export default function Thesis() {
   const [statusFilter, setStatusFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [upvotedIds, setUpvotedIds] = useState<Record<string, boolean>>({});
-  
+
   // Selected Idea Modal state
   const [selectedIdea, setSelectedIdea] = useState<ExplorationItem | null>(null);
   const [ideaFeedback, setIdeaFeedback] = useState("");
@@ -582,7 +582,7 @@ export default function Thesis() {
             <form className="modal-feedback-form" onSubmit={submitIdeaFeedback}>
               <h4>Contribute Thoughts on this Idea</h4>
               <p className="sub-text">Your feedback will be sent directly to <b>glexionstriker@gmail.com</b>.</p>
-              
+
               <input
                 type="email"
                 placeholder="your@email.com"
