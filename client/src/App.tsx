@@ -22,6 +22,7 @@ import CommandPalette from "./components/CommandPalette";
 import ContactModal from "./components/ContactModal";
 import GooeyNav, { GooeyNavItem } from "./components/GooeyNav";
 import Dock, { DockItemData } from "./components/Dock";
+import CursorTrail from "./components/CursorTrail";
 import {
   Sparkles,
   Layers,
@@ -899,13 +900,14 @@ function AppShell() {
 
     // Initialize Lenis smooth scroll for butter-smooth momentum scrolling
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.08,
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.6,
+      infinite: false,
+      autoRaf: false,
     });
 
     (window as any).lenis = lenis;
@@ -918,7 +920,7 @@ function AppShell() {
       lenis.raf(time * 1000);
     };
     gsap.ticker.add(tickerUpdate);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
 
     // Global smooth anchor link scrolling
     const handleAnchorClick = (e: MouseEvent) => {
@@ -956,7 +958,7 @@ function AppShell() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
     );
 
     const observeTargets = () => {
@@ -972,10 +974,7 @@ function AppShell() {
 
       const els = document.querySelectorAll(selectors);
       els.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-          el.classList.add("is-revealed", "is-in-view");
-        } else {
+        if (!el.classList.contains("is-revealed")) {
           el.classList.add("qs-scroll-reveal");
           observer.observe(el);
         }
@@ -983,12 +982,10 @@ function AppShell() {
     };
 
     observeTargets();
-    const t1 = setTimeout(observeTargets, 250);
-    const t2 = setTimeout(observeTargets, 800);
+    const t1 = setTimeout(observeTargets, 200);
 
     return () => {
       clearTimeout(t1);
-      clearTimeout(t2);
       observer.disconnect();
     };
   }, [location, studioMode]);
@@ -1223,6 +1220,7 @@ function AppShell() {
 
   return (
     <div className={`app-shell ${isAgencyHome ? "agency-shell" : ""}`}>
+      <CursorTrail />
       <ScrollToTop />
       <Header
         dark={dark}
