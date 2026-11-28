@@ -23,7 +23,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Link } from "wouter";
-import { categories, getCategoryLabel, products, type Product, type ProductCategory } from "@/lib/products";
+import { categories, allProductCategories, getCategoryLabel, products, type Product, type ProductCategory, type ProductCategoryOrAll } from "@/lib/products";
 import { toast } from "sonner";
 import { playClick } from "@/lib/sound";
 import QuietStudioLab3D from "@/components/QuietStudioLab3D";
@@ -473,7 +473,7 @@ export default function Home({
   defaultSection?: string;
   onOpenContact?: () => void;
 }) {
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>("flagship");
+  const [activeCategory, setActiveCategory] = useState<ProductCategoryOrAll>("all");
   const [query, setQuery] = useState("");
   const [openNote, setOpenNote] = useState<number | null>(null);
   const homeRef = useRef<HTMLDivElement>(null);
@@ -503,13 +503,17 @@ export default function Home({
   }, [defaultSection]);
 
   // Filter products across categories with search support
-  const filtered = useMemo(
+  const displayProducts = useMemo(
     () =>
-      products.filter(
-        (product) =>
-          product.category === activeCategory &&
-          `${product.name} ${product.oneLiner} ${product.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase())
-      ),
+      products.filter((product) => {
+        const matchesCategory = activeCategory === "all" || product.category === activeCategory;
+        const matchesQuery =
+          !query ||
+          `${product.name} ${product.oneLiner} ${product.description} ${product.tags.join(" ")}`
+            .toLowerCase()
+            .includes(query.toLowerCase());
+        return matchesCategory && matchesQuery;
+      }),
     [activeCategory, query]
   );
 
@@ -925,26 +929,47 @@ export default function Home({
                   <br />
                   <em>motion.</em>
                 </h2>
-                <p className="section-description" style={{ marginTop: "12px", color: "var(--muted-ink)", maxWidth: "440px" }}>
-                  Open-core, local-first applications built for zero friction, complete privacy, and continuous flow.
+                <p className="section-description" style={{ marginTop: "12px", color: "var(--muted-ink)", maxWidth: "520px" }}>
+                  All 8 production applications, research engines, and open-core systems built for zero friction, complete privacy, and continuous flow.
                 </p>
               </div>
-              <a
-                href="https://github.com/AbhiKrish07"
-                target="_blank"
-                rel="noreferrer"
-                className="outline-button"
-              >
-                Browse All on GitHub <Github size={14} />
-              </a>
+              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
+                <a
+                  href="https://github.com/AbhiKrish07"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="outline-button"
+                >
+                  Browse All on GitHub <Github size={14} />
+                </a>
+              </div>
             </div>
 
-            <div className="product-grid" style={{ marginTop: "4vw" }}>
-              {products.slice(0, 2).map((product, index) => (
+            {/* Category Filter Tabs */}
+            <div className="category-tabs" style={{ marginTop: "3.5vw" }}>
+              {allProductCategories.map((cat) => (
+                <button
+                  key={cat.id}
+                  className={`category-tab ${activeCategory === cat.id ? "active" : ""}`}
+                  onClick={() => {
+                    playClick();
+                    setActiveCategory(cat.id);
+                  }}
+                  aria-pressed={activeCategory === cat.id}
+                >
+                  <span className="tab-number">{cat.count}</span>
+                  <span>{cat.label}</span>
+                  <ArrowRight size={14} className="tab-arrow" />
+                </button>
+              ))}
+            </div>
+
+            <div className="product-grid" style={{ marginTop: "28px" }}>
+              {displayProducts.map((product) => (
                 <ProductCard
                   key={product.slug}
                   product={product}
-                  featured={index === 0}
+                  featured={false}
                 />
               ))}
             </div>

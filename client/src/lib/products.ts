@@ -23,10 +23,19 @@ export type Product = {
   liveUrl?: string;
 };
 
+export type ProductCategoryOrAll = "all" | ProductCategory;
+
+export const allProductCategories = [
+  { id: "all" as const, label: "All Projects", short: "All", count: "08" },
+  { id: "flagship" as const, label: "Flagship Products", short: "Flagship", count: "02" },
+  { id: "open-source" as const, label: "Open Source", short: "Open Source", count: "03" },
+  { id: "research" as const, label: "Research & Systems", short: "Research", count: "03" },
+];
+
 export const categories: { id: ProductCategory; label: string; short: string; count: string }[] = [
   { id: "flagship", label: "Flagship products", short: "Products", count: "02" },
-  { id: "open-source", label: "Open source", short: "Open source", count: "02" },
-  { id: "research", label: "Research & Systems", short: "Research", count: "04" },
+  { id: "open-source", label: "Open source", short: "Open source", count: "03" },
+  { id: "research", label: "Research & Systems", short: "Research", count: "03" },
 ];
 
 export const products: Product[] = [
