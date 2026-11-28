@@ -32,6 +32,9 @@ import {
   ShieldCheck,
   FolderGit2,
   Mail,
+  GraduationCap,
+  LayoutTemplate,
+  Newspaper,
 } from "lucide-react";
 import { isSoundEnabled, toggleSound, playClick } from "./lib/sound";
 
@@ -1178,22 +1181,89 @@ function AppShell() {
         ],
       },
       {
-        icon: <FolderGit2 size={19} />,
-        label: "More Projects",
-        active: ["/products/campus-quicksplit", "/products/autonav-fsd"].includes(location),
+        icon: <GraduationCap size={19} />,
+        label: "Research Paper",
+        badge: "DOI",
+        active: ["/research", "/foundations"].includes(location),
+        onClick: () => {
+          playClick();
+          window.open("https://zenodo.org/records/24623646", "_blank");
+        },
         menu: [
           {
-            label: "Campus QuickSplit — FinTech GDG",
-            onClick: () => setLocation("/products/campus-quicksplit"),
+            label: "Read Published Paper (Zenodo DOI) ↗",
+            onClick: () => window.open("https://zenodo.org/records/24623646", "_blank"),
           },
           {
-            label: "AutoNav FSD — Sensor Safety Net",
-            onClick: () => setLocation("/products/autonav-fsd"),
+            label: "Theoretical Foundations (/research)",
+            onClick: () => setLocation("/research"),
+          },
+          {
+            label: "SCTM Tensor Architecture",
+            onClick: () => setLocation("/products/sctm"),
           },
           { separator: true },
           {
+            label: "Campus QuickSplit (GDG FinTech) ↗",
+            onClick: () => setLocation("/products/campus-quicksplit"),
+          },
+          {
+            label: "AutoNav FSD (Safety Net) ↗",
+            onClick: () => setLocation("/products/autonav-fsd"),
+          },
+          {
             label: "All Repositories (@AbhiKrish07) ↗",
             onClick: () => window.open("https://github.com/AbhiKrish07", "_blank"),
+          },
+        ],
+      },
+      {
+        icon: <LayoutTemplate size={19} />,
+        label: "Templates",
+        active: location === "/templates",
+        onClick: () => {
+          playClick();
+          setLocation("/templates");
+        },
+        menu: [
+          {
+            label: "Browse All Templates (/templates)",
+            onClick: () => setLocation("/templates"),
+          },
+          {
+            label: "Next.js 15 Full-Stack Starter",
+            onClick: () => setLocation("/templates"),
+          },
+          {
+            label: "Quiet UI Design System & Tokens",
+            onClick: () => setLocation("/templates"),
+          },
+        ],
+      },
+      {
+        icon: <Newspaper size={19} />,
+        label: "Blog & Notes",
+        active: location.startsWith("/blog") || location.startsWith("/notes"),
+        onClick: () => {
+          playClick();
+          setLocation("/blog");
+        },
+        menu: [
+          {
+            label: "The Research Journal & Blog (/blog)",
+            onClick: () => setLocation("/blog"),
+          },
+          {
+            label: "Issue #01 — Designing for Silence",
+            onClick: () => setLocation("/notes/01-designing-for-silence"),
+          },
+          {
+            label: "Issue #02 — The Context Tax",
+            onClick: () => setLocation("/notes/02-the-context-tax"),
+          },
+          {
+            label: "Issue #03 — Discrete Authority & Memory",
+            onClick: () => setLocation("/notes/03-discrete-authority-and-memory"),
           },
         ],
       },
