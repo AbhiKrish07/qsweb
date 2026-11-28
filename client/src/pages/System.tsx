@@ -36,8 +36,8 @@ We explore the edge of effortless software through useful products, open source 
 1. Capture — Thought, without the tax. (Private beta)
 2. LearnLoop — Learning, with less ceremony. (In the lab)
 3. Zen AI — Serene, local-first open source AI engine. (Open source)
-4. Aethel — Intent-shaped ambient interface research. (Research)
-5. SCTM — Sparse Confident Tensor Memory architecture. (Research)
+4. SCTM — Sparse Confident Tensor Memory architecture. (Research)
+5. Q-UPI Quantum — Post-quantum banking telemetry. (Research)
 
 ## Visual Identity & Tokens
 - Primary Accent: #ff5a1f (Studio Orange)

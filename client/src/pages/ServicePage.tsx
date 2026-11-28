@@ -273,10 +273,10 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       { value: "Zero", label: "Cloud Data Telemetry", sublabel: "Private local-first data integrity" },
     ],
     featuredProduct: {
-      name: "Aethel Intent & Memory Lab",
-      slug: "aethel",
+      name: "SCTM Tensor Memory Lab",
+      slug: "sctm",
       tag: "RESEARCH SYSTEM",
-      description: "Context-engineered multi-agent pipelines generating production-ready creative variations and ad assets with strict brand guardrails.",
+      description: "Sparse Confident Tensor Memory with Isotropic Whitening for persistent, distractor-free long-horizon context retrieval.",
       image: "/assets/quiet/craft-ai-agents.jpg",
     },
   },

@@ -2,44 +2,58 @@ export type ProductCategory = "flagship" | "open-source" | "research";
 export type ProductVisual = "capture" | "learnloop" | "whitespace" | "aethel";
 
 export type Product = {
-  slug: string; index: string; name: string; kicker: string; category: ProductCategory; status: string; color: string;
-  oneLiner: string; description: string; tags: string[]; metric: string; metricLabel: string; visual: ProductVisual;
-  problem: string; approach: string; bullets: string[]; github?: string;
+  slug: string;
+  index: string;
+  name: string;
+  kicker: string;
+  category: ProductCategory;
+  status: string;
+  color: string;
+  oneLiner: string;
+  description: string;
+  tags: string[];
+  metric: string;
+  metricLabel: string;
+  visual: ProductVisual;
+  image?: string;
+  problem: string;
+  approach: string;
+  bullets: string[];
+  github?: string;
+  liveUrl?: string;
 };
 
 export const categories: { id: ProductCategory; label: string; short: string; count: string }[] = [
-  { id: "flagship", label: "Modules", short: "Modules", count: "01" },
-  { id: "open-source", label: "Open source", short: "Open source", count: "01" },
-  { id: "research", label: "Research concepts", short: "Research", count: "13" },
+  { id: "flagship", label: "Flagship products", short: "Products", count: "02" },
+  { id: "open-source", label: "Open source", short: "Open source", count: "02" },
+  { id: "research", label: "Research & Systems", short: "Research", count: "04" },
 ];
-
-const base = (data: Partial<Product> & Pick<Product, "slug" | "name" | "oneLiner" | "kicker" | "category" | "status" | "color" | "description" | "tags">): Product => ({
-  index: "", visual: "aethel", metric: "—", metricLabel: "early signal", problem: "The useful thing is buried beneath too many steps, surfaces, and decisions.", approach: "Build the smallest calm layer that makes the useful part feel immediate.", bullets: ["One clear job", "A quieter interface", "Designed to compound"], ...data,
-});
-
-const researchConcepts: Product[] = [
-  ["trendculture", "TrendCulture", "A swipeable signal feed for understanding what culture is becoming."], ["driftboard", "Driftboard", "A spatial canvas where saved ideas cluster into themes over time."], ["afterthought", "Afterthought", "A voice journal that returns a weekly reflection, not a recording."], ["quietboard", "Quietboard", "A daily personal dashboard that redraws itself around what matters."], ["marginalia", "Marginalia", "A searchable commonplace book built around re-reading your highlights."], ["nearby-log", "Nearby Log", "A private map and timeline made from one-line check-ins."], ["standing-notes", "Standing Notes", "Meeting recordings distilled into decisions, actions, and open questions."], ["signalhouse", "Signalhouse", "A severity-aware alert hub for the signals you choose to watch."], ["bundle", "Bundle", "A personal newspaper generated from your reading list each morning."], ["codewell", "Codewell", "A browsable, searchable library for the code you keep reusing."], ["blitz-v5", "Blitz V5", "An AI personal operating system with memory, voice, and proactive assistance."], ["zen-ai", "Zen AI", "A minimalist phone launcher that puts your own assistant in the UI."]
-].map(([slug, name, oneLiner], i) => base({ slug, name, oneLiner, index: String(i + 5).padStart(2, "0"), kicker: "A Quiet Studio research concept.", category: "research", status: "Research concept", color: i % 3 === 0 ? "orange" : "cream", description: `${oneLiner} This is an active Quiet Studio concept exploring how software can become more useful by becoming less demanding.`, tags: ["Research concept", "Effortless systems", "Working notes"], metric: "R&D", metricLabel: "current stage", approach: `We are exploring the smallest version of ${name} that can make its core promise feel obvious.`, bullets: ["A distinct point of view", "A calm, focused interaction", "Open questions documented in public"] }));
 
 export const products: Product[] = [
   {
     index: "01",
-    slug: "zen-ai",
-    name: "Zen AI",
-    kicker: "Serene, local-first on-device AI runtime.",
+    slug: "capture",
+    name: "Capture",
+    kicker: "Thought, without the tax.",
     category: "flagship",
-    status: "Open source",
+    status: "Live App",
     color: "orange",
-    oneLiner: "A serene, local-first open source AI engine for effortless workflows.",
-    description: "Zen AI is an opinionated, local-first open source AI system designed to keep intelligence calm, fast, and entirely on-device with zero telemetry.",
-    tags: ["Local-First", "Open Core", "Rust / C++", "Zero Telemetry"],
-    metric: "0.2ms",
-    metricLabel: "local inference latency",
-    visual: "aethel",
-    problem: "Cloud AI systems introduce network latency, telemetry bloat, and privacy compromises into daily computing.",
-    approach: "Zen AI compiles neural quantizations directly for Apple Silicon & edge NPUs, running completely offline.",
-    bullets: ["Local-first intelligence without telemetry", "Zero-latency intent parsing", "MIT licensed open source code"],
-    github: "https://github.com/AbhiKrish07",
+    oneLiner: "The quiet layer between having an idea and losing it.",
+    description: "Ambient screen context and intent capture built for creative directors and software engineers who build fast. Captures fragments and unifies them into local searchable intelligence with zero friction.",
+    tags: ["AI-native", "Context Engine", "Local Storage"],
+    metric: "3.2s",
+    metricLabel: "from thought to saved",
+    visual: "capture",
+    image: "/assets/quiet/project-capture.jpg",
+    problem: "Your best thinking happens in fragments across windows, with just enough app switching friction to make high-value insights disappear.",
+    approach: "Capture treats the moment of intention as sacred. One lightweight gesture secures thought immediately while local embeddings handle organization.",
+    bullets: [
+      "One global gesture to capture anything",
+      "Local-first memory index with zero telemetry",
+      "Native context synthesis without altering your voice",
+    ],
+    github: "https://github.com/AbhiKrish07/capturerecursion",
+    liveUrl: "https://capture-beta-two.vercel.app",
   },
   {
     index: "02",
@@ -47,56 +61,178 @@ export const products: Product[] = [
     name: "LearnLoop",
     kicker: "Learning, with less ceremony.",
     category: "flagship",
-    status: "In the lab",
+    status: "Live App",
     color: "cream",
-    oneLiner: "A frictionless loop for turning curiosity into durable understanding.",
-    description: "LearnLoop compresses the distance between finding something interesting and actually knowing it. Small prompts, tight feedback, no productivity theatre.",
-    tags: ["Learning systems", "Adaptive AI", "Concept maps"],
+    oneLiner: "Notebook-native learning coach & resonance synthesis engine.",
+    description: "A frictionless loop for turning curiosity into durable understanding. Connects notes, source documents, and adaptive recall prompts with tight feedback loops and zero productivity theatre.",
+    tags: ["Cognitive Systems", "Adaptive AI", "Recall Loops"],
     metric: "17m",
     metricLabel: "to first useful loop",
     visual: "learnloop",
-    problem: "The internet gives you infinite things to read. It does not give you a way to make them yours.",
-    approach: "LearnLoop makes learning feel like a conversation with the material—short, adaptive, and connected to what you already know.",
-    bullets: ["Turn any source into a living loop", "Recall-first prompts that adapt to you", "See your understanding compound"],
+    image: "/assets/quiet/project-learnloop.jpg",
+    problem: "The web gives you infinite information to consume, but offers no cognitive bridge to convert reading into long-term personal knowledge.",
+    approach: "LearnLoop turns learning into an interactive conversation with source material—short, adaptive, recall-driven, and grounded in active synthesis.",
+    bullets: [
+      "Turn any source paper into a living recall loop",
+      "Adaptive prompts tailored to concept retention gaps",
+      "Visual concept maps that compound over time",
+    ],
+    github: "https://github.com/AbhiKrish07/learnloop",
+    liveUrl: "https://learnloop-qs.vercel.app",
   },
   {
     index: "03",
-    slug: "capture",
-    name: "Capture Desktop",
-    kicker: "Capture thought before it slips away.",
-    category: "flagship",
-    status: "Private beta",
+    slug: "zen-ai",
+    name: "Zen AI",
+    kicker: "Serene, local-first AI system layer.",
+    category: "open-source",
+    status: "Open Source",
     color: "orange",
-    oneLiner: "A lightning-fast macOS scratchpad and intent-aware screen companion.",
-    description: "Capture is a minimalist macOS companion that lives at the edge of your screen. Instant markdown notes, automatic context association, and local-only SQLite storage.",
-    tags: ["macOS Native", "Local Storage", "Instant Capture", "Zero Cloud"],
-    metric: "0.04s",
-    metricLabel: "hotkey to active input",
-    visual: "capture",
-    problem: "Most ideas vanish before you can open a notes app, find a notebook, or title a new document.",
-    approach: "A single global keystroke opens a persistent scratchpad that remembers what you were looking at and saves immediately without requiring filing.",
-    bullets: ["Zero-friction global hotkey invocation", "Automatic screen and document context linking", "Local-first SQLite storage with full plain-text export"],
-  },
-  {
-    index: "03",
-    slug: "aethel",
-    name: "Aethel",
-    kicker: "Researching the edge of effortless.",
-    category: "research",
-    status: "Exploring",
-    color: "orange",
-    oneLiner: "A research thread on AI systems that feel less like software and more like reflex.",
-    description: "Aethel is where Quiet Studio tests the boundary: how can intelligent systems become more capable while asking less of the people using them?",
-    tags: ["AI research", "Human-computer interaction", "Working notes"],
-    metric: "∞",
-    metricLabel: "questions worth following",
+    oneLiner: "A serene, local-first open source AI engine running on-device.",
+    description: "An opinionated, local-first open source AI launcher and UI runtime designed to keep intelligence calm, fast, and entirely on-device with zero network latency and no telemetry bloat.",
+    tags: ["Open Source", "On-Device AI", "MIT License"],
+    metric: "0.2ms",
+    metricLabel: "local inference latency",
     visual: "aethel",
-    problem: "The most powerful tools still make people learn their language before they can get anything done.",
-    approach: "Aethel explores ambient interfaces, intent-shaped systems, and models that know when to act—and when to leave you alone.",
-    bullets: ["Prototype the invisible parts of interaction", "Publish the useful failures", "Move capability closer to instinct"],
+    image: "/assets/quiet/project-zenai.jpg",
+    problem: "Cloud-hosted AI assistants introduce network round-trips, privacy compromises, and noisy UI interruptions into personal computing environments.",
+    approach: "Zen AI embeds lightweight neural quantizations directly into your shell, pairing instant intent parsing with absolute offline privacy.",
+    bullets: [
+      "Local-first intelligence without background telemetry",
+      "Sub-millisecond intent parsing and app dispatch",
+      "Fully open-source MIT licensed architecture",
+    ],
+    github: "https://github.com/AbhiKrish07/zenai",
+    liveUrl: "https://blitz-zen-app.vercel.app",
   },
-  ...researchConcepts,
+  {
+    index: "04",
+    slug: "sctm",
+    name: "SCTM",
+    kicker: "Sparse Confident Tensor Memory & Traffic Research.",
+    category: "research",
+    status: "Research Demo",
+    color: "cream",
+    oneLiner: "Adaptive memory research & dark edition smart city traffic simulation.",
+    description: "Sparse Confident Tensor Memory research platform applying isotropic whitening and confidence gating to solve attention degradation, showcased in a real-time smart city lane telemetry simulator.",
+    tags: ["Tensor Memory", "Adaptive Logic", "Simulation"],
+    metric: "< 12ms",
+    metricLabel: "lane tensor arbitration",
+    visual: "aethel",
+    image: "/assets/quiet/project-sctm.jpg",
+    problem: "Attention pollution degrades long-context neural models when distractor noise crowds out high-signal decision tokens.",
+    approach: "SCTM introduces isotropic whitening and dynamic confidence thresholds to discard distractor noise before key-value caching.",
+    bullets: [
+      "Isotropic whitening for distractor elimination",
+      "Deterministic risk scoring and lane arbitration",
+      "Real-time interactive multi-agent city simulation",
+    ],
+    github: "https://github.com/AbhiKrish07/SCTM",
+    liveUrl: "https://sctm.vercel.app",
+  },
+  {
+    index: "05",
+    slug: "quantum",
+    name: "Q-UPI Quantum",
+    kicker: "Quantum-Enhanced UPI Anomaly & Fraud Console.",
+    category: "research",
+    status: "Live Console",
+    color: "orange",
+    oneLiner: "Real-time UPI telemetry and quantum algorithmic anomaly detection.",
+    description: "Analyst console developed for the IBM Quantum Fall Fest, pairing quantum state circuit simulation with high-throughput UPI transactional verification and anomaly detection.",
+    tags: ["Quantum Computing", "Fintech Security", "Qubit Telemetry"],
+    metric: "99.8%",
+    metricLabel: "anomaly detection fidelity",
+    visual: "aethel",
+    image: "/assets/quiet/project-ibmquant.jpg",
+    problem: "High-volume transactional streams overwhelm classical rule-based fraud detection heuristics during sudden anomaly bursts.",
+    approach: "Combines quantum state vector analysis with classical streaming verification to spot non-linear anomaly patterns in sub-second time windows.",
+    bullets: [
+      "Quantum state circuit and qubit telemetry simulation",
+      "Sub-second UPI transaction fraud categorization",
+      "Interactive dark-mode analyst control console",
+    ],
+    github: "https://github.com/AbhiKrish07/IBMQUANT",
+    liveUrl: "https://ibmquant.vercel.app",
+  },
+  {
+    index: "06",
+    slug: "blitz-v5",
+    name: "Blitz V5",
+    kicker: "Proactive AI personal operating system.",
+    category: "open-source",
+    status: "Active Lab",
+    color: "cream",
+    oneLiner: "An AI personal operating system with persistent memory and voice.",
+    description: "An autonomous developer environment featuring the Jarvis CEO orchestration agent, spatial HUD interface, proactive background workflow engine, and persistent memory across developer sessions.",
+    tags: ["Agent OS", "Persistent Memory", "Voice Engine"],
+    metric: "v5.2",
+    metricLabel: "runtime version",
+    visual: "aethel",
+    image: "/assets/quiet/project-blitz.jpg",
+    problem: "AI assistants are typically trapped in stateless chat bubbles that forget context the moment the window closes.",
+    approach: "Blitz V5 treats memory, voice, and system telemetry as unified background state, enabling autonomous agent delegation.",
+    bullets: [
+      "Jarvis CEO multi-agent orchestration",
+      "Persistent session memory vector engine",
+      "Proactive background task scheduling and voice HUD",
+    ],
+    github: "https://github.com/AbhiKrish07/blitzv5",
+  },
+  {
+    index: "07",
+    slug: "campus-quicksplit",
+    name: "Campus QuickSplit",
+    kicker: "Smart Campus Debt & Shared Expense Platform.",
+    category: "research",
+    status: "GDG Build",
+    color: "orange",
+    oneLiner: "Mathematically exact expense splitting and peer debt settlement.",
+    description: "Built for GDG with Flutter: net-flow circular debt minimization, OCR receipt item extraction, dual UPI and tokenized card checkouts, and collaborative campus group hubs.",
+    tags: ["Flutter / Dart", "FinTech", "GDG Campus"],
+    metric: "O(V+E)",
+    metricLabel: "debt simplification efficiency",
+    visual: "aethel",
+    image: "/assets/quiet/project-quicksplit.jpg",
+    problem: "Multi-person group expenses in student campus life lead to tangled circular IOUs and chaotic settlement math.",
+    approach: "QuickSplit models group debt as a directed flow network, simplifying complex circular debts down to minimum direct payments.",
+    bullets: [
+      "Net-flow circular debt minimization algorithm",
+      "OCR camera scanner for paper receipt itemization",
+      "Direct UPI app deep-linking and in-app settlement",
+    ],
+    github: "https://github.com/AbhiKrish07/campus_quicksplit",
+  },
+  {
+    index: "08",
+    slug: "autonav-fsd",
+    name: "AutoNav FSD",
+    kicker: "Intelligent Hazard Perception & Risk Justification.",
+    category: "research",
+    status: "Hackatronics",
+    color: "cream",
+    oneLiner: "Deterministic multi-factor risk analysis & sensor safety net.",
+    description: "Production-grade Python backend and ML pipeline with decoupled occupancy gates, Scikit-Learn hazard classifiers, deterministic risk scoring, and evidence-grounded safety justification telemetry.",
+    tags: ["Autonomous Driving", "Sensor Safety", "FastAPI"],
+    metric: "10Hz",
+    metricLabel: "telemetry stream rate",
+    visual: "aethel",
+    image: "/assets/quiet/project-autonav.jpg",
+    problem: "Autonomous driving perception systems often fail silently when sensor noise causes low classifier confidence on physical hazards.",
+    approach: "Separates physical presence occupancy from classification confidence, ensuring physical obstacles are never dropped.",
+    bullets: [
+      "Decoupled occupancy gatekeeper with zero-drop safety",
+      "Deterministic multi-factor risk formula arbitration",
+      "10Hz WebSocket streaming to telemetry HUD",
+    ],
+    github: "https://github.com/AbhiKrish07/HACKATRONICS",
+  },
 ];
 
-export function getProduct(slug: string) { return products.find((product) => product.slug === slug); }
-export function getCategoryLabel(category: ProductCategory) { return categories.find((item) => item.id === category)?.label ?? category; }
+export function getProduct(slug: string) {
+  return products.find((product) => product.slug === slug);
+}
+
+export function getCategoryLabel(category: ProductCategory) {
+  return categories.find((item) => item.id === category)?.label ?? category;
+}

@@ -51,19 +51,19 @@ const initialExplorations: ExplorationItem[] = [
     updatedAt: "Yesterday",
   },
   {
-    id: "trendculture",
+    id: "sctm-memory",
     signal: "03",
-    name: "TrendCulture Signal Feed",
-    type: "Product",
+    name: "SCTM Tensor Memory System",
+    type: "Research",
     status: "Shaping",
-    progress: 45,
+    progress: 75,
     color: "orange",
-    detail: "A swipeable signal feed for seeing what culture is becoming.",
-    thesis: "Modern trend engines rely on clickbait algorithms. TrendCulture curates underlying shifts in design, code, and philosophy.",
-    tags: ["Mobile Web", "Signal Processing", "Data Mining", "UI Motion"],
-    upvotes: 34,
-    milestone: "Designing gesture physics & recommendation graphs",
-    updatedAt: "3 days ago",
+    detail: "Sparse Confident Tensor Memory with Isotropic Whitening for context retention.",
+    thesis: "Modern context windows suffer from attention degradation. SCTM filters low-confidence tokens before key-value caching.",
+    tags: ["Tensor Memory", "PyTorch", "Isotropic Whitening", "LLM Research"],
+    upvotes: 48,
+    milestone: "Empirical validation on long-horizon context retrieval",
+    updatedAt: "2 days ago",
   },
   {
     id: "zen-ai-engine",
@@ -96,18 +96,18 @@ const initialExplorations: ExplorationItem[] = [
     updatedAt: "This week",
   },
   {
-    id: "titan-kernel",
+    id: "blitz-v5-hud",
     signal: "06",
-    name: "Titan Reactive State",
+    name: "Blitz V5 Autonomous HUD",
     type: "Open source",
     status: "In progress",
-    progress: 55,
+    progress: 85,
     color: "orange",
-    detail: "Ultra-lightweight state synchronization engine for distributed local-first apps.",
-    thesis: "State synchronization shouldn't require complex CRDT overhead for simple document & graph structures.",
-    tags: ["TypeScript", "Zero-Dependency", "CRDT Lite"],
-    upvotes: 27,
-    milestone: "Benchmarking conflict resolution speed under 5ms",
+    detail: "Autonomous multimodal voice, vision, and system control HUD.",
+    thesis: "Voice and ambient telemetry shouldn't require complex cloud roundtrips for real-time operating system control.",
+    tags: ["Python", "FastAPI", "Voice Telemetry", "HUD"],
+    upvotes: 42,
+    milestone: "Optimizing local speech-to-action pipeline under 80ms",
     updatedAt: "4 days ago",
   },
 ];
@@ -496,7 +496,7 @@ export default function Thesis() {
             <h3>
               Useful software <ArrowRight size={18} />
             </h3>
-            <p>Capture, LearnLoop, TrendCulture, and the next things in motion.</p>
+            <p>Capture, LearnLoop, Zen AI, SCTM, and the next things in motion.</p>
           </Link>
           <Link href="/research">
             <span>02 / RESEARCH</span>

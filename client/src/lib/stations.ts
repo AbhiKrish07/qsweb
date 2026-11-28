@@ -52,10 +52,10 @@ export const STATIONS: StationData[] = [
     subtitle: "SURGICAL TASK SPECIALIZATION",
     tagline: "Task-shaped vertical models engineered for the exact workflows and problems you face.",
     description:
-      "Aethel Intent Engine and specialized vertical model checkpoints. Moving past generalist LLMs that know everything superficially toward domain-specific vertical intelligences that master high-stakes tasks with zero hallucination.",
+      "Capture Ambient Engine and specialized vertical model checkpoints. Moving past generalist LLMs that know everything superficially toward domain-specific vertical intelligences that master high-stakes tasks with zero hallucination.",
     accent: "#fbbf24",
     accentRgb: "251, 191, 36",
-    tags: ["Vertical Models", "Aethel Engine", "Task Checkpoints", "Distilled Weights"],
+    tags: ["Vertical Models", "Capture Engine", "Task Checkpoints", "Distilled Weights"],
     specs: [
       { label: "Specialization", value: "Domain Task-Specific" },
       { label: "Reasoning", value: "Structured Intent" },
@@ -68,7 +68,7 @@ export const STATIONS: StationData[] = [
       sublabel: "Zero-Hallucination Vertical Heads",
     },
     primaryAction: { label: "Read Vertical AI Thesis", href: "/blog/why-vertical-models-beat-general-ai" },
-    secondaryAction: { label: "Examine Aethel Model", href: "/products/aethel" },
+    secondaryAction: { label: "Examine Capture System", href: "/products/capture" },
   },
   {
     id: "sctm",

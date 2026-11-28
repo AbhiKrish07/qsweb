@@ -40,6 +40,48 @@ if (typeof window !== "undefined") {
 }
 
 function ProductVisual({ product, compact = false }: { product: Product; compact?: boolean }) {
+  if (product.image) {
+    return (
+      <div
+        className={`product-visual visual-custom-image ${compact ? "compact" : ""}`}
+        style={{
+          width: "100%",
+          height: compact ? "220px" : "320px",
+          borderRadius: "16px",
+          overflow: "hidden",
+          background: "var(--card)",
+          position: "relative",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          border: "1px solid var(--line)",
+        }}
+        aria-hidden="true"
+      >
+        <img
+          src={product.image}
+          alt={product.name}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            display: "block",
+            transition: "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
+          }}
+          loading="lazy"
+        />
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 40%)",
+            pointerEvents: "none",
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className={`product-visual visual-${product.visual} ${compact ? "compact" : ""}`} aria-hidden="true">
       {product.visual === "learnloop" && (
@@ -124,7 +166,7 @@ function ProductCard({ product, featured = false }: { product: Product; featured
       ? "/blog/ai-as-a-proactive-life-partner"
       : product.slug === "learnloop"
       ? "/blog/why-vertical-models-beat-general-ai"
-      : product.slug === "aethel"
+      : product.slug === "sctm"
       ? "/research/interface-as-reflex"
       : "/thesis";
 
@@ -205,8 +247,8 @@ const noteContent = [
   {
     type: "RESEARCH — 14.08.26",
     title: "When AI stops feeling like AI.",
-    excerpt: "Early observations from Aethel.",
-    body: "The magic is not in making systems speak more. It is in making them understand when language is unnecessary. Aethel is a running set of experiments around intent, timing, and the dignity of not being interrupted.",
+    excerpt: "Early observations from Capture & SCTM.",
+    body: "The magic is not in making systems speak more. It is in making them understand when language is unnecessary. Capture and SCTM are running experiments around memory, ambient context, and the dignity of not being interrupted.",
   },
 ];
 

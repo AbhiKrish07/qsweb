@@ -161,13 +161,13 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: "Investigating how peripheral signals and micro-intent detection allow machine intelligence to act as a seamless extension of human thought.",
     readTime: "7 min read",
     author: "Abhinav / Quiet Studio",
-    tags: ["Aethel Engine", "Ambient Intent", "Cognitive Resonance"],
+    tags: ["Capture Engine", "Ambient Intent", "Cognitive Resonance"],
     sections: [
       {
         heading: "The friction of articulation",
         paragraphs: [
           "Human thought does not begin as grammatically complete text strings. When you are deep in a creative or analytical flow, your intention is visceral, non-linear, and fluid. Forcing a human to stop, open a chat dialog, formulate a prompt, and parse a verbose answer shatters the flow state.",
-          "In the AI Lab, our Aethel engine explores ambient intent recognition: interpreting peripheral workspace telemetry, cursor dynamics, and active document state to anticipate user needs with zero explicit prompting.",
+          "In the AI Lab, our Capture and SCTM engines explore ambient intent recognition: interpreting peripheral workspace telemetry, cursor dynamics, and active document state to anticipate user needs with zero explicit prompting.",
         ],
         callout: "The goal is not an AI that talks more. It is an AI that understands when language is completely unnecessary.",
       },

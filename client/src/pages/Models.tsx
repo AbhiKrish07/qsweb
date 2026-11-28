@@ -25,8 +25,8 @@ export interface AIModel {
 
 export const AI_MODELS: AIModel[] = [
   {
-    id: "aethel-intent-v2",
-    name: "Aethel Intent Engine v2.4",
+    id: "capture-intent-v2",
+    name: "Capture Intent Engine v2.4",
     tagline: "Synthesizes workspace telemetry and micro-gestures into executable intents.",
     category: "Intent Parsing",
     latency: "< 14ms",
@@ -35,7 +35,7 @@ export const AI_MODELS: AIModel[] = [
     parameters: "1.8B Distilled",
     architecture: "Multi-Head Intent Transformer",
     license: "MIT / Open Weights",
-    description: "Aethel moves past conversational textboxes into ambient intent parsing. It passively aggregates peripheral active editor tokens, window focus patterns, and user micro-gestures to predict and construct workflow intentions before explicit verbal prompts are required.",
+    description: "Capture moves past conversational textboxes into ambient intent parsing. It passively aggregates peripheral active editor tokens, window focus patterns, and user micro-gestures to predict and construct workflow intentions before explicit verbal prompts are required.",
     useCase: "Zero-prompt desktop orchestration, contextual app switching, proactive workspace assistance.",
     specs: [
       { label: "Target", value: "Zero Prompt UI" },
@@ -43,9 +43,9 @@ export const AI_MODELS: AIModel[] = [
       { label: "Quantization", value: "GGUF Q4_K_M" },
       { label: "Framework", value: "C++ / ONNX" },
     ],
-    codeSnippet: `import { AethelClient } from "@quiet-studio/aethel";
+    codeSnippet: `import { CaptureClient } from "@quiet-studio/capture";
 
-const client = new AethelClient({
+const client = new CaptureClient({
   runtime: "local-first",
   latencyBudgetMs: 15,
 });
@@ -58,7 +58,7 @@ client.onIntent((intent) => {
   }
 });`,
     paperUrl: "/research/interface-as-reflex",
-    appUrl: "/products/aethel",
+    appUrl: "/products/capture",
   },
   {
     id: "sctm-memory-v1",
