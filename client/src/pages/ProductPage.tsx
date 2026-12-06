@@ -6,21 +6,34 @@ import { ProductVisual } from "./Home";
 import { toast } from "sonner";
 import { LearnLoopLiveApp, ZenAILiveApp } from "@/components/ProductApps";
 
+const LOOPS_FORM_ACTION = "https://app.loops.so/api/newsletter-form/cmatylqt31ghsxb0izxxyerf0";
+
 function BetaForm({ productName }: { productName: string }) {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const clean = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
       toast("Enter a valid email address.");
       return;
+    }
+    try {
+      const formBody = `userGroup=${encodeURIComponent(productName)}&mailingLists=&email=${encodeURIComponent(clean)}`;
+      await fetch(LOOPS_FORM_ACTION, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formBody,
+      });
+    } catch {
+      /* fallback to server */
     }
     try {
       await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email,
+          email: clean,
           source: `${productName} Waitlist`,
           page: `Product - ${productName}`,
           target: "glexionstriker@gmail.com",
@@ -226,6 +239,58 @@ export default function ProductPage() {
                 : pikoTheme === "light"
                 ? "Studio Light pairs #FFFFFF frosted HUD glass with #37352F ink, SF system typography, and 12px crisp corners."
                 : "Studio Dark pairs #101011 midnight frosted glass with #EDEDEF ink, #3FB2FF Wisp accent, and pure black Dynamic Island cards."}
+            </div>
+          </div>
+
+          {/* Piko Launch Video (#08080A background, 22px card, #3FB2FF accent) */}
+          <div
+            style={{
+              marginTop: "28px",
+              background: "#08080A",
+              border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: "22px",
+              padding: "20px",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gap: "24px",
+              alignItems: "center",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
+            }}
+          >
+            <div>
+              <video
+                src="/assets/video/piko-launch.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                style={{
+                  width: "100%",
+                  borderRadius: "14px",
+                  display: "block",
+                  background: "#000000",
+                }}
+              />
+            </div>
+            <div style={{ color: "#FFFFFF", padding: "8px 4px" }}>
+              <div style={{ font: "500 10px 'DM Mono', monospace", letterSpacing: "0.08em", textTransform: "uppercase", color: "#3FB2FF", marginBottom: "8px" }}>
+                PIKO LAUNCH FILM • 20S
+              </div>
+              <h3 style={{ font: "700 clamp(1.5rem, 2.5vw, 2.2rem)/1.1 -apple-system, BlinkMacSystemFont, sans-serif", margin: "0 0 10px", letterSpacing: "-0.02em" }}>
+                Make your Mac feel <span style={{ color: "#3FB2FF" }}>alive</span>.
+              </h3>
+              <p style={{ font: "400 13.5px/1.55 -apple-system, BlinkMacSystemFont, sans-serif", color: "rgba(255,255,255,0.55)", margin: "0 0 18px" }}>
+                Wisp, the notch Dynamic Island, quick capture (⌃⌥P), and living lyrics—packaged locally as Piko-1.0.0.dmg for macOS 14+.
+              </p>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                <span style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "99px", padding: "6px 12px", font: "500 11px -apple-system, BlinkMacSystemFont, sans-serif", color: "#FFFFFF" }}>
+                  No Dock Icon
+                </span>
+                <span style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "99px", padding: "6px 12px", font: "500 11px -apple-system, BlinkMacSystemFont, sans-serif", color: "#3FB2FF" }}>
+                  48 PocketCore Tests
+                </span>
+              </div>
             </div>
           </div>
         </section>

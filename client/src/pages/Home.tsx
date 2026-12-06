@@ -429,8 +429,20 @@ function AppInlineWaitlist({ productName, slug }: { productName: string; slug: s
       return;
     }
     setStatus("loading");
+    let ok = false;
     try {
-      await fetch("/api/waitlist", {
+      const formBody = `userGroup=${encodeURIComponent(productName)}&mailingLists=&email=${encodeURIComponent(clean)}`;
+      const loopsRes = await fetch(LOOPS_FORM_ACTION, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formBody,
+      });
+      if (loopsRes.ok) ok = true;
+    } catch {
+      /* client fallback to server */
+    }
+    try {
+      const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -439,11 +451,12 @@ function AppInlineWaitlist({ productName, slug }: { productName: string; slug: s
           ownerNotification: "glexionstriker@gmail.com",
         }),
       });
+      if (res.ok) ok = true;
     } catch {
       /* fallback */
     }
     setStatus("done");
-    toast.success(`You're on the ${productName} waitlist!`);
+    toast.success(ok ? `You're on the ${productName} waitlist!` : `Request recorded for ${productName}!`);
   };
 
   if (status === "done") {

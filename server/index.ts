@@ -56,9 +56,9 @@ function saveWaitlistRecord(record: WaitlistRecord): WaitlistRecord[] {
   return records;
 }
 
-async function forwardToLoops(email: string) {
+async function forwardToLoops(email: string, userGroup = "") {
   try {
-    const formBody = `userGroup=&mailingLists=&email=${encodeURIComponent(email)}`;
+    const formBody = `userGroup=${encodeURIComponent(userGroup)}&mailingLists=&email=${encodeURIComponent(email)}`;
     const response = await fetch(LOOPS_API_URL, {
       method: "POST",
       headers: {
@@ -108,7 +108,7 @@ async function startServer() {
     });
 
     // Forward to Loops newsletter form endpoint
-    forwardToLoops(email);
+    forwardToLoops(email, source);
 
     // Notify owner at glexionstriker@gmail.com
     console.log(`[OWNER ALERT] 📧 New waitlist registration received for ${OWNER_EMAIL}:`);
