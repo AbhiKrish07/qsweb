@@ -49,11 +49,70 @@ function BetaForm({ productName }: { productName: string }) {
   );
 }
 
+const PIKO_THEMES = {
+  dark: { label: "Studio Dark", bg: "#101011", panel: "rgba(255,255,255,0.045)", ink: "#EDEDEF", soft: "#8A8F98", line: "rgba(255,255,255,0.09)", accent: "#3FB2FF", font: "-apple-system, BlinkMacSystemFont, sans-serif" },
+  doodle: { label: "Doodle", bg: "#EFE4D2", panel: "#FBF7EE", ink: "#2A1D17", soft: "#7D6E63", line: "#2A1D17", accent: "#D9442B", font: "'Chalkboard SE', 'Noteworthy', 'Caveat', cursive" },
+  light: { label: "Studio Light", bg: "#FFFFFF", panel: "rgba(255,255,255,0.75)", ink: "#37352F", soft: "#787774", line: "rgba(55,53,47,0.11)", accent: "#2F7CF6", font: "-apple-system, BlinkMacSystemFont, sans-serif" },
+} as const;
+
+const CAPTURE_SKIES = {
+  day: {
+    label: "Day",
+    gradient: "linear-gradient(180deg, #3A5F94 0%, #4F78AE 30%, #A9C3DC 62%, #EFDCD4 82%, #F8F0EC 100%)",
+    bg: "#E9E6EA",
+    card: "#FFFFFF",
+    ink: "#1B1B1F",
+    ink2: "#444654",
+    btn: "#18181C",
+    accent: "#3F6FC0",
+    tape: "#EEC978",
+    line: "#E6E8F1",
+  },
+  afternoon: {
+    label: "Afternoon",
+    gradient: "linear-gradient(180deg, #186896 0%, #4A9CB8 30%, #A8CDC4 62%, #F6DEAA 84%, #FDF4E0 100%)",
+    bg: "#E9E6EA",
+    card: "#FFFDF8",
+    ink: "#1C2524",
+    ink2: "#3F4C49",
+    btn: "#16363A",
+    accent: "#1F8A8C",
+    tape: "#EEC978",
+    line: "#EDE3CC",
+  },
+  sunset: {
+    label: "Sunset",
+    gradient: "linear-gradient(180deg, #25405F 0%, #3F5F86 16%, #CF7B5C 52%, #F4B27A 74%, #FBD9B8 88%, #FBEEE6 100%)",
+    bg: "#ECD5CC",
+    card: "#FFF6F0",
+    ink: "#3A2A22",
+    ink2: "#5A4036",
+    btn: "#3A2A24",
+    accent: "#D4603F",
+    tape: "#F4AA78",
+    line: "#EFD5C9",
+  },
+  night: {
+    label: "Night",
+    gradient: "linear-gradient(180deg, #050D1F 0%, #0B2342 30%, #18507A 62%, #2E7F95 84%, #0E1727 100%)",
+    bg: "#070B14",
+    card: "#1A2A44",
+    ink: "#E9F0FA",
+    ink2: "#C1CEE2",
+    btn: "#2F8FD8",
+    accent: "#6CC3FF",
+    tape: "#6CC3FF",
+    line: "#27395A",
+  },
+} as const;
+
 export default function ProductPage() {
   const [location] = useLocation();
   const [, params] = useRoute("/products/:slug");
   const slug = params?.slug || (location === "/capture" ? "capture" : "");
   const product = getProduct(slug);
+  const [pikoTheme, setPikoTheme] = useState<keyof typeof PIKO_THEMES>("dark");
+  const [captureSky, setCaptureSky] = useState<keyof typeof CAPTURE_SKIES>("day");
   if (!product)
     return (
       <div className="not-found-page">
@@ -83,6 +142,239 @@ export default function ProductPage() {
         <span>{getCategoryLabel(product.category)}</span>
       </div>
     <section className={`product-hero product-hero-${product.color}`}><div className="product-hero-copy"><p className="eyebrow"><span className="pulse-dot" /> {product.index} — {product.status}</p><h1>{product.name}<span className="orange-period">.</span></h1><p className="product-kicker">{product.kicker}</p><p className="product-description">{product.description}</p><div className="product-hero-actions">{isOSS ? <a className="primary-button" href={repoUrl} target="_blank" rel="noreferrer">View repository <Github size={15} /></a> : <BetaForm productName={product.name} />}<span className="product-hero-note">{isOSS ? "Public source / MIT license" : "A quiet note when it’s ready."}</span></div></div><div className="product-hero-visual"><ProductVisual product={product} /></div><div className="hero-scroll-label">PRODUCT — {product.index}</div></section>
+
+    {/* Piko Theme & Vibe Showcase */}
+    {product.slug === "piko" && (() => {
+      const pt = PIKO_THEMES[pikoTheme];
+      return (
+        <section
+          style={{
+            padding: "5vw 9.2vw",
+            background: pt.bg,
+            color: pt.ink,
+            borderBottom: `1px solid ${pt.line}`,
+            transition: "background 0.25s ease, color 0.25s ease",
+            fontFamily: pt.font,
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px", marginBottom: "28px" }}>
+            <div>
+              <div style={{ font: "500 10px 'DM Mono', monospace", letterSpacing: "0.08em", textTransform: "uppercase", color: pt.accent }}>
+                [ PIKO UI THEME PREVIEW • LIVE ]
+              </div>
+              <h2 style={{ font: pikoTheme === "doodle" ? `700 clamp(2rem, 3.8vw, 3.2rem)/1.05 ${pt.font}` : "600 clamp(2rem, 3.8vw, 3.2rem)/1.05 -apple-system, BlinkMacSystemFont, sans-serif", margin: "8px 0 0", letterSpacing: "-0.02em" }}>
+                Three built-in themes.
+              </h2>
+            </div>
+            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              {(Object.keys(PIKO_THEMES) as (keyof typeof PIKO_THEMES)[]).map((key) => {
+                const active = pikoTheme === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setPikoTheme(key)}
+                    style={{
+                      padding: "8px 16px",
+                      borderRadius: "99px",
+                      border: `1.5px solid ${active ? pt.accent : pt.line}`,
+                      background: active ? pt.accent : pt.panel,
+                      color: active ? (key === "dark" ? "#08080A" : "#FFFFFF") : pt.ink,
+                      font: "600 12px -apple-system, BlinkMacSystemFont, sans-serif",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {PIKO_THEMES[key].label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            style={{
+              background: pt.panel,
+              border: `1.5px solid ${pt.line}`,
+              borderRadius: pikoTheme === "doodle" ? "18px" : "12px",
+              padding: "24px",
+              boxShadow: pikoTheme === "doodle" ? "0 4px 6px rgba(0,0,0,0.16)" : "none",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "20px",
+              alignItems: "center",
+            }}
+          >
+            <div>
+              <div style={{ fontSize: "12px", color: pt.soft, marginBottom: "8px" }}>Pocket &amp; Note Types</div>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                {[
+                  { label: "Note", color: "#2C4A6E" },
+                  { label: "Link", color: "#2E6B4E" },
+                  { label: "File", color: "#A86C39" },
+                  { label: "Memory", color: "#BE4B76" },
+                  { label: "Reminder", color: "#D9442B" },
+                ].map((n) => (
+                  <span key={n.label} style={{ background: n.color, color: "#FFFFFF", padding: "5px 11px", borderRadius: "8px", fontSize: "12px", fontWeight: 600 }}>
+                    {n.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div style={{ fontSize: "13.5px", lineHeight: 1.55, color: pt.soft }}>
+              {pikoTheme === "doodle"
+                ? "Doodle mode uses warm paper (#EFE4D2), hand-inked wobbly borders (#2A1D17), Chalkboard SE titles, Noteworthy body text, and sticker shadows."
+                : pikoTheme === "light"
+                ? "Studio Light pairs #FFFFFF frosted HUD glass with #37352F ink, SF system typography, and 12px crisp corners."
+                : "Studio Dark pairs #101011 midnight frosted glass with #EDEDEF ink, #3FB2FF Wisp accent, and pure black Dynamic Island cards."}
+            </div>
+          </div>
+        </section>
+      );
+    })()}
+
+    {/* Capture Mobile Four Skies & Launch Reel Showcase */}
+    {product.slug === "capture-mobile" && (() => {
+      const sky = CAPTURE_SKIES[captureSky];
+      return (
+        <section
+          style={{
+            padding: "5vw 9.2vw",
+            background: sky.gradient,
+            color: sky.ink,
+            borderBottom: `1px solid ${sky.line}`,
+            transition: "all 0.35s ease",
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px", marginBottom: "28px" }}>
+            <div>
+              <div style={{ font: "500 9.5px 'IBM Plex Mono', monospace", letterSpacing: "0.12em", textTransform: "uppercase", color: captureSky === "night" ? "#C1CEE2" : "#FFFFFF" }}>
+                FOUR SKIES DESIGN SYSTEM • LIVE PREVIEW
+              </div>
+              <div style={{ display: "flex", alignItems: "baseline", gap: "14px", flexWrap: "wrap", marginTop: "6px" }}>
+                <span style={{ font: "400 38px/1 'Kaushan Script', cursive", color: "#FFFFFF", textShadow: "0 2px 12px rgba(0,0,0,0.22)" }}>
+                  Capture
+                </span>
+                <span style={{ font: "500 22px/1.15 'Newsreader', Georgia, serif", letterSpacing: "-0.02em", color: "#FFFFFF" }}>
+                  A sky that follows you.
+                </span>
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: "inline-flex",
+                gap: "6px",
+                background: "rgba(255,255,255,0.65)",
+                backdropFilter: "blur(10px)",
+                padding: "5px",
+                borderRadius: "99px",
+              }}
+            >
+              {(Object.keys(CAPTURE_SKIES) as (keyof typeof CAPTURE_SKIES)[]).map((key) => {
+                const active = captureSky === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setCaptureSky(key)}
+                    style={{
+                      padding: "7px 15px",
+                      borderRadius: "99px",
+                      border: "none",
+                      background: active ? CAPTURE_SKIES[key].btn : "transparent",
+                      color: active ? "#FFFFFF" : "#1B1B1F",
+                      font: "600 13px 'DM Sans', sans-serif",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {CAPTURE_SKIES[key].label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: "28px",
+              alignItems: "center",
+            }}
+          >
+            {/* Capture Mobile Reel Video */}
+            <div
+              style={{
+                background: sky.card,
+                border: `1px solid ${sky.line}`,
+                borderRadius: "24px",
+                padding: "12px",
+                boxShadow: "0 20px 50px rgba(0,0,0,0.18)",
+                maxWidth: "440px",
+                width: "100%",
+                margin: "0 auto",
+              }}
+            >
+              <video
+                src="/assets/video/capture-reel.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                style={{
+                  width: "100%",
+                  borderRadius: "16px",
+                  display: "block",
+                  background: "#070B14",
+                }}
+              />
+            </div>
+
+            {/* Capture Design Tokens & Tape Preview */}
+            <div
+              style={{
+                background: sky.card,
+                border: `1px solid ${sky.line}`,
+                borderRadius: "24px",
+                padding: "28px",
+                color: sky.ink,
+                boxShadow: "0 14px 36px rgba(0,0,0,0.1)",
+              }}
+            >
+              <span
+                style={{
+                  display: "inline-block",
+                  background: sky.tape,
+                  color: "#1B1B1F",
+                  font: "500 15px/1 'Caveat', cursive",
+                  padding: "5px 12px",
+                  borderRadius: "5px",
+                  transform: "rotate(-1deg)",
+                  marginBottom: "14px",
+                }}
+              >
+                {sky.label} sky • active tokens
+              </span>
+              <h3 style={{ font: "500 30px/1.15 'Newsreader', Georgia, serif", letterSpacing: "-0.02em", margin: "0 0 10px" }}>
+                Drop notes, voice &amp; photos. Ask any AI later.
+              </h3>
+              <p style={{ font: "400 14px/1.45 'DM Sans', sans-serif", color: sky.ink2, margin: "0 0 18px" }}>
+                Every screen reads from the active sky theme—mixing warm Newsreader serif headlines, DM Sans pill controls, IBM Plex Mono labels, and Caveat handwriting notes.
+              </p>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                <span style={{ background: sky.btn, color: "#FFFFFF", borderRadius: "99px", padding: "8px 16px", font: "500 13px 'DM Sans', sans-serif" }}>
+                  Primary Pill ({sky.btn})
+                </span>
+                <span style={{ background: sky.accent, color: captureSky === "night" ? "#070B14" : "#FFFFFF", borderRadius: "99px", padding: "8px 16px", font: "500 13px 'DM Sans', sans-serif" }}>
+                  Accent ({sky.accent})
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })()}
 
     {/* Live Interactive Product Web App Section */}
     {product.slug === "learnloop" && (
