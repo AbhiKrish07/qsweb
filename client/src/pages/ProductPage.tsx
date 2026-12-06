@@ -364,20 +364,21 @@ export default function ProductPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "minmax(0, 1.4fr) minmax(280px, 1fr)",
-              gap: "28px",
+              gridTemplateColumns: "auto minmax(280px, 1fr)",
+              gap: "36px",
               alignItems: "center",
             }}
           >
-            {/* Capture Mobile Reel Video */}
+            {/* Capture Mobile Reel Video (framed tightly to 9:16 reel aspect ratio, zero black bars) */}
             <div
               style={{
                 background: sky.card,
                 border: `1px solid ${sky.line}`,
                 borderRadius: "24px",
-                padding: "14px",
+                padding: "12px",
                 boxShadow: "0 20px 50px rgba(0,0,0,0.18)",
-                width: "100%",
+                width: "fit-content",
+                maxWidth: "100%",
                 margin: "0 auto",
               }}
             >
@@ -389,11 +390,13 @@ export default function ProductPage() {
                 playsInline
                 controls
                 style={{
-                  width: "100%",
-                  maxHeight: "540px",
+                  width: "auto",
+                  height: "540px",
+                  maxHeight: "70vh",
+                  maxWidth: "100%",
                   borderRadius: "16px",
                   display: "block",
-                  background: "#070B14",
+                  background: "transparent",
                 }}
               />
             </div>
