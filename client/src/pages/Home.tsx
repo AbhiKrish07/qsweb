@@ -488,9 +488,10 @@ function AppInlineWaitlist({ productName, slug }: { productName: string; slug: s
       onSubmit={submit}
       style={{
         display: "flex",
-        gap: "6px",
-        marginTop: "12px",
-        paddingTop: "12px",
+        gap: "8px",
+        marginTop: "6px",
+        paddingTop: "16px",
+        paddingBottom: "6px",
         borderTop: "1px dashed var(--line)",
       }}
     >
@@ -505,12 +506,12 @@ function AppInlineWaitlist({ productName, slug }: { productName: string; slug: s
         style={{
           flex: 1,
           minWidth: 0,
-          padding: "8px 12px",
+          padding: "10px 14px",
           borderRadius: btnRadius,
           border: "1px solid var(--line)",
           background: "var(--background)",
           color: "var(--foreground)",
-          font: "500 12px 'DM Sans', sans-serif",
+          font: "500 12.5px 'DM Sans', sans-serif",
           outline: "none",
         }}
       />
@@ -518,7 +519,7 @@ function AppInlineWaitlist({ productName, slug }: { productName: string; slug: s
         type="submit"
         disabled={status === "loading"}
         style={{
-          padding: "8px 14px",
+          padding: "10px 16px",
           borderRadius: btnRadius,
           border: "none",
           background: accentBg,
@@ -1345,9 +1346,9 @@ export default function Home({
             <div
               style={{
                 width: "100%",
-                height: "360px",
+                height: "410px",
                 position: "relative",
-                margin: "24px 0 36px",
+                margin: "48px 0 56px",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",

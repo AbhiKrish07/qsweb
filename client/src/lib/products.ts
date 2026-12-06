@@ -45,18 +45,18 @@ export const appFilterCategories = [
 ];
 
 export const allProductCategories = [
-  { id: "all" as const, label: "All Projects", short: "All", count: "07" },
+  { id: "all" as const, label: "All Projects", short: "All", count: "08" },
   { id: "flagship" as const, label: "Web & AI Apps", short: "Web", count: "02" },
   { id: "waitlist" as const, label: "Desktop & Mobile", short: "Native", count: "02" },
   { id: "open-source" as const, label: "Open Source", short: "Open Source", count: "01" },
-  { id: "research" as const, label: "Research & AI", short: "Research", count: "02" },
+  { id: "research" as const, label: "Research & AI", short: "Research", count: "03" },
 ];
 
 export const categories: { id: ProductCategory; label: string; short: string; count: string }[] = [
   { id: "flagship", label: "Web & AI Apps", short: "Apps", count: "02" },
   { id: "waitlist", label: "Desktop & Mobile", short: "Waitlist", count: "02" },
   { id: "open-source", label: "Open source", short: "Open source", count: "01" },
-  { id: "research", label: "Research & AI", short: "Research", count: "02" },
+  { id: "research", label: "Research & AI", short: "Research", count: "03" },
 ];
 
 export const products: Product[] = [
@@ -300,6 +300,33 @@ export const products: Product[] = [
   },
   {
     index: "02",
+    slug: "quantum",
+    name: "Q-UPI Quantum",
+    kicker: "Quantum-Enhanced UPI Anomaly & Fraud Console.",
+    section: "research",
+    category: "research",
+    status: "Live Console",
+    platform: "Quantum / AI",
+    color: "orange",
+    oneLiner: "Real-time UPI telemetry and quantum algorithmic anomaly detection.",
+    description: "Analyst console developed for the IBM Quantum Fall Fest, pairing quantum state circuit simulation with high-throughput UPI transactional verification and anomaly detection.",
+    tags: ["Quantum Computing", "Fintech Security", "Qubit Telemetry"],
+    metric: "99.8%",
+    metricLabel: "anomaly detection fidelity",
+    visual: "aethel",
+    image: "/assets/quiet/project-ibmquant.jpg",
+    problem: "High-volume transactional streams overwhelm classical rule-based fraud detection heuristics during sudden anomaly bursts.",
+    approach: "Combines quantum state vector analysis with classical streaming verification to spot non-linear anomaly patterns in sub-second time windows.",
+    bullets: [
+      "Quantum state circuit and qubit telemetry simulation",
+      "Sub-second UPI transaction fraud categorization",
+      "Interactive dark-mode analyst control console",
+    ],
+    github: "https://github.com/AbhiKrish07/IBMQUANT",
+    liveUrl: "https://ibmquant.vercel.app",
+  },
+  {
+    index: "03",
     slug: "autonav-fsd",
     name: "AutoNav FSD",
     kicker: "Intelligent Hazard Perception & Risk Justification.",
