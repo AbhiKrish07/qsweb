@@ -142,7 +142,7 @@ export default function ProductPage() {
     );
   const currentIndex = products.findIndex((item) => item.slug === product.slug);
   const nextProduct = products[(currentIndex + 1) % products.length];
-  const isOSS = product.category === "open-source";
+  const isOSS = product.category === "open-source" && !product.hasWaitlist;
   const repoUrl = product.github || "https://github.com/AbhiKrish07";
 
   return (
@@ -440,18 +440,6 @@ export default function ProductPage() {
         </section>
       );
     })()}
-
-    {/* Live Interactive Product Web App Section */}
-    {product.slug === "learnloop" && (
-      <section className="live-product-app-section" style={{ padding: "6vw 9.2vw", background: "var(--card)", borderBottom: "1px solid var(--line)" }}>
-        <div className="section-marker">[ LIVE INTERACTIVE DEMO ]</div>
-        <h2 style={{ font: "700 clamp(2.8rem, 5vw, 5.5rem)/.85 'Space Grotesk', sans-serif", letterSpacing: "-.08em", textTransform: "uppercase", margin: "14px 0 30px" }}>
-          Experience {product.name}<br /><em style={{ color: "var(--orange)", fontStyle: "normal" }}>live right now.</em>
-        </h2>
-
-        <LearnLoopLiveApp />
-      </section>
-    )}
 
     <section className="product-details"><div className="detail-stat"><span className="meta-label">Signal</span><strong>{product.metric}</strong><span>{product.metricLabel}</span></div><div className="detail-intro"><span className="section-marker">[ THE WHY ]</span><h2>{product.oneLiner}</h2></div><div className="detail-tags">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></section>
     <section className="problem-section"><div className="section-marker">[ THE PROBLEM ]</div><div className="problem-layout"><p className="problem-quote">“{product.problem}”</p><div className="approach-copy"><span className="meta-label">Our approach</span><p>{product.approach}</p></div></div></section>

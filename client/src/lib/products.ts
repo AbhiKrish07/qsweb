@@ -38,25 +38,25 @@ export type AppCategoryOrAll = "all" | "flagship" | "waitlist" | "open-source";
 export type ProductCategoryOrAll = "all" | ProductCategory;
 
 export const appFilterCategories = [
-  { id: "all" as const, label: "All Apps", short: "All", count: "05" },
-  { id: "flagship" as const, label: "Live Apps", short: "Live", count: "02" },
-  { id: "waitlist" as const, label: "Waitlist", short: "Waitlist", count: "02" },
+  { id: "all" as const, label: "All Apps (Waitlist)", short: "All", count: "05" },
+  { id: "flagship" as const, label: "Web & AI Apps", short: "Web", count: "02" },
+  { id: "waitlist" as const, label: "Desktop & Mobile", short: "Native", count: "02" },
   { id: "open-source" as const, label: "Open Source", short: "OSS", count: "01" },
 ];
 
 export const allProductCategories = [
-  { id: "all" as const, label: "All Projects", short: "All", count: "08" },
-  { id: "flagship" as const, label: "Live Apps", short: "Live", count: "02" },
-  { id: "waitlist" as const, label: "Waitlist Apps", short: "Waitlist", count: "02" },
+  { id: "all" as const, label: "All Projects", short: "All", count: "07" },
+  { id: "flagship" as const, label: "Web & AI Apps", short: "Web", count: "02" },
+  { id: "waitlist" as const, label: "Desktop & Mobile", short: "Native", count: "02" },
   { id: "open-source" as const, label: "Open Source", short: "Open Source", count: "01" },
-  { id: "research" as const, label: "Research & AI", short: "Research", count: "03" },
+  { id: "research" as const, label: "Research & AI", short: "Research", count: "02" },
 ];
 
 export const categories: { id: ProductCategory; label: string; short: string; count: string }[] = [
-  { id: "flagship", label: "Live Apps", short: "Apps", count: "02" },
-  { id: "waitlist", label: "Early Access Waitlist", short: "Waitlist", count: "02" },
+  { id: "flagship", label: "Web & AI Apps", short: "Apps", count: "02" },
+  { id: "waitlist", label: "Desktop & Mobile", short: "Waitlist", count: "02" },
   { id: "open-source", label: "Open source", short: "Open source", count: "01" },
-  { id: "research", label: "Research & AI", short: "Research", count: "03" },
+  { id: "research", label: "Research & AI", short: "Research", count: "02" },
 ];
 
 export const products: Product[] = [
@@ -70,8 +70,9 @@ export const products: Product[] = [
     kicker: "Thought, without the tax.",
     section: "apps",
     category: "flagship",
-    status: "Live App",
+    status: "Waitlist",
     platform: "Web",
+    hasWaitlist: true,
     color: "orange",
     oneLiner: "The quiet layer between having an idea and losing it.",
     description: "Ambient screen context and intent capture built for creative directors and software engineers who build fast. Captures fragments and unifies them into local searchable intelligence with zero friction.",
@@ -97,8 +98,9 @@ export const products: Product[] = [
     kicker: "Learning, with less ceremony.",
     section: "apps",
     category: "flagship",
-    status: "Live App",
+    status: "Waitlist",
     platform: "Web",
+    hasWaitlist: true,
     color: "cream",
     oneLiner: "Notebook-native learning coach & resonance synthesis engine.",
     description: "A frictionless loop for turning curiosity into durable understanding. Connects notes, source documents, and adaptive recall prompts with tight feedback loops and zero productivity theatre.",
@@ -244,8 +246,9 @@ export const products: Product[] = [
     kicker: "Smart Campus Debt & Shared Expense Platform.",
     section: "apps",
     category: "open-source",
-    status: "GDG Build",
+    status: "Waitlist",
     platform: "Flutter / Mobile",
+    hasWaitlist: true,
     color: "orange",
     oneLiner: "Mathematically exact expense splitting and peer debt settlement.",
     description: "Built for GDG with Flutter: net-flow circular debt minimization, OCR receipt item extraction, dual UPI and tokenized card checkouts, and collaborative campus group hubs.",
@@ -297,33 +300,6 @@ export const products: Product[] = [
   },
   {
     index: "02",
-    slug: "quantum",
-    name: "Q-UPI Quantum",
-    kicker: "Quantum-Enhanced UPI Anomaly & Fraud Console.",
-    section: "research",
-    category: "research",
-    status: "Live Console",
-    platform: "Quantum / AI",
-    color: "orange",
-    oneLiner: "Real-time UPI telemetry and quantum algorithmic anomaly detection.",
-    description: "Analyst console developed for the IBM Quantum Fall Fest, pairing quantum state circuit simulation with high-throughput UPI transactional verification and anomaly detection.",
-    tags: ["Quantum Computing", "Fintech Security", "Qubit Telemetry"],
-    metric: "99.8%",
-    metricLabel: "anomaly detection fidelity",
-    visual: "aethel",
-    image: "/assets/quiet/project-ibmquant.jpg",
-    problem: "High-volume transactional streams overwhelm classical rule-based fraud detection heuristics during sudden anomaly bursts.",
-    approach: "Combines quantum state vector analysis with classical streaming verification to spot non-linear anomaly patterns in sub-second time windows.",
-    bullets: [
-      "Quantum state circuit and qubit telemetry simulation",
-      "Sub-second UPI transaction fraud categorization",
-      "Interactive dark-mode analyst control console",
-    ],
-    github: "https://github.com/AbhiKrish07/IBMQUANT",
-    liveUrl: "https://ibmquant.vercel.app",
-  },
-  {
-    index: "03",
     slug: "autonav-fsd",
     name: "AutoNav FSD",
     kicker: "Intelligent Hazard Perception & Risk Justification.",

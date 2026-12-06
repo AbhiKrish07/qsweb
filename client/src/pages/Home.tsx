@@ -42,7 +42,7 @@ import Strands from "@/components/Strands";
 import HalftoneReveal from "@/components/HalftoneReveal";
 import TextLoop from "@/components/TextLoop";
 import AgencySection from "@/components/AgencySection";
-import CardSwap, { CardSwapItem } from "@/components/CardSwap";
+import CardSwap, { Card, CardSwapItem } from "@/components/CardSwap";
 import { BLOG_POSTS } from "@/pages/Notes";
 
 if (typeof window !== "undefined") {
@@ -1024,45 +1024,7 @@ export default function Home({
         });
       }
 
-      // 3. Open Source Product Cards Parallax Scrub
-      if (document.querySelector(".product-card")) {
-        gsap.utils.toArray<HTMLElement>(".product-card").forEach((card, i) => {
-          gsap.fromTo(
-            card,
-            { y: 40, opacity: 0.35 },
-            {
-              y: 0,
-              opacity: 1,
-              scrollTrigger: {
-                trigger: card,
-                start: "top 90%",
-                end: "top 55%",
-                scrub: 1,
-              },
-            }
-          );
-        });
-      }
-
-      // 4. Notes Grid Stagger Scrub
-      if (document.querySelector(".note-card")) {
-        gsap.utils.toArray<HTMLElement>(".note-card").forEach((card) => {
-          gsap.fromTo(
-            card,
-            { y: 35, opacity: 0.4 },
-            {
-              y: 0,
-              opacity: 1,
-              scrollTrigger: {
-                trigger: card,
-                start: "top 90%",
-                end: "top 60%",
-                scrub: 1,
-              },
-            }
-          );
-        });
-      }
+      // 3. Product & Note Cards stay crisp and 100% opaque (no scrubbed opacity fade)
 
       // 5. Closing Studio Ring Kinetic Rotation Scrub
       if (document.querySelector(".closing-ring")) {
@@ -1390,9 +1352,8 @@ export default function Home({
               }}
             >
               <CardSwap
-                items={cardSwapItems}
                 width={480}
-                height={320}
+                height={330}
                 cardDistance={60}
                 verticalDistance={52}
                 depth={90}
@@ -1412,7 +1373,52 @@ export default function Home({
                 onCardClick={() => {
                   playClick();
                 }}
-              />
+              >
+                {appProducts.map((app) => (
+                  <Card key={app.slug}>
+                    <div className="card-swap-item" style={{ height: "100%", display: "flex", flexDirection: "column" }}>
+                      <div className="card-swap-head">
+                        <span className="card-swap-icon" style={{ color: "var(--orange, #ff5a1f)", display: "flex", alignItems: "center" }}>
+                          <Globe size={13} />
+                        </span>
+                        <span className="card-swap-title">{app.name}</span>
+                        <span
+                          style={{
+                            marginLeft: "auto",
+                            fontSize: "10.5px",
+                            fontFamily: "'DM Mono', monospace",
+                            color: app.slug === "piko" ? "#3FB2FF" : "var(--orange, #ff5a1f)",
+                            letterSpacing: "0.04em",
+                            textTransform: "uppercase",
+                          }}
+                        >
+                          {app.status}
+                        </span>
+                      </div>
+                      {app.image ? (
+                        <div className="card-swap-media" style={{ flex: 1 }}>
+                          <img src={app.image} alt={app.name} draggable={false} />
+                        </div>
+                      ) : (
+                        <div style={{ flex: 1, display: "flex", overflow: "hidden", borderRadius: "10px" }}>
+                          <ProductVisual product={app} compact />
+                        </div>
+                      )}
+                      <div
+                        style={{
+                          padding: "8px 8px 4px",
+                          fontSize: "12px",
+                          lineHeight: "1.4",
+                          color: "rgba(255, 255, 255, 0.72)",
+                          fontFamily: "'Cabinet Grotesk', sans-serif",
+                        }}
+                      >
+                        {app.oneLiner}
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </CardSwap>
             </div>
 
             <div className="product-grid" style={{ marginTop: "28px" }}>

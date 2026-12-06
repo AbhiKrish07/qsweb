@@ -35,6 +35,8 @@ import {
   GraduationCap,
   LayoutTemplate,
   Newspaper,
+  Droplets,
+  Smartphone,
 } from "lucide-react";
 import { isSoundEnabled, toggleSound, playClick } from "./lib/sound";
 
@@ -114,16 +116,16 @@ const MEGA_MENUS = {
         color: "#ff5a1f",
       },
       {
-        title: "Capture Desktop",
-        desc: "Ambient screen context and intent capture built for macOS.",
-        href: "/products/capture",
+        title: "Piko (macOS)",
+        desc: "Desktop companion with Wisp, notch Dynamic Island, quick capture & lyrics.",
+        href: "/products/piko",
         shape: "soleil",
-        color: "#ff5a1f",
+        color: "#3FB2FF",
       },
       {
-        title: "Q-UPI Quantum",
-        desc: "Quantum computing algorithms for real-time banking and fraud telemetry.",
-        href: "/products/quantum",
+        title: "Capture Mobile",
+        desc: "Local-first Flutter notes & AI memory layer with MCP + OAuth 2.1.",
+        href: "/products/capture-mobile",
         shape: "etoile-dix",
         color: "#ff5a1f",
       },
@@ -1094,12 +1096,8 @@ function AppShell() {
         },
         menu: [
           {
-            label: "View Capture System Rationale",
+            label: "Join Capture Waitlist & Specs",
             onClick: () => setLocation("/products/capture"),
-          },
-          {
-            label: "Open Live Web App ↗",
-            onClick: () => window.open("https://capture-beta-two.vercel.app", "_blank"),
           },
           {
             label: "GitHub Source (capturerecursion) ↗",
@@ -1117,16 +1115,50 @@ function AppShell() {
         },
         menu: [
           {
-            label: "View LearnLoop Architecture",
+            label: "Join LearnLoop Waitlist & Specs",
             onClick: () => setLocation("/products/learnloop"),
-          },
-          {
-            label: "Open Live Web App ↗",
-            onClick: () => window.open("https://learnloop-qs.vercel.app", "_blank"),
           },
           {
             label: "GitHub Source (learnloop) ↗",
             onClick: () => window.open("https://github.com/AbhiKrish07/learnloop", "_blank"),
+          },
+        ],
+      },
+      {
+        icon: <Droplets size={19} color="#3FB2FF" />,
+        label: "Piko (macOS)",
+        active: location === "/products/piko",
+        onClick: () => {
+          playClick();
+          setLocation("/products/piko");
+        },
+        menu: [
+          {
+            label: "Join Piko Waitlist & Watch Film",
+            onClick: () => setLocation("/products/piko"),
+          },
+          {
+            label: "Three Built-in Themes & Specs",
+            onClick: () => setLocation("/products/piko"),
+          },
+        ],
+      },
+      {
+        icon: <Smartphone size={19} />,
+        label: "Capture Mobile",
+        active: location === "/products/capture-mobile",
+        onClick: () => {
+          playClick();
+          setLocation("/products/capture-mobile");
+        },
+        menu: [
+          {
+            label: "Join Capture Mobile Waitlist",
+            onClick: () => setLocation("/products/capture-mobile"),
+          },
+          {
+            label: "Four Skies & MCP Architecture",
+            onClick: () => setLocation("/products/capture-mobile"),
           },
         ],
       },
@@ -1140,80 +1172,16 @@ function AppShell() {
         },
         menu: [
           {
-            label: "Read Published Paper (Zenodo DOI) ↗",
-            onClick: () => window.open("https://zenodo.org/records/24623646", "_blank"),
+            label: "View SCTM System Rationale",
+            onClick: () => setLocation("/products/sctm"),
           },
           {
             label: "Open Traffic Telemetry Simulator ↗",
             onClick: () => window.open("https://sctm.vercel.app", "_blank"),
           },
           {
-            label: "View SCTM System Rationale",
-            onClick: () => setLocation("/products/sctm"),
-          },
-          {
             label: "GitHub Source (SCTM) ↗",
             onClick: () => window.open("https://github.com/AbhiKrish07/SCTM", "_blank"),
-          },
-        ],
-      },
-      {
-        icon: <ShieldCheck size={19} />,
-        label: "Q-UPI Quantum",
-        active: location === "/products/quantum",
-        onClick: () => {
-          playClick();
-          setLocation("/products/quantum");
-        },
-        menu: [
-          {
-            label: "View IBM Quantum Telemetry",
-            onClick: () => setLocation("/products/quantum"),
-          },
-          {
-            label: "Open Live Demo ↗",
-            onClick: () => window.open("https://ibmquant.vercel.app", "_blank"),
-          },
-          {
-            label: "GitHub Source (IBMQUANT) ↗",
-            onClick: () => window.open("https://github.com/AbhiKrish07/IBMQUANT", "_blank"),
-          },
-        ],
-      },
-      {
-        icon: <GraduationCap size={19} />,
-        label: "Research Paper",
-        badge: "DOI",
-        active: ["/research", "/foundations"].includes(location),
-        onClick: () => {
-          playClick();
-          window.open("https://zenodo.org/records/24623646", "_blank");
-        },
-        menu: [
-          {
-            label: "Read Published Paper (Zenodo DOI) ↗",
-            onClick: () => window.open("https://zenodo.org/records/24623646", "_blank"),
-          },
-          {
-            label: "Theoretical Foundations (/research)",
-            onClick: () => setLocation("/research"),
-          },
-          {
-            label: "SCTM Tensor Architecture",
-            onClick: () => setLocation("/products/sctm"),
-          },
-          { separator: true },
-          {
-            label: "Campus QuickSplit (GDG FinTech) ↗",
-            onClick: () => setLocation("/products/campus-quicksplit"),
-          },
-          {
-            label: "AutoNav FSD (Safety Net) ↗",
-            onClick: () => setLocation("/products/autonav-fsd"),
-          },
-          {
-            label: "All Repositories (@AbhiKrish07) ↗",
-            onClick: () => window.open("https://github.com/AbhiKrish07", "_blank"),
           },
         ],
       },
