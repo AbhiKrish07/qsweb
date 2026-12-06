@@ -23,7 +23,16 @@ import {
   Zap,
 } from "lucide-react";
 import { Link } from "wouter";
-import { categories, allProductCategories, getCategoryLabel, products, type Product, type ProductCategory, type ProductCategoryOrAll } from "@/lib/products";
+import {
+  appFilterCategories,
+  appProducts,
+  categories,
+  getCategoryLabel,
+  products,
+  researchProducts,
+  type AppCategoryOrAll,
+  type Product,
+} from "@/lib/products";
 import { toast } from "sonner";
 import { playClick } from "@/lib/sound";
 import QuietStudioLab3D from "@/components/QuietStudioLab3D";
@@ -130,6 +139,167 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
           <span className="aethel-label">LOCAL RUNTIME</span>
         </>
       )}
+      {product.visual === "piko" && (
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            minHeight: compact ? "168px" : "220px",
+            background: "linear-gradient(160deg, #10131a 0%, #171923 100%)",
+            borderRadius: "10px",
+            padding: "14px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            border: "1px solid rgba(255,255,255,0.08)",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          {/* Notch Dynamic Island Pill */}
+          <div
+            style={{
+              margin: "0 auto",
+              background: "#090a0d",
+              border: "1px solid rgba(255,255,255,0.12)",
+              borderRadius: "999px",
+              padding: "6px 14px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "10px",
+              boxShadow: "0 8px 24px rgba(0,0,0,0.45)",
+            }}
+          >
+            <span
+              style={{
+                width: "10px",
+                height: "10px",
+                borderRadius: "50% 50% 50% 10%",
+                transform: "rotate(-45deg)",
+                background: "linear-gradient(135deg, #60a5fa, #2563eb)",
+                boxShadow: "0 0 10px rgba(59,130,246,0.65)",
+                display: "inline-block",
+              }}
+            />
+            <span style={{ font: "600 10px 'DM Mono', monospace", color: "#f4f4f5", letterSpacing: "0.04em" }}>
+              WISP • DYNAMIC ISLAND
+            </span>
+            <span style={{ font: "500 9px 'DM Mono', monospace", color: "#ff5a1f" }}>⌃⌥P</span>
+          </div>
+
+          {/* Center Wisp & Speech Bubble */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "14px", margin: "12px 0" }}>
+            <div
+              style={{
+                width: "42px",
+                height: "46px",
+                borderRadius: "50% 50% 45% 45% / 60% 60% 40% 40%",
+                background: "radial-gradient(circle at 35% 30%, #93c5fd, #2563eb 75%)",
+                boxShadow: "0 0 24px rgba(37,99,235,0.45)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                border: "1px solid rgba(255,255,255,0.22)",
+                flexShrink: 0,
+              }}
+            >
+              <div
+                style={{
+                  width: "26px",
+                  height: "11px",
+                  borderRadius: "999px",
+                  background: "#0b1020",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-around",
+                  padding: "0 4px",
+                }}
+              >
+                <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#93c5fd" }} />
+                <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#93c5fd" }} />
+              </div>
+            </div>
+            <div
+              style={{
+                background: "rgba(255,255,255,0.06)",
+                border: "1px solid rgba(255,255,255,0.1)",
+                borderRadius: "10px",
+                padding: "8px 11px",
+                font: "500 11px/1.35 'DM Sans', sans-serif",
+                color: "rgba(255,255,255,0.88)",
+                maxWidth: "210px",
+              }}
+            >
+              “Finish Piko notes @5pm”
+              <div style={{ font: "500 9px 'DM Mono', monospace", color: "#60a5fa", marginTop: "3px" }}>
+                POCKET • LYRICS • MIXER
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: "flex", justifyContent: "space-between", font: "500 9.5px 'DM Mono', monospace", color: "rgba(255,255,255,0.45)" }}>
+            <span>MACOS 14+ • SWIFT</span>
+            <span>LOCAL POCKET.JSON</span>
+          </div>
+        </div>
+      )}
+      {product.visual === "capture-mobile" && (
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            minHeight: compact ? "168px" : "220px",
+            background: "linear-gradient(155deg, #1b2234 0%, #141413 65%, #231915 100%)",
+            borderRadius: "10px",
+            padding: "14px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            border: "1px solid rgba(255,255,255,0.08)",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span style={{ font: "600 10px 'DM Mono', monospace", color: "#fb923c", letterSpacing: "0.06em" }}>
+              FOUR SKIES • LOCAL-FIRST
+            </span>
+            <span
+              style={{
+                font: "500 9.5px 'DM Mono', monospace",
+                color: "#e4e4e7",
+                background: "rgba(255,255,255,0.08)",
+                padding: "2px 7px",
+                borderRadius: "4px",
+              }}
+            >
+              MCP + OAUTH 2.1
+            </span>
+          </div>
+
+          <div
+            style={{
+              background: "rgba(250,249,245,0.06)",
+              border: "1px solid rgba(255,255,255,0.12)",
+              borderRadius: "10px",
+              padding: "11px 12px",
+              margin: "10px 0",
+            }}
+          >
+            <div style={{ font: "600 11.5px 'DM Sans', sans-serif", color: "#faf9f5", marginBottom: "4px" }}>
+              “Use my Goa 2026 pack from Capture”
+            </div>
+            <div style={{ font: "400 10.5px 'DM Mono', monospace", color: "rgba(255,255,255,0.6)" }}>
+              Drop notes, voice, photos → Claude / ChatGPT / Gemini
+            </div>
+          </div>
+
+          <div style={{ display: "flex", justifyContent: "space-between", font: "500 9.5px 'DM Mono', monospace", color: "rgba(255,255,255,0.45)" }}>
+            <span>FLUTTER • ANDROID APK 1.2.0</span>
+            <span>BYO KEY / OLLAMA</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -149,6 +319,113 @@ function CategoryTab({
       <span>{category.label}</span>
       <ArrowRight size={14} className="tab-arrow" />
     </button>
+  );
+}
+
+function AppInlineWaitlist({ productName }: { productName: string }) {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "done">("idle");
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const clean = email.trim();
+    if (!clean || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+    setStatus("loading");
+    try {
+      await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: clean,
+          source: `${productName} Waitlist`,
+          ownerNotification: "glexionstriker@gmail.com",
+        }),
+      });
+    } catch {
+      /* fallback */
+    }
+    setStatus("done");
+    toast.success(`You're on the ${productName} waitlist!`);
+  };
+
+  if (status === "done") {
+    return (
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          padding: "10px 12px",
+          borderRadius: "8px",
+          background: "color-mix(in srgb, var(--orange) 12%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--orange) 35%, transparent)",
+          font: "600 11px 'DM Mono', monospace",
+          color: "var(--orange)",
+          marginTop: "12px",
+        }}
+      >
+        <Check size={14} />
+        <span>On the {productName} waitlist — we’ll email you!</span>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={submit}
+      style={{
+        display: "flex",
+        gap: "6px",
+        marginTop: "12px",
+        paddingTop: "12px",
+        borderTop: "1px dashed var(--line)",
+      }}
+    >
+      <input
+        type="email"
+        required
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder={`Join ${productName} waitlist (email)`}
+        aria-label={`Join ${productName} waitlist`}
+        disabled={status === "loading"}
+        style={{
+          flex: 1,
+          minWidth: 0,
+          padding: "8px 11px",
+          borderRadius: "7px",
+          border: "1px solid var(--line)",
+          background: "var(--background)",
+          color: "var(--foreground)",
+          font: "500 12px 'DM Sans', sans-serif",
+          outline: "none",
+        }}
+      />
+      <button
+        type="submit"
+        disabled={status === "loading"}
+        style={{
+          padding: "8px 13px",
+          borderRadius: "7px",
+          border: "none",
+          background: "var(--orange)",
+          color: "#fff",
+          font: "600 10.5px 'DM Mono', monospace",
+          textTransform: "uppercase",
+          letterSpacing: "0.04em",
+          cursor: "pointer",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "5px",
+          flexShrink: 0,
+        }}
+      >
+        {status === "loading" ? <LoaderCircle size={13} className="spin" /> : <>Waitlist <ArrowRight size={12} /></>}
+      </button>
+    </form>
   );
 }
 
@@ -174,7 +451,7 @@ function ProductCard({ product, featured = false }: { product: Product; featured
     <div className={`product-card ${featured ? "featured" : ""}`}>
       <div className="card-meta">
         <span className="card-meta-category">
-          {product.index} — {getCategoryLabel(product.category)}
+          {product.index} — {product.platform ? `${product.platform}` : getCategoryLabel(product.category)}
         </span>
         <span className={`status status-${product.color}`}>{product.status}</span>
       </div>
@@ -201,15 +478,19 @@ function ProductCard({ product, featured = false }: { product: Product; featured
         ))}
       </div>
 
+      {product.hasWaitlist && <AppInlineWaitlist productName={product.name} />}
+
       <div className="project-card-interactive-links">
-        <Link href={projectHref} className="project-quick-link" title="Open Interactive App & Demo">
+        <Link href={projectHref} className="project-quick-link" title="Open Full Specs & Details">
           <Globe size={13} />
-          <span>Interactive App</span>
+          <span>{product.hasWaitlist ? "Full Concept & Specs" : "Interactive App"}</span>
         </Link>
-        <a href={codeHref} target="_blank" rel="noreferrer" className="project-quick-link" title="View Source Code on GitHub">
-          <Github size={13} />
-          <span>Source Code</span>
-        </a>
+        {product.github && (
+          <a href={codeHref} target="_blank" rel="noreferrer" className="project-quick-link" title="View Source Code on GitHub">
+            <Github size={13} />
+            <span>Source Code</span>
+          </a>
+        )}
         {product.paperUrl ? (
           <a
             href={product.paperUrl}
@@ -479,7 +760,7 @@ export default function Home({
   defaultSection?: string;
   onOpenContact?: () => void;
 }) {
-  const [activeCategory, setActiveCategory] = useState<ProductCategoryOrAll>("all");
+  const [activeCategory, setActiveCategory] = useState<AppCategoryOrAll>("all");
   const [query, setQuery] = useState("");
   const [openNote, setOpenNote] = useState<number | null>(null);
   const homeRef = useRef<HTMLDivElement>(null);
@@ -508,10 +789,10 @@ export default function Home({
     return () => clearTimeout(timer);
   }, [defaultSection]);
 
-  // Filter products across categories with search support
-  const displayProducts = useMemo(
+  // Filter applications across categories with search support
+  const displayApps = useMemo(
     () =>
-      products.filter((product) => {
+      appProducts.filter((product) => {
         const matchesCategory = activeCategory === "all" || product.category === activeCategory;
         const matchesQuery =
           !query ||
@@ -524,20 +805,22 @@ export default function Home({
   );
 
   const cardSwapItems: CardSwapItem[] = useMemo(() => {
-    return displayProducts.map((p) => ({
-      title: p.name,
-      image: p.image,
-      category: getCategoryLabel(p.category),
-      oneLiner: p.oneLiner,
-      slug: p.slug,
-      alt: p.name,
-      icon: (
-        <span style={{ color: "var(--orange, #ff5a1f)", display: "flex", alignItems: "center" }}>
-          {p.category === "flagship" ? <Globe size={13} /> : p.category === "open-source" ? <Github size={13} /> : <Layers size={13} />}
-        </span>
-      ),
-    }));
-  }, [displayProducts]);
+    return products
+      .filter((p) => Boolean(p.image))
+      .map((p) => ({
+        title: p.name,
+        image: p.image,
+        category: getCategoryLabel(p.category),
+        oneLiner: p.oneLiner,
+        slug: p.slug,
+        alt: p.name,
+        icon: (
+          <span style={{ color: "var(--orange, #ff5a1f)", display: "flex", alignItems: "center" }}>
+            {p.category === "flagship" ? <Globe size={13} /> : p.category === "open-source" ? <Github size={13} /> : <Layers size={13} />}
+          </span>
+        ),
+      }));
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -935,7 +1218,7 @@ export default function Home({
             />
           </div>
 
-          {/* Section 1: Open Source Applications & Software */}
+          {/* Section 1: Applications & Software */}
           <section
             className="products-section"
             id="apps"
@@ -944,15 +1227,15 @@ export default function Home({
             <div className="section-heading compact-heading">
               <div>
                 <div className="section-marker" style={{ color: "var(--orange)" }}>
-                  [ 01 — OPEN CORE APPLICATIONS &amp; SOFTWARE ]
+                  [ 01 — APPLICATIONS &amp; SOFTWARE ]
                 </div>
                 <h2>
                   Things in
                   <br />
                   <em>motion.</em>
                 </h2>
-                <p className="section-description" style={{ marginTop: "12px", color: "var(--muted-ink)", maxWidth: "520px" }}>
-                  All 6 production applications, research engines, and open-core systems built for zero friction, complete privacy, and continuous flow.
+                <p className="section-description" style={{ marginTop: "12px", color: "var(--muted-ink)", maxWidth: "540px" }}>
+                  Web, macOS, and mobile apps built for zero friction, local-first privacy, and continuous flow—including early access waitlists for Piko and Capture Mobile.
                 </p>
               </div>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
@@ -967,9 +1250,9 @@ export default function Home({
               </div>
             </div>
 
-            {/* Category Filter Tabs */}
+            {/* Category Filter Tabs (Apps Only) */}
             <div className="category-tabs" style={{ marginTop: "3.5vw" }}>
-              {allProductCategories.map((cat) => (
+              {appFilterCategories.map((cat) => (
                 <button
                   key={cat.id}
                   className={`category-tab ${activeCategory === cat.id ? "active" : ""}`}
@@ -1025,7 +1308,7 @@ export default function Home({
             </div>
 
             <div className="product-grid" style={{ marginTop: "28px" }}>
-              {displayProducts.map((product) => (
+              {displayApps.map((product) => (
                 <ProductCard
                   key={product.slug}
                   product={product}
@@ -1035,11 +1318,49 @@ export default function Home({
             </div>
           </section>
 
-          {/* Section 2: Blog & Research Journal */}
-          <section className="notes-section" id="notes" style={{ padding: "7vw 9.2vw", background: "var(--card)", borderTop: "1px solid var(--line)" }}>
+          {/* Section 2: Research Concepts & AI Systems */}
+          <section
+            className="products-section"
+            id="research-concepts"
+            style={{ padding: "7vw 9.2vw", background: "var(--card)", borderTop: "1px solid var(--line)" }}
+          >
             <div className="section-heading compact-heading">
               <div>
-                <div className="section-marker">[ 02 — THE RESEARCH JOURNAL &amp; BLOG ]</div>
+                <div className="section-marker" style={{ color: "var(--orange)" }}>
+                  [ 02 — RESEARCH CONCEPTS &amp; AI SYSTEMS ]
+                </div>
+                <h2>
+                  Research
+                  <br />
+                  <em>concepts &amp; AI.</em>
+                </h2>
+                <p className="section-description" style={{ marginTop: "12px", color: "var(--muted-ink)", maxWidth: "540px" }}>
+                  Independent AI memory architectures, quantum anomaly telemetry, and deterministic safety engines.
+                </p>
+              </div>
+              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
+                <Link href="/research" className="outline-button">
+                  View Research Lab <ArrowUpRight size={14} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="product-grid" style={{ marginTop: "3.5vw" }}>
+              {researchProducts.map((product) => (
+                <ProductCard
+                  key={product.slug}
+                  product={product}
+                  featured={false}
+                />
+              ))}
+            </div>
+          </section>
+
+          {/* Section 3: Blog & Research Journal */}
+          <section className="notes-section" id="notes" style={{ padding: "7vw 9.2vw", background: "var(--background)", borderTop: "1px solid var(--line)" }}>
+            <div className="section-heading compact-heading">
+              <div>
+                <div className="section-marker">[ 03 — THE RESEARCH JOURNAL &amp; BLOG ]</div>
                 <h2>
                   Thinking
                   <br />
@@ -1089,7 +1410,7 @@ export default function Home({
           <section className="research-preview-section" id="foundations" style={{ padding: "7vw 9.2vw", background: "var(--card)", borderTop: "1px solid var(--line)" }}>
             <div className="section-heading compact-heading">
               <div>
-                <div className="section-marker">[ 03 — THEORETICAL FOUNDATIONS &amp; RESEARCH ]</div>
+                <div className="section-marker">[ 04 — THEORETICAL FOUNDATIONS &amp; RESEARCH ]</div>
                 <h2>
                   Theoretical
                   <br />

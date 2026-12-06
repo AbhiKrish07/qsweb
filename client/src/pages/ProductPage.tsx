@@ -16,29 +16,34 @@ function BetaForm({ productName }: { productName: string }) {
       return;
     }
     try {
-      await fetch("/api/subscribe", {
+      await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, page: `Product - ${productName}`, target: "glexionstriker@gmail.com" }),
+        body: JSON.stringify({
+          email,
+          source: `${productName} Waitlist`,
+          page: `Product - ${productName}`,
+          target: "glexionstriker@gmail.com",
+        }),
       });
     } catch {
       /* fallback */
     }
     setSubmitted(true);
-    toast(`Request sent to glexionstriker@gmail.com! You’re on the ${productName} list.`);
+    toast(`You’re on the ${productName} waitlist!`);
   };
-  if (submitted) return <div className="beta-success"><Check size={15} /> You’re on the signal.</div>;
+  if (submitted) return <div className="beta-success"><Check size={15} /> You’re on the {productName} waitlist.</div>;
   return (
     <form className="beta-form" onSubmit={submit}>
       <input
-        aria-label={`${productName} beta email`}
+        aria-label={`${productName} waitlist email`}
         value={email}
         onChange={(event) => setEmail(event.target.value)}
         placeholder="your@email.com"
         type="email"
       />
       <button type="submit">
-        Request access <MoveUpRight size={14} />
+        Join waitlist <MoveUpRight size={14} />
       </button>
     </form>
   );
@@ -94,6 +99,65 @@ export default function ProductPage() {
     <section className="product-details"><div className="detail-stat"><span className="meta-label">Signal</span><strong>{product.metric}</strong><span>{product.metricLabel}</span></div><div className="detail-intro"><span className="section-marker">[ THE WHY ]</span><h2>{product.oneLiner}</h2></div><div className="detail-tags">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></section>
     <section className="problem-section"><div className="section-marker">[ THE PROBLEM ]</div><div className="problem-layout"><p className="problem-quote">“{product.problem}”</p><div className="approach-copy"><span className="meta-label">Our approach</span><p>{product.approach}</p></div></div></section>
     <section className="principles-section"><div className="section-heading compact-heading"><div><div className="section-marker">[ THE DETAILS ]</div><h2>Designed to<br /><em>disappear.</em></h2></div><span className="principles-index">{product.index} — 03</span></div><div className="principles-list">{product.bullets.map((bullet, index) => <div className="principle-row" key={bullet}><span>0{index + 1}</span><p>{bullet}</p><Check size={16} /></div>)}</div></section>
+    {product.features && product.features.length > 0 && (
+      <section className="principles-section" style={{ borderTop: "1px solid var(--line)", background: "var(--card)" }}>
+        <div className="section-heading compact-heading">
+          <div>
+            <div className="section-marker">[ ARCHITECTURE &amp; CAPABILITIES ]</div>
+            <h2>
+              Full feature
+              <br />
+              <em>breakdown.</em>
+            </h2>
+          </div>
+          <span className="principles-index">{product.platform || product.status}</span>
+        </div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+            gap: "20px",
+            marginTop: "32px",
+          }}
+        >
+          {product.features.map((group) => (
+            <div
+              key={group.title}
+              style={{
+                border: "1px solid var(--line)",
+                borderRadius: "14px",
+                padding: "22px",
+                background: "var(--background)",
+                display: "flex",
+                flexDirection: "column",
+                gap: "12px",
+              }}
+            >
+              <h3 style={{ font: "600 16px/1.25 'Space Grotesk', sans-serif", letterSpacing: "-0.02em", margin: 0 }}>
+                {group.title}
+              </h3>
+              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "9px" }}>
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "8px",
+                      font: "400 13px/1.5 'DM Sans', sans-serif",
+                      color: "var(--muted-ink)",
+                    }}
+                  >
+                    <Check size={13} style={{ color: "var(--orange)", marginTop: "3px", flexShrink: 0 }} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
     <section className="product-cta"><div><span className="section-marker">[ KEEP IN THE LOOP ]</span><h2>Make room<br /><em>for the useful.</em></h2></div>{isOSS ? <a className="outline-button" href={repoUrl} target="_blank" rel="noreferrer">Open {product.name} on GitHub <Github size={14} /></a> : <BetaForm productName={product.name} />}</section>
     <section className="next-product"><div><span className="section-marker">[ KEEP EXPLORING ]</span><p>Next up</p><Link href={`/products/${nextProduct.slug}`}><h2>{nextProduct.name}<span className="orange-period">.</span></h2><ArrowRight size={25} /></Link></div><div className="next-mini-visual"><ProductVisual product={nextProduct} compact /></div></section>
   </div>
