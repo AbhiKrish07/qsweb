@@ -142,12 +142,13 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
       {product.visual === "piko" && (
         <div
           style={{
+            boxSizing: "border-box",
             width: "100%",
             height: "100%",
-            minHeight: compact ? "188px" : "240px",
-            background: "radial-gradient(circle at 50% 0%, rgba(63, 178, 255, 0.14) 0%, transparent 55%), #08080A",
+            minHeight: compact ? "200px" : "420px",
+            background: "radial-gradient(circle at 50% 0%, rgba(63, 178, 255, 0.16) 0%, transparent 55%), #08080A",
             borderRadius: "14px",
-            padding: "12px 14px 14px",
+            padding: compact ? "12px 14px 14px" : "18px 24px 22px",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -159,45 +160,45 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
           {/* Notch Dynamic Island Pill (pure black, continuous bottom corners) */}
           <div
             style={{
-              margin: "-12px auto 0",
+              margin: compact ? "-12px auto 0" : "-18px auto 0",
               background: "#000000",
-              border: "1px solid rgba(255,255,255,0.1)",
+              border: "1px solid rgba(255,255,255,0.12)",
               borderTop: "none",
               borderRadius: "0 0 18px 18px",
-              padding: "7px 14px",
+              padding: compact ? "7px 14px" : "10px 20px",
               display: "inline-flex",
               alignItems: "center",
               gap: "10px",
               boxShadow: "0 10px 28px rgba(0,0,0,0.65)",
             }}
           >
-            <div style={{ display: "flex", alignItems: "flex-end", gap: "2px", height: "12px" }}>
+            <div style={{ display: "flex", alignItems: "flex-end", gap: "2px", height: compact ? "12px" : "14px" }}>
               <span style={{ width: "3px", height: "7px", borderRadius: "1.5px", background: "#3FB2FF" }} />
               <span style={{ width: "3px", height: "12px", borderRadius: "1.5px", background: "#3FB2FF" }} />
               <span style={{ width: "3px", height: "9px", borderRadius: "1.5px", background: "#3FB2FF" }} />
             </div>
-            <span style={{ font: "600 10.5px -apple-system, BlinkMacSystemFont, sans-serif", color: "#FFFFFF", letterSpacing: "-0.01em" }}>
+            <span style={{ font: `600 ${compact ? "10.5px" : "12px"} -apple-system, BlinkMacSystemFont, sans-serif`, color: "#FFFFFF", letterSpacing: "-0.01em" }}>
               Piko Island
             </span>
-            <span style={{ font: "500 9.5px -apple-system, BlinkMacSystemFont, sans-serif", color: "rgba(255,255,255,0.55)" }}>
+            <span style={{ font: `500 ${compact ? "9.5px" : "11px"} -apple-system, BlinkMacSystemFont, sans-serif`, color: "rgba(255,255,255,0.55)" }}>
               ⌃⌥P
             </span>
           </div>
 
           {/* Center Wisp (exact gradient #52E5FF -> #2B6CF5, #17122B outline & visor, #C7FAFF eyes, #45A8FA sparks) */}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "14px", margin: "10px 0" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: compact ? "14px" : "22px", margin: "12px 0", width: "100%" }}>
             <div style={{ position: "relative", flexShrink: 0 }}>
               {/* Spark dots */}
-              <span style={{ position: "absolute", top: "-5px", left: "-6px", width: "6px", height: "6px", borderRadius: "50%", background: "#45A8FA", border: "1.5px solid #17122B" }} />
-              <span style={{ position: "absolute", bottom: "2px", right: "-7px", width: "5px", height: "5px", borderRadius: "50%", background: "#45A8FA", border: "1.5px solid #17122B" }} />
+              <span style={{ position: "absolute", top: "-5px", left: "-6px", width: "7px", height: "7px", borderRadius: "50%", background: "#45A8FA", border: "1.5px solid #17122B" }} />
+              <span style={{ position: "absolute", bottom: "2px", right: "-7px", width: "6px", height: "6px", borderRadius: "50%", background: "#45A8FA", border: "1.5px solid #17122B" }} />
               <div
                 style={{
-                  width: "44px",
-                  height: "48px",
+                  width: compact ? "46px" : "74px",
+                  height: compact ? "50px" : "80px",
                   borderRadius: "50% 50% 45% 45% / 60% 60% 40% 40%",
                   background: "linear-gradient(135deg, #52E5FF 0%, #2B6CF5 100%)",
-                  border: "2px solid #17122B",
-                  boxShadow: "0 0 0 2px rgba(255,255,255,0.9), 0 8px 24px rgba(63,178,255,0.35)",
+                  border: "2.5px solid #17122B",
+                  boxShadow: "0 0 0 2.5px rgba(255,255,255,0.92), 0 12px 32px rgba(63,178,255,0.42)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -207,10 +208,10 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
                 <span
                   style={{
                     position: "absolute",
-                    top: "6px",
-                    left: "8px",
-                    width: "10px",
-                    height: "6px",
+                    top: compact ? "6px" : "10px",
+                    left: compact ? "8px" : "13px",
+                    width: compact ? "10px" : "16px",
+                    height: compact ? "6px" : "9px",
                     borderRadius: "50%",
                     background: "rgba(255,255,255,0.45)",
                     transform: "rotate(-25deg)",
@@ -218,19 +219,19 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
                 />
                 <div
                   style={{
-                    width: "28px",
-                    height: "12px",
+                    width: compact ? "28px" : "44px",
+                    height: compact ? "12px" : "18px",
                     borderRadius: "999px",
                     background: "#17122B",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-around",
-                    padding: "0 4px",
-                    marginTop: "4px",
+                    padding: "0 5px",
+                    marginTop: compact ? "4px" : "6px",
                   }}
                 >
-                  <span style={{ width: "4.5px", height: "4.5px", borderRadius: "50%", background: "#C7FAFF" }} />
-                  <span style={{ width: "4.5px", height: "4.5px", borderRadius: "50%", background: "#C7FAFF" }} />
+                  <span style={{ width: compact ? "4.5px" : "7px", height: compact ? "4.5px" : "7px", borderRadius: "50%", background: "#C7FAFF" }} />
+                  <span style={{ width: compact ? "4.5px" : "7px", height: compact ? "4.5px" : "7px", borderRadius: "50%", background: "#C7FAFF" }} />
                 </div>
               </div>
             </div>
@@ -239,19 +240,19 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
             <div
               style={{
                 background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                borderRadius: "14px",
-                padding: "9px 11px",
-                maxWidth: "225px",
+                border: "1px solid rgba(255,255,255,0.12)",
+                borderRadius: compact ? "14px" : "18px",
+                padding: compact ? "10px 12px" : "16px 18px",
+                maxWidth: compact ? "240px" : "320px",
                 flex: 1,
               }}
             >
-              <div style={{ font: "600 11px/1.3 -apple-system, BlinkMacSystemFont, sans-serif", color: "#EDEDEF" }}>
+              <div style={{ font: `600 ${compact ? "11.5px" : "15px"}/1.3 -apple-system, BlinkMacSystemFont, sans-serif`, color: "#EDEDEF" }}>
                 Make your Mac feel <span style={{ color: "#3FB2FF" }}>alive</span>.
               </div>
               {/* 4px timeline */}
-              <div style={{ marginTop: "7px", display: "flex", alignItems: "center", gap: "6px" }}>
-                <div style={{ flex: 1, height: "4px", borderRadius: "99px", background: "rgba(255,255,255,0.22)", position: "relative" }}>
+              <div style={{ marginTop: compact ? "8px" : "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <div style={{ flex: 1, height: compact ? "4px" : "5px", borderRadius: "99px", background: "rgba(255,255,255,0.22)", position: "relative" }}>
                   <div style={{ width: "58%", height: "100%", borderRadius: "99px", background: "#FFFFFF" }} />
                   <span style={{ position: "absolute", left: "56%", top: "-3.5px", width: "11px", height: "11px", borderRadius: "50%", background: "#FFFFFF" }} />
                 </div>
@@ -260,7 +261,7 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
           </div>
 
           {/* Note Type Color Pills */}
-          <div style={{ display: "flex", gap: "5px", flexWrap: "wrap", justifyContent: "center" }}>
+          <div style={{ display: "flex", gap: compact ? "5px" : "8px", flexWrap: "wrap", justifyContent: "center" }}>
             {[
               { label: "Note", bg: "#2C4A6E" },
               { label: "Link", bg: "#2E6B4E" },
@@ -273,8 +274,8 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
                 style={{
                   background: t.bg,
                   color: "#FFFFFF",
-                  font: "600 9px -apple-system, BlinkMacSystemFont, sans-serif",
-                  padding: "2px 7px",
+                  font: `600 ${compact ? "9px" : "11px"} -apple-system, BlinkMacSystemFont, sans-serif`,
+                  padding: compact ? "3px 7px" : "5px 11px",
                   borderRadius: "6px",
                 }}
               >
@@ -287,12 +288,13 @@ function ProductVisual({ product, compact = false }: { product: Product; compact
       {product.visual === "capture-mobile" && (
         <div
           style={{
+            boxSizing: "border-box",
             width: "100%",
             height: "100%",
-            minHeight: compact ? "188px" : "240px",
+            minHeight: compact ? "200px" : "420px",
             background: "linear-gradient(180deg, #3A5F94 0%, #4F78AE 30%, #A9C3DC 62%, #EFDCD4 84%, #F8F0EC 100%)",
             borderRadius: "14px",
-            padding: "13px 14px",
+            padding: compact ? "13px 14px" : "22px 24px",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -1400,7 +1402,7 @@ export default function Home({
                           <img src={app.image} alt={app.name} draggable={false} />
                         </div>
                       ) : (
-                        <div style={{ flex: 1, display: "flex", overflow: "hidden", borderRadius: "10px" }}>
+                        <div style={{ flex: 1, width: "100%", height: "100%", display: "flex", overflow: "hidden", borderRadius: "10px" }}>
                           <ProductVisual product={app} compact />
                         </div>
                       )}

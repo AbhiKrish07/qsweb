@@ -249,10 +249,10 @@ export default function ProductPage() {
               background: "#08080A",
               border: "1px solid rgba(255,255,255,0.1)",
               borderRadius: "22px",
-              padding: "20px",
+              padding: "24px",
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "24px",
+              gridTemplateColumns: "minmax(0, 1.55fr) minmax(260px, 1fr)",
+              gap: "28px",
               alignItems: "center",
               boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
             }}
@@ -267,7 +267,9 @@ export default function ProductPage() {
                 controls
                 style={{
                   width: "100%",
-                  borderRadius: "14px",
+                  minHeight: "360px",
+                  maxHeight: "520px",
+                  borderRadius: "16px",
                   display: "block",
                   background: "#000000",
                 }}
@@ -362,7 +364,7 @@ export default function ProductPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gridTemplateColumns: "minmax(0, 1.4fr) minmax(280px, 1fr)",
               gap: "28px",
               alignItems: "center",
             }}
@@ -373,9 +375,8 @@ export default function ProductPage() {
                 background: sky.card,
                 border: `1px solid ${sky.line}`,
                 borderRadius: "24px",
-                padding: "12px",
+                padding: "14px",
                 boxShadow: "0 20px 50px rgba(0,0,0,0.18)",
-                maxWidth: "440px",
                 width: "100%",
                 margin: "0 auto",
               }}
@@ -389,6 +390,7 @@ export default function ProductPage() {
                 controls
                 style={{
                   width: "100%",
+                  maxHeight: "540px",
                   borderRadius: "16px",
                   display: "block",
                   background: "#070B14",
@@ -460,7 +462,7 @@ export default function ProductPage() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(380px, 1fr))",
             gap: "20px",
             marginTop: "32px",
           }}
@@ -471,14 +473,14 @@ export default function ProductPage() {
               style={{
                 border: "1px solid var(--line)",
                 borderRadius: "14px",
-                padding: "22px",
+                padding: "24px",
                 background: "var(--background)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "12px",
               }}
             >
-              <h3 style={{ font: "600 16px/1.25 'Space Grotesk', sans-serif", letterSpacing: "-0.02em", margin: 0 }}>
+              <h3 style={{ font: "600 17px/1.25 'Space Grotesk', sans-serif", letterSpacing: "-0.02em", margin: 0, color: "var(--foreground)", opacity: 1 }}>
                 {group.title}
               </h3>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "9px" }}>

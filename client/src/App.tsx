@@ -968,12 +968,11 @@ function AppShell() {
 
     const observeTargets = () => {
       const selectors = [
-        "h1", "h2", "h3", "h4",
+        "h1", "h2",
         ".head__t", ".head__k", ".head__i",
         ".qs-text-reveal", ".qs-scroll-reveal",
         ".piste__intro h2", ".piste__intro p",
         ".mj__lead", ".mj__phr",
-        ".sensee__txt p", ".qs-service-info p",
         ".quiet-sub", ".section-title", ".section-subtitle"
       ].join(", ");
 
