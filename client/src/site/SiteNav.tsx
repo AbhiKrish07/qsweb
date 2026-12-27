@@ -1,6 +1,5 @@
 import { Link, useLocation } from "wouter";
 import { scrollPage } from "./smooth";
-import PillNav from "./pillnav/PillNav";
 import GooeyNav from "./gooey/GooeyNav";
 
 const ITEMS = [
@@ -29,7 +28,7 @@ export default function SiteNav() {
 
   return (
     <div className="site-nav">
-      {/* wide screens get the gooey bar; narrow ones keep the menu that folds away */}
+      {/* every link stays on screen, phones included */}
       <div className="site-gooey">
         <Link href="/" className="site-mark" aria-label="Quiet Studio home" onClick={() => scrollPage(0)}>{logo}</Link>
         <GooeyNav
@@ -38,11 +37,6 @@ export default function SiteNav() {
           timeVariance={300} gooeyness={0.5} wobble={0.5} hoverEffect onChange={(_, item) => navigate(item.href ?? "/")}
         />
       </div>
-      <PillNav
-        logo={logo} logoAlt="Quiet Studio" logoHref="/" items={ITEMS} activeHref={active} linkComponent={Link}
-        theme="light" itemStyle="pill" hoverEffect="fill" indicator="dot" layout="split" surface="glass" size="md"
-        bounce={0.3} stretch={0.5} collapse="auto" highlightColor="#52692f" intro
-      />
     </div>
   );
 }
