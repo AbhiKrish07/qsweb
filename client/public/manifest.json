@@ -1,28 +1,32 @@
 {
   "name": "Quiet Studio",
   "short_name": "Quiet Studio",
-  "description": "Independent product, design, and AI studio.",
+  "description": "Quiet Studio is a one-person product studio by Abhinav. AI tools for studying and building, research in AI memory and quantum computing, and a few client projects.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#111110",
-  "theme_color": "#111110",
+  "background_color": "#f1f2ec",
+  "theme_color": "#3a8de0",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
     },
     {
-      "src": "/favicon.png",
-      "sizes": "64x64",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/apple-touch-icon.png",
-      "sizes": "180x180",
+      "src": "/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
-

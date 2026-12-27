@@ -7,6 +7,12 @@
       "source": "/api/:path*",
       "destination": "/api/:path*"
     },
+    { "source": "/products", "destination": "/products/index.html" },
+    { "source": "/products/capture", "destination": "/products/capture/index.html" },
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/research", "destination": "/research/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
     {
       "source": "/(.*)",
       "destination": "/index.html"

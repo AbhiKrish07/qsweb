@@ -118,3 +118,8 @@ lenis-main/
 react-bits-main/
 vanta-master/
 Skills AI/
+
+# Waitlist sign-ups, debug logs and local assistant settings
+data/
+.manus-logs/
+.claude/

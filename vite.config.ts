@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
+import { PAGES, SITE } from "./client/src/site/meta";
 
 // =============================================================================
 // Manus Debug Collector - Vite Plugin
@@ -354,7 +355,41 @@ function vitePluginBitwipStatic(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy(), vitePluginEmailApi(), vitePluginBitwipStatic()];
+// Link previews and crawlers read the HTML without running the app,
+// so the build writes each page its own copy with its own title and tags.
+function vitePluginPageMeta(): Plugin {
+  const outDir = path.resolve(PROJECT_ROOT, "dist/public");
+  const attr = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return {
+    name: "page-meta",
+    apply: "build",
+    closeBundle() {
+      const home = fs.readFileSync(path.join(outDir, "index.html"), "utf-8");
+      for (const [route, [title, description]] of Object.entries(PAGES)) {
+        if (route === "/") continue;
+        const url = `${SITE}${route}`;
+        const values: [RegExp, string][] = [
+          [/(<title>)[^<]*(<\/title>)/, title],
+          [/(<meta name="description" content=")[^"]*(")/, description],
+          [/(<link rel="canonical" href=")[^"]*(")/, url],
+          [/(<meta property="og:url" content=")[^"]*(")/, url],
+          [/(<meta property="og:title" content=")[^"]*(")/, title],
+          [/(<meta property="og:description" content=")[^"]*(")/, description],
+          [/(<meta name="twitter:title" content=")[^"]*(")/, title],
+          [/(<meta name="twitter:description" content=")[^"]*(")/, description],
+        ];
+        const html = values.reduce((out, [find, value]) => {
+          if (!find.test(out)) throw new Error(`page-meta: ${find} not found in index.html`);
+          return out.replace(find, (_, before, after) => before + attr(value) + after);
+        }, home);
+        fs.mkdirSync(path.join(outDir, route), { recursive: true });
+        fs.writeFileSync(path.join(outDir, route, "index.html"), html, "utf-8");
+      }
+    },
+  };
+}
+
+const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy(), vitePluginEmailApi(), vitePluginBitwipStatic(), vitePluginPageMeta()];
 
 export default defineConfig({
   plugins,

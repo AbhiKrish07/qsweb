@@ -2,7 +2,7 @@ import { FormEvent, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Github, MoveUpRight, Sparkles } from "lucide-react";
 import { Link, useLocation, useRoute } from "wouter";
 import { getCategoryLabel, getProduct, products } from "@/lib/products";
-import { ProductVisual } from "./Home";
+import { ProductVisual } from "@/components/ProductVisual";
 import { toast } from "sonner";
 import { LearnLoopLiveApp, ZenAILiveApp } from "@/components/ProductApps";
 

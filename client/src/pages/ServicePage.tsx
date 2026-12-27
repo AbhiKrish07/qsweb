@@ -16,7 +16,6 @@ export interface ServiceDetail {
   tagline: string;
   lead: string;
   color: string;
-  shape: string;
   metaBadge: string;
   overview: string;
   deliverables: {
@@ -59,7 +58,6 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     tagline: "PRDs, UX/UI, wireframes, interaction physics, token systems & interactive Figma/React prototypes.",
     lead: "Most digital products fail because they build too much before understanding what matters. We cut through feature bloat to engineer opinionated product architecture, high-density wireframes, tactile micro-interactions, and living design token systems.",
     color: "#b4a0e5",
-    shape: "/assets/img/formes/soleil.svg",
     metaBadge: "PRACTICE 01 // STRATEGY & DESIGN",
     overview: "Our Product Strategy & Design practice bridges user psychology, commercial viability, and software feasibility. We don't produce static mockups that get lost in translation; we deliver production-ready token systems, structured PRDs, and interactive prototypes that engineer momentum directly into your codebase.",
     deliverables: [
@@ -136,7 +134,6 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     tagline: "Full-stack Next.js 15, TypeScript, PostgreSQL, low-latency APIs, local-first SQLite & real-time dashboards.",
     lead: "We engineer production-grade software that scales cleanly from Day 1. Zero bloat, rigorous type safety, modular micro-architecture, and edge-first execution. From local SQLite runtimes to serverless PostgreSQL databases, our software is fast, resilient, and maintainable.",
     color: "#ff5a1f",
-    shape: "/assets/img/formes/etoile-huit.svg",
     metaBadge: "PRACTICE 02 // SOFTWARE ENGINEERING",
     overview: "Software engineering at Quiet Studio rejects cumbersome enterprise baggage and slow corporate rituals. We work as dedicated, senior technical builders who write clean, strictly-typed TypeScript and modern React architectures that boot in milliseconds and withstand production scale.",
     deliverables: [
@@ -213,7 +210,6 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     tagline: "RAG architectures, multi-agent workflows, quantized edge inference, local LLM embeddings & telemetry pipelines.",
     lead: "AI is not a magic button; it is an engineering discipline. We build reliable, deterministic agent workflows and low-latency inference pipelines. From multi-agent swarms with discrete authority gating to quantized on-device models running on Apple Silicon, we make AI practical and useful.",
     color: "#eab308",
-    shape: "/assets/img/formes/trefle.svg",
     metaBadge: "PRACTICE 03 // APPLIED AI & SYSTEMS",
     overview: "We avoid fragile chatbot wrappers. Our Applied AI practice builds deterministic cognitive pipelines: multi-agent autonomous swarms, sparse tensor memory systems (SCTM) with isotropic whitening, and local-first edge models that operate offline with zero telemetry and sub-millisecond execution.",
     deliverables: [
@@ -290,7 +286,6 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     tagline: "Product positioning, kinetic design systems, studio narrative, high-conversion landing sites & launch collateral.",
     lead: "Great software deserves an undeniable identity. We craft distinctive brand systems that combine typographical mastery, spatial physicality, and sharp product narratives. We eliminate generic corporate templates in favor of memorable, tactile digital experiences.",
     color: "#22c55e",
-    shape: "/assets/img/formes/fleur.svg",
     metaBadge: "PRACTICE 04 // BRAND & LAUNCH",
     overview: "In a world flooded with generic AI-generated marketing slop, genuine craftsmanship stands out. We build complete visual identities for products and ambitious founders: bespoke logotypes, living design token systems, narrative-driven product copy, and high-performance launch sites.",
     deliverables: [

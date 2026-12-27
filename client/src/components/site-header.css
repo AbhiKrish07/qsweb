@@ -1,0 +1,31 @@
+/* nav copied from build-with-us.html; offsets line up with the home card's padding */
+.sh { position: fixed; top: 28px; left: 28px; right: 28px; z-index: 1000; pointer-events: none; }
+.sh, .sh * { font-family: "Inter", sans-serif !important; }
+.sh-bar { pointer-events: auto; position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 8px 8px 12px;
+  background: rgba(255,255,255,.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.sh button { border: 0; background: none; padding: 0; cursor: pointer; color: #1f2937; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.sh .sh-brand { display: flex; flex-shrink: 0; }
+.sh-brand svg { width: 32px; height: 32px; }
+.sh-links { display: none; align-items: center; gap: 24px; }
+.sh-links button { transition: opacity .15s; }
+.sh-links button:hover { opacity: .6; }
+.sh .sh-cta { margin-left: auto; background: #000; color: #fff; padding: 8px 16px; border-radius: 12px; transition: background .15s; }
+.sh .sh-cta:hover { background: #1f2937; }
+.sh .sh-menu { display: grid; place-items: center; width: 34px; height: 34px; }
+.sh-links.open { display: flex; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px; border-radius: 16px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+.sh .sh-links.open button { width: 100%; padding: 12px; text-align: left; }
+@media (min-width: 640px) {
+  .sh { top: 40px; left: 40px; right: auto; }
+  .sh-bar { width: auto; gap: 24px; padding-left: 16px; }
+  .sh-links, .sh-links.open { display: flex; position: static; flex-direction: row; gap: 24px; padding: 0; background: none; box-shadow: none; }
+  .sh .sh-links.open button { width: auto; padding: 0; }
+  .sh .sh-cta { padding: 8px 20px; }
+  .sh .sh-menu { display: none; }
+}
+@media (min-width: 768px) { .sh { top: 56px; left: 56px; } }
+
+.site-footer .footer-brand { color: inherit !important; }
+
+/* inner pages: keep headlines legible and clear of the fixed header */
+.app-shell main h1:not(.qs-hero h1) { letter-spacing: -0.025em !important; line-height: 1.02 !important; }
+.app-shell .product-breadcrumb { padding-top: 92px; }

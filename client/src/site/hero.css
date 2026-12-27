@@ -1,0 +1,147 @@
+/* from skyprompt.html */
+
+
+/* =====================================================================
+   One 1440 x 900 frame, measured off the approved mockup ("Sky Island").
+   The scene (sky, island, waterfall, clouds) is ONE background plate —
+   later the Kling loop — and every UI element sits on it at the mockup's
+   coordinates, in frame units. The frame COVERS the viewport (--u); the
+   nav is pinned to the viewport edges with its own fit unit (--n).
+   ===================================================================== */
+.sk-hero{
+  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath fill='%23f6f03b' d='M3 7 L9 3 L17 5 L26 2 L36 4 L47 2 L58 4 L69 2 L80 4 L90 2 L97 5 L98 12 L96 20 L99 28 L97 36 L89 38 L79 36 L68 39 L57 37 L46 39 L35 37 L24 39 L14 37 L5 39 L2 33 L4 25 L1 17 L3 11 Z'/%3E%3C/svg%3E");
+  --u:max(100vw / 1440, 100vh / 900);
+  --n:clamp(.62px, min(100vw / 1440, 100vh / 900), 1.6px);
+  --ink:#14203a;
+  --marker:#f5ef3d;
+  --marker-ink:#161c08;
+  --display:"Inter Tight", "Inter", system-ui, sans-serif;
+  --text:"Inter", system-ui, sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+@supports (height:100dvh){ .sk-hero{ --u:max(100vw / 1440, 100dvh / 900); --n:clamp(.62px, min(100vw / 1440, 100dvh / 900), 1.6px) } }
+
+.sk-hero{position:relative;height:100vh;height:100dvh;overflow:hidden;isolation:isolate}
+.sk-stage{position:absolute;inset:0}
+/* frame: 1440u x 900u, centred, top-anchored; overflow on very wide / tall screens falls off the edges */
+.sk-frame{position:absolute;left:50%;top:0;width:calc(1440 * var(--u));height:calc(900 * var(--u));margin-left:calc(-720 * var(--u))}
+.sk-scene{position:absolute;inset:0;overflow:hidden}
+.sk-plate{position:absolute;inset:0;background:#3a8de0 url(https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/dc4ac5c7-4eee-48ab-814c-cbba3c9fd1b7.jpg) 0 0 / 100% 100% no-repeat}
+/* the Kling loop of the same plate: rendered 16:9 with 96/1728 mirrored edge on each side, so it is
+   111.11% of the frame wide and shifted left by 5.556% — its middle lands exactly on the plate */
+.sk-bgvid{position:absolute;top:0;left:-5.5556%;width:111.1111%;height:100%;max-width:none;object-fit:fill;display:block}
+
+/* ---------- nav (viewport-pinned) ---------- */
+.sk-nav{position:absolute;z-index:10;left:0;right:0;top:0;height:calc(88 * var(--n))}
+.sk-logo{position:absolute;left:calc(118 * var(--n));top:calc(22 * var(--n));width:calc(44 * var(--n));height:calc(44 * var(--n))}
+.sk-logo svg{width:100%;height:100%}
+.sk-links{position:absolute;left:50%;top:calc(44 * var(--n));transform:translate(calc(-50% - 7 * var(--n)),-50%);display:flex;gap:calc(35.5 * var(--n));margin:0;padding:0;list-style:none}
+.sk-links a{font-size:max(calc(17 * var(--n)), 12px);font-weight:400;line-height:1;color:#fff}
+.sk-x{position:absolute;right:calc(283 * var(--n));top:calc(19 * var(--n));display:grid;place-items:center;width:calc(50 * var(--n));height:calc(50 * var(--n));
+  border-radius:50%;background:rgba(255,255,255,.26)}
+.sk-x svg{width:44%;height:44%}
+.sk-pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:600;white-space:nowrap;
+  background:#fff;color:var(--ink);transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease}
+.sk-pill:hover{transform:translateY(-2px)}
+.sk-pill--nav{position:absolute;right:calc(107 * var(--n));top:calc(22 * var(--n));width:calc(168 * var(--n));height:calc(44 * var(--n));
+  font-size:max(calc(15 * var(--n)), 12px)}
+.sk-menu{display:none}
+
+/* ---------- headline block (frame units) ---------- */
+.sk-copy{position:absolute;z-index:4;inset:0;pointer-events:none}
+.sk-copy > *{pointer-events:auto}
+.sk-mark{position:absolute;isolation:isolate;display:flex;align-items:center;justify-content:center;font-family:var(--text);font-weight:700;line-height:1;
+  color:var(--marker-ink);letter-spacing:-.02em}
+/* the yellow is a rough highlighter swipe (jagged edges + a soft paint bleed), not a box */
+.sk-mark::before,.sk-tag::before,.sk-free::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brush) 0 0 / 100% 100% no-repeat;
+  filter:drop-shadow(0 0 calc(1.5 * var(--u)) rgba(246,240,59,.75))}
+.sk-mark--learn{left:calc(657 * var(--u));top:calc(117 * var(--u));width:calc(131 * var(--u));height:calc(44 * var(--u));font-size:calc(40 * var(--u));padding-top:calc(2 * var(--u))}
+.sk-mark--free{left:calc(638 * var(--u));top:calc(241 * var(--u));width:calc(176 * var(--u));height:calc(45 * var(--u));font-size:calc(39 * var(--u));padding-top:calc(2 * var(--u))}
+.sk-h1{position:absolute;left:0;right:0;top:calc(140 * var(--u));text-align:center;font-family:var(--display);font-weight:400;
+  font-size:calc(103 * var(--u));line-height:1;letter-spacing:-.03em;white-space:nowrap;color:#fff;
+  -webkit-text-stroke:calc(1.1 * var(--u)) #fff;paint-order:stroke fill;
+  text-shadow:0 calc(2 * var(--u)) calc(16 * var(--u)) rgba(10,70,150,.18)}
+.sk-h1 .sk-main{display:inline-block;transform:translateX(calc(3 * var(--u)))}
+.sk-lede{position:absolute;left:0;right:0;top:calc(312 * var(--u));text-align:center;font-size:calc(17.2 * var(--u));line-height:calc(24.5 * var(--u));color:#fff}
+
+/* ---------- cards on the island (frame units) ---------- */
+.sk-card{position:absolute;width:calc(132 * var(--u));height:calc(162 * var(--u));border-radius:calc(12 * var(--u));overflow:hidden;
+  border:calc(5 * var(--u)) solid #fff;background:#fff;box-shadow:0 calc(10 * var(--u)) calc(22 * var(--u)) rgba(20,60,40,.22);
+  transform:rotate(var(--r));transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease}
+.sk-card img{width:100%;height:100%;object-fit:cover}
+.sk-mascot{position:absolute;z-index:7;display:grid;place-items:center;width:calc(42 * var(--u));height:calc(42 * var(--u));border:calc(3 * var(--u)) solid #fff;border-radius:48% 52% 55% 45%;background:#f7d94c;color:#18314b;box-shadow:0 calc(5 * var(--u)) calc(10 * var(--u)) rgba(20,60,40,.25);font-family:var(--display);font-size:calc(22 * var(--u));transform:rotate(-8deg)}
+.sk-mascot b{font-weight:700;line-height:1}.sk-mascot i,.sk-mascot i:after{position:absolute;width:calc(4 * var(--u));height:calc(4 * var(--u));border-radius:50%;background:#18314b;content:""}.sk-mascot i{left:calc(11 * var(--u));top:calc(13 * var(--u))}.sk-mascot i:after{left:calc(13 * var(--u));top:0}.sk-mascot--capture{background:#f7d94c;left:calc(8 * var(--u));top:calc(8 * var(--u))}.sk-mascot--kivuu{background:#9ed8f4;right:calc(7 * var(--u));top:calc(10 * var(--u));transform:rotate(9deg)}.sk-mascot--wrenote{background:#f2b9d1;left:calc(8 * var(--u));bottom:calc(8 * var(--u));transform:rotate(-7deg)}.sk-mascot--tivex{background:#b8e58d;right:calc(7 * var(--u));bottom:calc(8 * var(--u));transform:rotate(8deg)}
+.sk-mascot--qubit{left:calc(8 * var(--u));top:calc(8 * var(--u));background:#cdb9f4}
+.sk-card--1{left:calc(412 * var(--u));top:calc(428 * var(--u));--r:-12deg;z-index:1}
+.sk-card--2{left:calc(531 * var(--u));top:calc(412 * var(--u));--r:-6deg;z-index:2}
+.sk-card--3{left:calc(650 * var(--u));top:calc(406 * var(--u));--r:0deg;z-index:3}
+.sk-card--4{left:calc(769 * var(--u));top:calc(412 * var(--u));--r:6deg;z-index:4}
+.sk-card--5{left:calc(888 * var(--u));top:calc(428 * var(--u));--r:12deg;z-index:5}
+@media (hover:hover){
+  .sk-card:hover{transform:translateY(calc(-18 * var(--u))) rotate(calc(var(--r) * .4)) scale(1.07);z-index:6;box-shadow:0 calc(22 * var(--u)) calc(36 * var(--u)) rgba(20,60,40,.3)}
+}
+.sk-tag{position:absolute;z-index:6;isolation:isolate;font-size:calc(14.2 * var(--u));font-weight:700;line-height:1;letter-spacing:-.015em;color:var(--marker-ink);white-space:nowrap;
+  padding:calc(7 * var(--u)) calc(11 * var(--u))}
+.sk-tag--l{left:calc(335 * var(--u));top:calc(424 * var(--u));transform:rotate(-11deg)}
+.sk-tag--r{left:calc(972 * var(--u));top:calc(596 * var(--u));transform:rotate(-6deg)}
+.sk-squig{position:absolute;z-index:6;fill:none;stroke:var(--marker);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sk-squig--l{left:calc(387 * var(--u));top:calc(455 * var(--u));width:calc(34 * var(--u));height:calc(30 * var(--u))}
+.sk-squig--r{left:calc(1025 * var(--u));top:calc(560 * var(--u));width:calc(34 * var(--u));height:calc(30 * var(--u))}
+.sk-squig--r2{left:calc(1035 * var(--u));top:calc(624 * var(--u));width:calc(40 * var(--u));height:calc(34 * var(--u))}
+
+.sk-free{position:absolute;z-index:5;left:calc(672 * var(--u));top:calc(584 * var(--u));width:calc(96 * var(--u));height:calc(25 * var(--u));
+  display:flex;align-items:center;justify-content:center;isolation:isolate;font-size:calc(15 * var(--u));font-weight:700;letter-spacing:-.015em;color:var(--marker-ink)}
+.sk-pill--main{position:absolute;z-index:5;left:calc(622 * var(--u));top:calc(624 * var(--u));width:calc(195 * var(--u));height:calc(44 * var(--u));
+  font-size:calc(17 * var(--u));box-shadow:0 calc(8 * var(--u)) calc(20 * var(--u)) rgba(15,50,30,.22)}
+.sk-note{position:absolute;z-index:5;left:0;right:0;top:calc(682 * var(--u));text-align:center;font-size:calc(15.6 * var(--u));line-height:1.3;color:#fff;
+  text-shadow:0 1px calc(8 * var(--u)) rgba(10,40,20,.55)}
+
+/* ---------- phones: copy flows on top; below it, the same frame cropped around the island ---------- */
+@media (max-width:820px){
+  .sk-hero{height:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,#3195e0 0%,#389ae9 30%,#42a4f1 60%,#49a9f3 100%)}  /* sampled from the plate's sky */
+  .sk-nav{position:relative;height:auto;display:flex;align-items:center;padding:16px 18px 0}
+  .sk-logo,.sk-pill--nav{position:static}
+  .sk-logo{width:40px;height:40px;margin-right:auto}
+  .sk-links,.sk-x{display:none}
+  .sk-pill--nav{width:auto;height:40px;padding:0 18px;font-size:14px}
+  .sk-menu{display:grid;place-items:center;width:42px;height:42px;margin-left:8px;border:0;border-radius:50%;background:rgba(255,255,255,.26);color:#fff}
+  .sk-menu svg{width:18px;height:18px}
+  .sk-copy{position:relative;inset:auto;padding:64px 16px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .sk-mark,.sk-h1,.sk-lede{position:relative;left:auto;right:auto;top:auto;width:auto;height:auto}
+  .sk-mark{padding:5px 11px 6px}
+  .sk-mark--learn{font-size:clamp(24px,6.6vw,34px)}
+  .sk-mark--free{font-size:clamp(22px,6.2vw,32px)}
+  .sk-h1{white-space:normal;font-size:clamp(42px,12vw,88px);line-height:1.02;margin:10px 0}
+  .sk-h1 .sk-main{transform:none}
+  .sk-lede{margin-top:22px;max-width:380px;font-size:15.5px;line-height:1.5}
+  .sk-lede br{display:none}
+  /* the scene: the frame scaled so the island fills the width, cropped to start just above the cards */
+  .sk-stage{--m:calc(100vw / 720);position:relative;inset:auto;flex:1 0 auto;min-height:calc(500 * var(--m));margin-top:16px;overflow:hidden}
+  .sk-stage .sk-frame{--u:var(--m);top:auto;bottom:calc(-20 * var(--m))}
+  /* the plate's top edge melts into the page colour above it — no seam under the copy */
+  .sk-stage .sk-scene{-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--cut) * 1px),#000 calc(var(--cut) * 1px + 160px));mask-image:linear-gradient(180deg,transparent calc(var(--cut) * 1px),#000 calc(var(--cut) * 1px + 160px))}
+}
+@media (prefers-reduced-motion:reduce){ .sk-hero *{transition:none!important;animation:none!important} .sk-bgvid{display:none} }
+.sk-intro [data-enter]{opacity:0}
+
+.sk-hero{font-family:var(--text);color:#fff;background:#3a8de0}
+:where(.sk-hero) figure,:where(.sk-hero) h1,:where(.sk-hero) p{margin:0}
+.sk-hero img{display:block}
+/* our words are longer than the sample's, so the highlights size to their text */
+.sk-mark.sk-mark--learn,.sk-mark.sk-mark--free{left:calc(722 * var(--u));transform:translateX(-50%);width:auto;padding-left:calc(8 * var(--u));padding-right:calc(8 * var(--u));white-space:nowrap}
+.sk-free{left:calc(720 * var(--u));transform:translateX(-50%);width:auto;padding:0 calc(8 * var(--u));white-space:nowrap}
+@media (max-width:820px){
+  .sk-mark.sk-mark--learn,.sk-mark.sk-mark--free{left:auto;transform:none}
+  .sk-links.sk-open{display:flex;flex-direction:column;gap:14px;position:absolute;left:16px;right:16px;top:66px;transform:none;padding:18px;border-radius:18px;background:#fff;z-index:20}
+  .sk-links.sk-open a{color:#14203a;font-size:16px}
+}
+@media (max-width:820px){.sk-tag--l{left:calc(374 * var(--u));top:calc(394 * var(--u))}.sk-squig--l{top:calc(428 * var(--u))}.sk-tag--r{left:calc(944 * var(--u))}}
+/* real mascots: cut-outs standing on the top edge of each card */
+.sk-card{overflow:visible}
+.sk-card>img:first-child{border-radius:calc(7 * var(--u))}
+.sk-card img.sk-mascot{position:absolute;left:50%;right:auto;top:calc(-46 * var(--u));bottom:auto;width:calc(76 * var(--u));height:calc(76 * var(--u));margin-left:calc(-38 * var(--u));object-fit:contain;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none;filter:drop-shadow(0 calc(5 * var(--u)) calc(6 * var(--u)) rgba(15,30,60,.35))}
+.sk-tag--l{left:calc(292 * var(--u));top:calc(424 * var(--u))}
+.sk-squig--l{left:calc(350 * var(--u));top:calc(455 * var(--u))}
+@media (max-width:820px){.sk-tag--l{left:calc(372 * var(--u));top:calc(344 * var(--u))}.sk-squig--l{display:none}}
+/* the video is 1280x720 and soft, the still behind it is 2400x1500: show the video only over the waterfall */
+.sk-bgvid{-webkit-mask-image:radial-gradient(5.5% 19% at 50% 94%,#000 55%,transparent 100%);mask-image:radial-gradient(5.5% 19% at 50% 94%,#000 55%,transparent 100%)}

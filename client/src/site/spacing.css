@@ -1,0 +1,18 @@
+/* hero: the headline block no longer overlaps its highlights (frame units, like hero.css) */
+@media (min-width: 821px) {
+  .sk-hero .sk-mark--learn { top: calc(104 * var(--u)); }
+  .sk-hero .sk-h1 { top: calc(164 * var(--u)); font-size: calc(92 * var(--u)); }
+  .sk-hero .sk-mark--free { top: calc(268 * var(--u)); }
+  .sk-hero .sk-lede { top: calc(326 * var(--u)); }
+  /* the fan and everything under it moves down to make room for the mascots */
+  .sk-hero :is(.sk-card, .sk-tag, .sk-squig, .sk-free, .sk-pill--main, .sk-note) { translate: 0 calc(26 * var(--u)); }
+}
+/* one rhythm for every section */
+main .wrap { padding-top: 72px; padding-bottom: 72px; }
+main .gallery-heading { margin: 0 0 40px; }
+main .gallery-heading h2, main .founder-note h2 { margin: 16px 0; line-height: 1.05; }
+main .founder-note + .wrap { padding-top: 24px; }
+@media (max-width: 700px) {
+  main .wrap { padding-top: 48px; padding-bottom: 48px; }
+  main .gallery-heading { margin-bottom: 28px; }
+}

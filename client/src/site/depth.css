@@ -1,0 +1,4 @@
+.product-shelf{position:relative}
+.product-shelf:before{content:"";position:absolute;z-index:-1;left:7%;right:7%;top:14%;height:72%;border-radius:50%;background:radial-gradient(ellipse,#c8edf1 0,transparent 68%);filter:blur(20px)}
+.product-world{box-shadow:0 24px 55px rgba(48,87,104,.14);border:1px solid rgba(255,255,255,.8);transition:transform .35s ease,box-shadow .35s ease}
+.product-world:hover{transform:translateY(-7px);box-shadow:0 32px 70px rgba(48,87,104,.2)}
