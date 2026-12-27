@@ -27,7 +27,7 @@ export const PAGES: Record<string, [string, string]> = {
     "Meet Abhinav, the college student behind Quiet Studio."
   ],
   "/contact": [
-    "Get in touch | Quiet Studio",
+    "Contact | Quiet Studio",
     "Tell us what you are building. A few client projects at a time."
   ]
 };

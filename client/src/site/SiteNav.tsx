@@ -9,7 +9,7 @@ const ITEMS = [
   { label: "Services", href: "/services" },
   { label: "Research", href: "/research" },
   { label: "About", href: "/about" },
-  { label: "Get in touch", href: "/contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const logo = (
