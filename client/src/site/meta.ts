@@ -1,5 +1,5 @@
 /** Each page's title and description, so tabs, history and search results say where you are. */
-export const SITE = "https://thequietstudio.space";
+export const SITE = "https://www.thequietstudio.space";
 
 export const PAGES: Record<string, [string, string]> = {
   "/": [

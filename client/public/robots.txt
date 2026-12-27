@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thequietstudio.space/sitemap.xml
+Sitemap: https://www.thequietstudio.space/sitemap.xml
