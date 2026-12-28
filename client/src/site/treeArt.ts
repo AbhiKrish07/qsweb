@@ -5,7 +5,7 @@ export type TreeLook = "leaf" | "autumn" | "blossom" | "pine" | "palm";
 const SIZE: Record<TreeLook, [number, number]> = { leaf: [300, 360], autumn: [300, 360], blossom: [300, 360], pine: [240, 420], palm: [400, 420] };
 
 /* hue, hue spread, saturation, darkest and lightest */
-const FOLIAGE = { leaf: [92, 22, 52, 14, 62], autumn: [24, 24, 78, 26, 68], blossom: [335, 16, 70, 52, 95] } as const;
+const FOLIAGE = { leaf: [80, 30, 58, 13, 70], autumn: [24, 24, 78, 26, 68], blossom: [335, 16, 70, 52, 95] } as const;
 
 type Random = () => number;
 const seeded = (seed: number): Random => () => {
@@ -94,7 +94,7 @@ function pine(ctx: CanvasRenderingContext2D, r: Random) {
         const by = start + droop * along * along - Math.max(0, along - 0.75) * droop;
         const tip = (by - start) / Math.max(1, droop);
         const l = 13 + (way < 0 ? 9 : 0) + along * 14 - tip * 5 + t * 6 + r() * 12;
-        ctx.strokeStyle = hsl(132 + r() * 26, 36 + r() * 16, l);
+        ctx.strokeStyle = hsl(98 + r() * 34 - (way < 0 ? 12 : 0), 40 + r() * 18, l + (way < 0 ? 5 : 0));
         ctx.lineWidth = 1 + r() * 0.9;
         ctx.beginPath();
         ctx.moveTo(x, by);
@@ -168,6 +168,33 @@ function palm(ctx: CanvasRenderingContext2D, r: Random) {
   }
 }
 
+/* warm light from the top left, cool shade opposite, a little paint grain, and grass round the foot */
+function finish(ctx: CanvasRenderingContext2D, r: Random, w: number, h: number, foot: number) {
+  ctx.globalCompositeOperation = "source-atop";
+  const light = ctx.createLinearGradient(w * 0.1, 0, w * 0.9, h * 0.8);
+  light.addColorStop(0, "rgba(255, 236, 140, .34)");
+  light.addColorStop(0.45, "rgba(255, 236, 140, 0)");
+  light.addColorStop(1, "rgba(18, 40, 74, .34)");
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, w, h);
+  for (let n = 0; n < (w * h) / 26; n++) {
+    ctx.fillStyle = r() > 0.5 ? "rgba(255, 250, 210, .2)" : "rgba(10, 30, 10, .22)";
+    ctx.fillRect(r() * w, r() * h, 1.6, 1.6);
+  }
+  ctx.globalCompositeOperation = "source-over";
+  ctx.lineCap = "round";
+  for (let n = 0; n < 150; n++) {
+    const x = foot + (r() - 0.5) * (r() > 0.5 ? 150 : 80);
+    const far = Math.abs(x - foot) / 75;
+    ctx.strokeStyle = hsl(68 + r() * 26, 55 + r() * 20, 28 + r() * 34);
+    ctx.lineWidth = 1.4 + r() * 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x, h - r() * 4);
+    ctx.quadraticCurveTo(x + (r() - 0.5) * 8, h - 12, x + (r() - 0.5) * 18, h - 8 - r() * 24 * (1 - far));
+    ctx.stroke();
+  }
+}
+
 const drawn = new Map<string, HTMLCanvasElement>();
 
 /** Puts the tree on the given canvas. */
@@ -185,6 +212,7 @@ export function paintTree(canvas: HTMLCanvasElement, look: TreeLook, seed: numbe
     if (look === "pine") pine(ctx, random);
     else if (look === "palm") palm(ctx, random);
     else broadleaf(ctx, random, look);
+    finish(ctx, random, w, h, look === "pine" ? 120 : look === "palm" ? 196 : 150);
     drawn.set(key, art);
   }
   canvas.width = w;

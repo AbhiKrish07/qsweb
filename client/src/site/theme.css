@@ -958,3 +958,16 @@ header.head.ab-head .crew { bottom: 29%; }
   background: radial-gradient(34px 7px at calc(100% - 52px) calc(100% - 31px), rgba(28, 58, 14, .5), transparent), url(https://kedhar-components.pages.dev/vale-waitlist-footer/land.webp) 50% 100% / max(100%, 900px) auto no-repeat;
   -webkit-mask: linear-gradient(transparent, #000 34%); mask: linear-gradient(transparent, #000 34%); }
 @media (max-width: 600px) { .ab-lanyard::after { height: 135px; background: radial-gradient(24px 5px at calc(100% - 32px) calc(100% - 27px), rgba(28, 58, 14, .5), transparent), url(https://kedhar-components.pages.dev/vale-waitlist-footer/land.webp) 50% 100% / max(100%, 760px) auto no-repeat; } }
+/* shorter pricing cards */
+.sv-plan .sv-plan-isle { height: 172px; }
+.sv-plan .sv-plan-isle .isle { max-width: 196px; }
+.sv-plan .sv-plan-isle .isle-plan-enterprise { max-width: 262px; }
+.sv-plan .sv-plan-in { padding-top: 34px; }
+.sv-plan h3 { margin-top: 10px; }
+.sv-plan .sv-plan-rule { margin: 12px 0; }
+.sv-plan li.sv-plan-plus { color: var(--muted); font-weight: 500; }
+/* phones: the home link stands in for the mark, so the words can be a readable size */
+@media (max-width: 640px) {
+  .site-gooey .site-mark { display: none; }
+  .site-gooey .gooey-nav { --gn-font: clamp(10.5px, 3.2vw, 13.5px); --gn-x: clamp(3px, 1.3vw, 7px); --gn-y: 9px; }
+}
