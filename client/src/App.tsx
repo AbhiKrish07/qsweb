@@ -63,7 +63,7 @@ export default function App() {
         </Switch>
       </main>
       {/* home draws its own, inside the water */}
-      {location !== "/contact" && location !== "/" && <Footer />}
+      {location !== "/" && <Footer />}
     </>
   );
 }

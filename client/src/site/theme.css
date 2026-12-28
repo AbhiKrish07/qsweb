@@ -1087,3 +1087,59 @@ main :is(.sv-card, .sv-step, .sv-plan, .sv-faq details, .product, .pcard, .ab-st
   .site-menu { margin-top: 8px; }
 }
 @media (max-width: 479px) { .bw .bw-mailrow > div:first-child { flex-basis: 100%; } }
+/* the footer card */
+.foot, main ~ .foot { padding: 40px 16px 16px; border: 0; background: transparent; text-align: left; }
+.fcard { max-width: 1240px; margin: 0 auto; padding: clamp(24px, 4vw, 56px); border-radius: var(--r-card); background: #fff; box-shadow: var(--lift); }
+.foot .letter + .fcard { margin-top: 56px; }
+.fcard-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
+.foot .fcard p { margin: 0; }
+.foot .fcard .fcard-name { display: flex; align-items: center; gap: .28em; font: 800 clamp(38px, 6.4vw, 76px)/1 "Inter Tight", Inter, sans-serif; letter-spacing: -.045em; white-space: nowrap; }
+.fcard-name svg { width: .95em; height: .95em; flex: none; }
+.foot .fcard .fcard-line { max-width: 380px; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.foot .fcard .fcard-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; justify-content: stretch; gap: 32px 20px; margin-top: 48px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+.fcard ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 16px; }
+.foot .fcard li a { color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
+.foot .fcard li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fcard-time { margin-top: 4px; color: var(--muted); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.foot .fcard small { display: block; margin-top: 24px; color: var(--muted); font-size: 14px; }
+@media (max-width: 800px) { .foot .fcard .fcard-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; } .foot .fcard .fcard-name { font-size: clamp(32px, 10.5vw, 56px); } }
+@media (max-width: 480px) { .foot .fcard .fcard-cols > div:last-child { grid-column: 1 / -1; } }
+/* the footer's sky: the same blue, cloud and island as the rest of the site */
+.foot .fcard { overflow: hidden; }
+.foot .fcard .fcard-top { position: relative; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; min-height: 350px; margin: calc(-1 * clamp(24px, 4vw, 56px)) calc(-1 * clamp(24px, 4vw, 56px)) 0; padding: 40px clamp(24px, 4vw, 56px); background: radial-gradient(60% 45% at 18% 108%, #fff 40%, transparent 72%), radial-gradient(45% 38% at 62% 112%, #fff 40%, transparent 74%), radial-gradient(40% 50% at 98% 104%, #fff 35%, transparent 72%), linear-gradient(#3a8de0, #9ed0f7); }
+.foot .fcard .fcard-top :is(.fcard-name, .fcard-line) { position: relative; z-index: 2; color: #fff; text-shadow: 0 6px 18px rgba(10, 50, 100, .28); }
+.fcard-name svg circle:last-child { fill: #3a8de0; }
+.fcard-top .isle-foot { right: 1%; top: 74px; width: min(46%, 500px); }
+@media (max-width: 800px) {
+  .foot .fcard .fcard-top { min-height: 0; justify-content: flex-start; padding-bottom: 0; }
+  .fcard-top .isle-foot { position: relative; right: auto; top: auto; width: 100%; margin-top: 44px; }
+}
+/* phones: clouds stay below the words */
+@media (max-width: 800px) { .foot .fcard .fcard-top { padding-bottom: 76px; background: radial-gradient(55% 44px at 18% calc(100% + 6px), #fff 45%, transparent 100%), radial-gradient(50% 36px at 68% calc(100% + 6px), #fff 45%, transparent 100%), radial-gradient(40% 48px at 100% calc(100% + 6px), #fff 40%, transparent 100%), linear-gradient(#3a8de0, #6fb1ec); } }
+/* a compact footer: shorter sky, smaller island and name, tighter lists */
+.fcard { max-width: 1040px; padding: 32px; }
+.foot .fcard .fcard-top { min-height: 196px; gap: 8px; margin: -32px -32px 0; padding: 24px 32px 34px; }
+.foot .fcard .fcard-name { font-size: 46px; }
+.foot .fcard .fcard-line { font-size: 15px; max-width: 340px; }
+.fcard-top .isle-foot { top: 34px; right: 3%; width: 290px; }
+.foot .fcard .fcard-cols { margin-top: 14px; padding-bottom: 20px; gap: 22px 16px; }
+.fcard ul { gap: 7px; font-size: 14px; }
+.foot .fcard small { margin-top: 14px; font-size: 13px; }
+.fcard-time { margin-top: 0; }
+.foot .letter + .fcard { margin-top: 40px; }
+@media (max-width: 800px) {
+  .fcard { padding: 22px; }
+  .foot .fcard .fcard-top { min-height: 0; margin: -22px -22px 0; padding: 14px 22px 40px; }
+  .foot .fcard .fcard-name { font-size: 34px; }
+  .fcard-top .isle-foot { width: 190px; margin: 30px auto 0; align-self: center; }
+}
+/* column headings: bold, with the lime marker stroke from the home headline */
+.foot .fcard h2 { display: inline-block; margin: 0 0 12px; padding: 0 6px; font-size: 16px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; rotate: -1.5deg; background: linear-gradient(176deg, transparent 52%, #cbec63 52% 94%, transparent 94%); }
+.foot .fcard .fcard-cols > div > h2 { margin-left: -6px; }
+/* the marker covers the whole word */
+.foot .fcard h2 { padding: 3px 10px; font-size: 17px; font-weight: 800 !important; -webkit-text-stroke: .2px currentColor; letter-spacing: 0 !important; background: #cbec63; border-radius: 5px 9px 6px 10px; }
+.foot .fcard .fcard-cols > div > h2 { margin-left: -2px; }
+/* black name and logo, on a pale sky */
+.foot .fcard .fcard-top :is(.fcard-name, .fcard-line) { color: var(--ink); text-shadow: none; }
+.fcard .fcard-name svg circle:last-child { fill: #fff; }
+.foot .fcard .fcard-top { background: radial-gradient(55% 40% at 18% 108%, #fff 45%, transparent 75%), radial-gradient(45% 34% at 66% 112%, #fff 45%, transparent 75%), radial-gradient(40% 46% at 99% 104%, #fff 40%, transparent 74%), linear-gradient(#b5dcfa, #e6f4fe); }

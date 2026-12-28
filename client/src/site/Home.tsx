@@ -51,7 +51,7 @@ export default function Home() {
 
       <MoreProjects />
 
-      <Footer />
+      <Footer letter />
       </div>
     </>
   );
