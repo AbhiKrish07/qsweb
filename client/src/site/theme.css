@@ -323,8 +323,8 @@ header.sv-hero h1 em { display: inline-block; padding: 0 .24em; line-height: 1.0
 .sv-card figure img[src$="kivuu.jpg"] { object-position: 22% top; }
 /* the studio's one paragraph: big enough to be the only thing on the screen */
 .hs.hs-say { padding-top: 120px; padding-bottom: 120px; }
-.hs.hs-say .say { max-width: 1120px; }
-.hs.hs-say .say > p { font-size: clamp(32px, 5.2vw, 66px); font-weight: 800; line-height: 1.18; letter-spacing: -.04em; }
+.hs.hs-say .say { max-width: 960px; }
+.hs.hs-say .say > p { font-size: clamp(28px, 4.4vw, 56px); font-weight: 800; line-height: 1.18; letter-spacing: -.04em; }
 .sb-phones { gap: 10px; }
 /* research block: a shorter window onto the meadow */
 .hs.hs-lime > div { min-height: 410px; max-width: 920px; margin-left: auto; margin-right: auto; padding-top: 40px; background-position: center 62%; }
@@ -795,3 +795,7 @@ header.head:not(.capture) { min-height: clamp(600px, 50vw, 960px); background-po
 .hw-slot > .hw-room, .hw-slot > .hw-hot { grid-area: 1 / 1; justify-self: start; }
 .hw-room { visibility: hidden; margin-left: .06em; padding: 0 .16em; }
 .sk-hero .hw-slot > .hw-hot::after { top: .12em; right: -.5em; }
+
+/* each letter fades to ink rather than switching */
+.say-scroll b { transition: color .6s ease-out; }
+.hs-say p.say-scroll b.is-on { color: inherit; }
