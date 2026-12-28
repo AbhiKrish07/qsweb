@@ -3,7 +3,6 @@ import { Link, useLocation } from "wouter";
 import { ArrowRight, Check } from "lucide-react";
 import { Isle, NoSky, type Planting } from "./FarIslands";
 import { PRODUCTS, landingOf } from "./content";
-import RelayDemo from "./RelayDemo";
 import Phone from "./Phone";
 import ScrollStack, { ScrollStackItem } from "./scrollstack/ScrollStack";
 import FilmPhone from "./FilmPhone";
@@ -113,11 +112,6 @@ export default function Services() {
       <section className="sv-sec sv-offer">
         <h2>Exactly what you get</h2>
         <Offer />
-      </section>
-
-      <section className="sv-sec">
-        <h2>Watch a job get passed along</h2>
-        <RelayDemo />
       </section>
 
       <section className="sv-sec">
