@@ -1,8 +1,6 @@
+import Crew from "./Crew";
 import { FormEvent, useState } from "react";
 import "./build-with-us.css";
-
-const HERO_VIDEO =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260602_150901_c45b90ec-18d7-42ff-90e2-b95d7109e330.mp4";
 
 /** Markup and styles follow build-with-us.html; only the words and links are Quiet Studio's. */
 
@@ -51,7 +49,8 @@ export default function Contact({ inPage = false }: { inPage?: boolean }) {
   return (
     <div className="bw">
       <div className="bw-card">
-        <video autoPlay muted loop playsInline src={HERO_VIDEO} aria-hidden="true" />
+        <div className="bw-sky" aria-hidden="true" />
+        <Crew names={["capture", "kivuu", "wrenote", "tivex", "qubit"]} className="crew-contact" />
         <div className="bw-content">
           <div className="bw-spacer" />
           <div className="bw-bottom">

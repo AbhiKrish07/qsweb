@@ -1,3 +1,4 @@
+import Crew from "./Crew";
 import { scrollPage } from "./smooth";
 import Phone from "./Phone";
 import MacBook from "./MacBook";
@@ -8,11 +9,12 @@ import { Waitlist } from "@/components/Waitlist";
 import { PRODUCTS } from "./content";
 import ResearchStack from "./ResearchStack";
 
-function PageHead({ title, children }: { title: string; children: ReactNode }) {
+function PageHead({ title, children, crew }: { title: string; children: ReactNode; crew?: string[] }) {
   return (
     <header className="head">
       <h1>{title}</h1>
       <p>{children}</p>
+      {crew && <Crew names={crew} />}
     </header>
   );
 }
@@ -52,10 +54,11 @@ export function Products() {
 
   return (
     <>
-      <PageHead title="Products">AI tools for studying and building, made because we need them ourselves.</PageHead>
+      <PageHead title="Products" crew={["capture", "kivuu", "wrenote", "tivex", "qubit"]}>AI tools for studying and building, made because we need them ourselves.</PageHead>
       <section className="wrap pgrid">
         {PRODUCTS.map((p) => (
           <article key={p.name} id={p.name.toLowerCase()} className={`product pcard p-${p.name.toLowerCase()}`} style={{ ["--c" as string]: p.color }}>
+            <Crew names={[p.name.toLowerCase()]} className="crew-peek" />
             <Shots name={p.name} shots={p.shots} phone={p.phone} mac={p.mac} />
             <div className="pcard-copy">
               <div className="pcard-head">
@@ -120,7 +123,7 @@ export function Capture() {
 export function Research() {
   return (
     <>
-      <PageHead title="Research">The questions behind the products: how AI should remember, and what quantum methods can reliably do.</PageHead>
+      <PageHead title="Research" crew={["capture", "qubit", "tivex"]}>The questions behind the products: how AI should remember, and what quantum methods can reliably do.</PageHead>
       <section className="wrap">
         <ResearchStack />
       </section>
@@ -131,7 +134,7 @@ export function Research() {
 export function Missing() {
   return (
     <>
-      <PageHead title="Page not found">That page has moved or never existed.</PageHead>
+      <PageHead title="Page not found" crew={["capture"]}>That page has moved or never existed.</PageHead>
       <section className="wrap"><Link href="/" className="btn">Back to the home page</Link></section>
     </>
   );

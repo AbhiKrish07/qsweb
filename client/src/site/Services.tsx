@@ -1,3 +1,4 @@
+import Crew from "./Crew";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, Check } from "lucide-react";
@@ -126,6 +127,7 @@ export default function Services() {
       </header>
 
       <section className="sv-sec">
+        <Crew names={["tivex", "wrenote"]} className="crew-title" />
         <h2>Everything you need to ship it</h2>
         <div className="sv-tabs" role="tablist" aria-label="Services">
           {SERVICES.map((service, i) => (
@@ -151,6 +153,7 @@ export default function Services() {
       </section>
 
       <section className="sv-sec">
+        <Crew names={["capture", "kivuu", "qubit"]} className="crew-title" />
         <h2>How a project runs</h2>
         <ol className="sv-steps">
           {STEPS.map(([name, text], i) => <li key={name} className="sv-step"><i>{i + 1}</i><h3>{name}</h3><p>{text}</p></li>)}

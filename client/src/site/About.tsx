@@ -1,13 +1,20 @@
+import Crew from "./Crew";
 import { lazy, Suspense } from "react";
+import { Link } from "wouter";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import "./about.css";
 
 // loaded only here: it brings the 3D library with it
 const Lanyard = lazy(() => import("./lanyard/Lanyard"));
 
-const FACTS = ["B.Tech CS and Quantum Computing, VIT Chennai", "BS Data Science, IIT Madras", "Author of five books, including Idea to Income", "Published research on SCTM", "Built Reflect at the Gen AI Exchange Hackathon 2025",
-  "Event software for 200+ AFS participants", "Xavier University Invisible Wars cyber defence", "Q-UPI for IBM Quantum Fall Fest", "Campus QuickSplit for GDG",
-  "Notion templates on Gumroad", "React, Flutter, Kotlin, Python", "Competitive badminton"];
+const FACTS = ["B.Tech CS and Quantum Computing, VIT Chennai", "BS Data Science, IIT Madras", "Author of five books, including Artifact of the Shadows", "Published research on SCTM", "Built Reflect at the Gen AI Exchange Hackathon 2025",
+  "Event software for 200+ AFS participants", "React, Flutter, Kotlin, Python", "Competitive badminton"];
+
+const STUDIO = [
+  ["capture", "Our own apps", "Capture, Kivuu, WreNote, Tivex and Qubit. We make them because we need them ourselves.", "/products", "See the products"],
+  ["qubit", "Research", "How AI should remember, and what quantum methods can reliably do.", "/research", "Read the research"],
+  ["tivex", "Client work", "A few projects at a time: apps, AI workflows, design and launch content.", "/services", "See the services"],
+];
 
 const THREAD = [
   ["2023", "Start with curiosity", "Published books and digital zines while building a foundation across code, design and storytelling."],
@@ -22,7 +29,23 @@ export default function About() {
       <header className="head">
         <h1>About</h1>
         <p>Meet Abhinav, the brain behind all this. A college student who designs the apps, writes the code, runs the research and answers the emails. Quiet Studio is an independent product studio run by one person.</p>
+        <Crew names={["capture", "wrenote", "tivex"]} />
       </header>
+
+      <section className="wrap ab-studio">
+        <h2 className="title">About the studio</h2>
+        <p className="lead">Quiet Studio is where the apps, the research and the client work share one idea: technology should help you get on with your day, then get out of the way.</p>
+        <ul>
+          {STUDIO.map(([mascot, name, text, href, link]) => (
+            <li key={name}>
+              <img src={`/assets/mascots/${mascot}.svg`} alt="" loading="lazy" />
+              <h3>{name}</h3>
+              <p>{text}</p>
+              <Link href={href} className="go">{link} <ArrowUpRight size={14} /></Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="wrap split">
         <div className="ab-lanyard" role="img" aria-label="A name badge on a lanyard with Abhinav's photo. Drag it to swing it.">
