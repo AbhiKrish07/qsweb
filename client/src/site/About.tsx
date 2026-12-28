@@ -26,7 +26,7 @@ const THREAD = [
 export default function About() {
   return (
     <>
-      <header className="head">
+      <header className="head ab-head">
         <h1>About</h1>
         <p>Meet Abhinav, the brain behind all this. A college student who designs the apps, writes the code, runs the research and answers the emails. Quiet Studio is an independent product studio run by one person.</p>
         <Crew names={["capture", "wrenote", "tivex"]} />

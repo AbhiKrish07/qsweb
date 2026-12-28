@@ -944,3 +944,8 @@ html, body { overflow-x: clip; }
   background: linear-gradient(178deg, rgba(255, 255, 255, .4), transparent 34%), repeating-linear-gradient(-3deg, transparent 0 .11em, rgba(255, 255, 255, .16) .12em .14em, transparent .15em .2em), var(--lime);
   -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%2020C60%208%20150%2013%20230%208c60-3%20120%200%20163%206%206%209-2%2018%203%2027%205%2011-5%2020%200%2031%203%209-6%2015-13%2017-70%207-150%201-222%206-52%204-104%201-147-4-10-8-3-17-10-27-5-9%204-18-1-27-3-7%200-13%206-17Z%27/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%2020C60%208%20150%2013%20230%208c60-3%20120%200%20163%206%206%209-2%2018%203%2027%205%2011-5%2020%200%2031%203%209-6%2015-13%2017-70%207-150%201-222%206-52%204-104%201-147-4-10-8-3-17-10-27-5-9%204-18-1-27-3-7%200-13%206-17Z%27/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .sk-hero .hw-hot.hw-hot { filter: drop-shadow(0 .07em 0 rgba(18, 40, 90, .22)); }
+/* about has a longer intro, so its sky is taller and the island starts below the words */
+header.head.ab-head { min-height: clamp(780px, 62vw, 1100px); }
+@media (max-width: 640px) { header.head.ab-head { min-height: 860px; } }
+header.head.ab-head .crew { bottom: 29%; }
+@media (max-width: 640px) { header.head.ab-head .crew { bottom: 31%; } }
