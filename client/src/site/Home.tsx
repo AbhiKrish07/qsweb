@@ -5,6 +5,8 @@ import Statement from "./Statement";
 import Showcase from "./Showcase";
 import ServicesBento from "./ServicesBento";
 import MoreProjects from "./MoreProjects";
+import Waterway from "./Waterway";
+import Footer from "./Footer";
 import "./hero.css";
 import "./home.css";
 
@@ -12,6 +14,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      <div className="flow">
+      <Waterway />
 
       <section className="hs hs-say">
         <Statement />
@@ -46,6 +51,8 @@ export default function Home() {
 
       <MoreProjects />
 
+      <Footer />
+      </div>
     </>
   );
 }

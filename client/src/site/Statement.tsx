@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-const LEAD = "Quiet Studio is an independent product studio. We build our own AI apps, research memory and quantum computing, and help a few teams ship theirs. We make tools ";
+const LEAD = "Quiet Studio is an independent product studio. We build our own AI apps, conduct research on AI memory and quantum computing, and help a few teams ship theirs. We make tools ";
 
-const TEXT = LEAD + "for the things you keep explaining again.";
+const TEXT = LEAD + "for the things you keep having to explain.";
 
 /** The paragraph fills in as you scroll. The typing lives in the hero. */
 export default function Statement() {

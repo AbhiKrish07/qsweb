@@ -757,8 +757,9 @@ header.head:not(.capture) { min-height: clamp(600px, 50vw, 960px); background-po
 /* phones: all six links in one row; the flower gives up its place (Home is in the row) */
 @media (max-width: 640px) {
   .site-nav { top: max(10px, env(safe-area-inset-top)); width: calc(100% - 12px); }
-  .site-gooey .site-mark { display: none; }
-  .site-gooey .gooey-nav { --gn-font: clamp(10.5px, 3.15vw, 14px); --gn-x: clamp(3px, 1.7vw, 11px); --gn-y: 10px; --gn-gap: 0px; --gn-pad: 4px; }
+  .site-gooey .site-mark { flex: none; width: 30px; height: 30px; padding: 6px; }
+  .site-gooey { gap: 4px; }
+  .site-gooey .gooey-nav { --gn-font: clamp(9.5px, 2.75vw, 13px); --gn-x: clamp(2px, 1.25vw, 9px); --gn-y: 7px; --gn-gap: 0px; --gn-pad: 3px; }
   .site-gooey .gooey-nav__list { flex-wrap: nowrap; white-space: nowrap; }
 }
 
@@ -839,3 +840,11 @@ header.head:not(.capture) { min-height: clamp(600px, 50vw, 960px); background-po
 .ab-studio li p { margin: 0 0 8px; line-height: 1.6; color: #4b4d55; }
 @media (max-width: 760px) { .ab-studio ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .lede-br { display: none; } .sk-hero .sk-lede { font-size: 16px; text-wrap: balance; } }
+
+/* the island's fall, carried a little way down the home page */
+.flow { position: relative; z-index: 1; }
+.flow > :not(.waterway) { position: relative; z-index: 1; }
+.flow > .waterway { z-index: 0; }
+.waterway { position: absolute; left: 0; width: 100%; pointer-events: none; }
+.water-top { top: -190px; height: 420px; }
+.flow .foot { background: transparent; border: 0; }
