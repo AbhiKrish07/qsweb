@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "wouter";
 import { PRODUCTS, landingOf } from "./content";
+import TypedWord from "./TypedWord";
 import LightRays from "./rays/LightRays";
 
 const PLATE_VIDEO =
@@ -12,7 +13,7 @@ const words = (line: string, from: number) =>
   line.split(" ").map((word, i) => (
     <Fragment key={word}>
       {i > 0 && " "}
-      <span className={`hw${word === "done" ? " hw-hot" : ""}`} style={{ "--i": from + i } as CSSProperties}>{word}</span>
+      <span className="hw" style={{ "--i": from + i } as CSSProperties}>{word}</span>
     </Fragment>
   ));
 
@@ -66,7 +67,7 @@ export default function Hero() {
   const copy = (
     <section className="sk-copy">
       <h1 className="sk-h1"><span className="sk-main">{words("AI tools that help", 0)}</span></h1>
-      <span className="sk-mark sk-mark--free"><span>{words("you get things done", 4)}</span></span>
+      <span className="sk-mark sk-mark--free"><span>{words("you get things", 4)} <TypedWord delay={3600} /></span></span>
       <p className="sk-lede">Quiet Studio builds its own apps for studying and everyday work, researches what comes next in AI memory and quantum computing, and helps a few teams turn their ideas into products.</p>
     </section>
   );

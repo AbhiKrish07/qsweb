@@ -789,3 +789,9 @@ header.head:not(.capture) { min-height: clamp(600px, 50vw, 960px); background-po
     radial-gradient(120% 45% at 50% -8%, rgba(255, 255, 255, .55), transparent 70%),
     repeating-conic-gradient(from 150deg at 50% -12%, transparent 0 5deg, rgba(255, 255, 255, .13) 8deg, transparent 11deg 14deg);
   -webkit-mask-image: radial-gradient(90% 100% at 50% 0, #000, transparent 75%); mask-image: radial-gradient(90% 100% at 50% 0, #000, transparent 75%); }
+
+/* the typed word: the hidden longest word holds its place, the pill grows inside it */
+.hw-slot { display: inline-grid; text-align: left; vertical-align: baseline; }
+.hw-slot > .hw-room, .hw-slot > .hw-hot { grid-area: 1 / 1; justify-self: start; }
+.hw-room { visibility: hidden; margin-left: .06em; padding: 0 .16em; }
+.sk-hero .hw-slot > .hw-hot::after { top: .12em; right: -.5em; }
