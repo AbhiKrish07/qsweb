@@ -10,9 +10,7 @@ const EMAIL = "hello@thequietstudio.space";
 const SERVICES = ["Website", "Mobile App", "Web App", "E-Commerce", "Visual Identity", "3D & Motion", "Digital Marketing", "Growth & Consulting", "Other"];
 
 const SOCIALS = [
-  { label: "Twitter", href: "#", bg: "#f3f4f6", fg: "#1f2937", icon: <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" /> },
-  { label: "Dribbble", href: "#", bg: "#fce7f3", fg: "#ec4899", icon: <circle cx="12" cy="12" r="10" /> },
-  { label: "Instagram", href: "#", bg: "#ffedd5", fg: "#fb923c", icon: <><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></> },
+  { label: "GitHub", href: "https://github.com/AbhiKrish07", bg: "#f3f4f6", fg: "#1f2937", icon: <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22" /> },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/abhinav-krish-639bab314/", bg: "#dbeafe", fg: "#2563eb", icon: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></> },
 ];
 
@@ -72,7 +70,7 @@ export default function Contact({ inPage = false }: { inPage?: boolean }) {
                   <div className="bw-socials">
                     {SOCIALS.map((s) => (
                       <a key={s.label} href={s.href} className="bw-sb" style={{ background: s.bg, color: s.fg }} aria-label={s.label}
-                        {...(s.href === "#" ? { onClick: (e) => e.preventDefault() } : { target: "_blank", rel: "noreferrer" })}>
+                        target="_blank" rel="noreferrer">
                         <svg viewBox="0 0 24 24">{s.icon}</svg>
                       </a>
                     ))}
