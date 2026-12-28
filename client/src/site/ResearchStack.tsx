@@ -1,4 +1,3 @@
-import Crew from "./Crew";
 import { ArrowUpRight, Code, FileText, Globe } from "lucide-react";
 import SourceStack, { type Citation } from "./sources/SourceStack";
 import { RESEARCH } from "./content";
@@ -22,7 +21,6 @@ export default function ResearchStack() {
     <div className="research-stack research-list">
       {RESEARCH.map((item, i) => (
         <article key={item.name} className={`rs-card rs-${item.shot}`} style={{ backgroundColor: COLORS[i] }}>
-          <Crew names={[{ sctm: "capture", qra: "qubit", qupi: "kivuu", autonav: "tivex" }[item.shot] ?? "qubit"]} className="crew-peek" />
         <div className="rs-copy">
             <h2>{item.name}</h2>
             <p>{item.text}</p>

@@ -805,11 +805,9 @@ header.head:not(.capture) { min-height: clamp(600px, 50vw, 960px); background-po
 .crew img { width: clamp(48px, 7vw, 86px); height: clamp(48px, 7vw, 86px); object-fit: contain; filter: drop-shadow(0 10px 8px rgba(10, 30, 70, .3)); animation: crew-bob 3.6s ease-in-out infinite alternate; }
 @keyframes crew-bob { to { translate: 0 -10px; } }
 .head .crew { position: absolute; z-index: 1; left: 0; right: 0; bottom: 138px; }
-.product.pcard, .research-stack .rs-card { position: relative; }
+.product.pcard { position: relative; }
 .crew-peek { position: absolute; z-index: 4; top: -30px; right: 22px; }
 .crew-peek img { width: 68px; height: 68px; }
-.research-stack .rs-card > .crew-peek { top: -26px; right: auto; left: 28px; }
-.research-stack .rs-card > .crew-peek img { width: 58px; height: 58px; }
 .crew-title { margin-bottom: 14px; }
 .crew-title img { width: 60px; height: 60px; }
 /* contact: the same sky and island as home, in place of the stock video */
