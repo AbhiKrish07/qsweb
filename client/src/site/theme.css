@@ -1039,3 +1039,42 @@ header.head .crew.on-isle, .bw .crew.on-isle { display: block; position: absolut
 .bw .crew.on-isle { --py: .88; z-index: 2; bottom: auto; height: 620px; }
 @media (min-width: 1024px) { .bw .crew.on-isle { left: -26%; right: auto; width: 126%; } }
 @media (max-width: 1023px) { .bw .crew.on-isle { height: 330px; } .bw .bw-content > .bw-spacer { min-height: 230px; flex-basis: 230px; } }
+/* before and after: a tired, taped-up old way beside a bright, lifted new one */
+.sv-two { position: relative; gap: 36px; align-items: stretch; max-width: 1040px; margin-inline: auto; }
+.sv-two .sv-way { position: relative; gap: 22px; padding: 36px 34px 30px; }
+.sv-two ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.sv-two li { display: grid; grid-template-columns: 30px 1fr; column-gap: 14px; align-items: start; padding: 16px 18px; border-radius: 18px; }
+.sv-two li i { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; }
+.sv-two li h3 { margin: 2px 0 4px; font-size: 20px; }
+.sv-two li p { font-size: 15px; line-height: 1.5; }
+.sv-two .sv-old { rotate: -1.4deg; background: #e7e6df; border: 2px dashed #b9bab0; }
+.sv-two .sv-old::before { content: ""; position: absolute; top: -13px; left: 50%; width: 110px; height: 26px; translate: -50% 0; rotate: 3deg; background: rgba(190, 188, 170, .75); }
+.sv-two .sv-old > small, .sv-two .sv-old h3 { color: #6d6f68; }
+.sv-two .sv-old li { background: rgba(255, 255, 255, .5); }
+.sv-two .sv-old li i { background: #c9cac1; color: #fff; }
+.sv-two .sv-old h3 { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: rgba(200, 80, 50, .7); }
+main .sv-two .sv-new { rotate: 1deg; box-shadow: 0 30px 50px -24px rgba(70, 100, 10, .55); }
+.sv-two .sv-new li { background: #fff; box-shadow: 0 10px 22px -16px rgba(40, 60, 0, .6); }
+main .sv-two .sv-new li i { background: var(--ink); color: var(--lime); }
+.sv-way-mascot { position: absolute; top: -34px; right: 24px; width: 72px; height: 72px; rotate: 8deg; filter: drop-shadow(0 8px 8px rgba(40, 60, 0, .3)); }
+.sv-turn { position: absolute; z-index: 2; left: 50%; top: -34px; width: 84px; height: 56px; translate: -50% 0; fill: none; stroke: #44542c; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) {
+  .sv-two { grid-template-columns: minmax(0, 1fr); gap: 62px; }
+  .sv-two .sv-way { padding: 30px 16px 16px; }
+  .sv-turn { position: static; translate: 0 0; rotate: 112deg; justify-self: center; margin: -52px 0; width: 54px; }
+  .sv-way-mascot { width: 58px; height: 58px; top: -28px; right: 14px; }
+}
+/* one corner and one shadow: 28px outside, 18px for what sits inside */
+:root { --r-card: 28px; --r-in: 18px; --lift: 0 22px 44px -26px rgba(24, 40, 20, .38); }
+main :is(.sv-card, .sv-way, .sv-plan, .sv-step, .sv-svc, .sv-faq details, .hs-card, .hs-lime > div, .product, .pcard, .ab-studio li, .ab-lanyard, .ab-lanyard > img, .ab-quote figure, .ab-thread li, .rs-card, .show-stage, .more-grid, .reader, .split > img),
+.bw .bw-card, .bw .bw-fcard, .bw .bw-fcard.bw-fcard { border-radius: var(--r-card); }
+main :is(.sv-plan-in, .sv-two li, .sv-svc figure, .reader-sheet, .shots.phones img), .bw :is(.bw-mailrow, .bw-in, .bw-submit), .site-menu a { border-radius: var(--r-in); }
+main :is(.sv-card, .sv-step, .sv-plan, .sv-faq details, .product, .pcard, .ab-studio li, .hs-card) { box-shadow: var(--lift); }
+.bw .bw-fcard { box-shadow: var(--lift); }
+/* contact: the sky runs the whole card, so there is no flat band under the island */
+.bw .bw-card .bw-sky { inset: 0; height: auto; -webkit-mask-image: none; mask-image: none; }
+.bw .bw-card .crew.on-isle { height: auto; bottom: 0; }
+@media (min-width: 1024px) { .bw .bw-card .bw-sky { left: -26%; right: 0; width: auto; } .bw .bw-card .crew.on-isle { left: -26%; right: 0; width: auto; } }
+@media (max-width: 1023px) { .bw .bw-card .bw-sky { bottom: auto; height: 330px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); } .bw .bw-card .crew.on-isle { bottom: auto; height: 330px; } .bw .bw-card { background: linear-gradient(#3a8de0, #3a8de0 320px, #8fcaf6); } }
+/* the headline sits in the open sky above the island */
+@media (min-width: 1024px) { .bw .bw-content > .bw-spacer { flex: 0 0 225px; min-height: 225px; } .bw .bw-headline { margin-left: 16px; } }

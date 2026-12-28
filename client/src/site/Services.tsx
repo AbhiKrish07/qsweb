@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 import { Isle, NoSky, type Planting } from "./FarIslands";
 import { PRODUCTS, landingOf } from "./content";
 import Phone from "./Phone";
@@ -124,13 +124,19 @@ export default function Services() {
       <section className="sv-sec">
         <h2>Before and after</h2>
         <div className="sv-two">
-          <div className="sv-way">
+          <div className="sv-way sv-old">
             <small>The usual way</small>
-            {BEFORE.map(([name, text]) => <div key={name}><h3>{name}</h3><p>{text}</p></div>)}
+            <ul>
+              {BEFORE.map(([name, text]) => <li key={name}><i aria-hidden="true"><X size={14} strokeWidth={3} /></i><h3>{name}</h3><p>{text}</p></li>)}
+            </ul>
           </div>
+          <svg className="sv-turn" viewBox="0 0 90 60" aria-hidden="true"><path d="M6 40 C 24 8, 58 6, 80 30" /><path d="M66 28 L 82 33 L 80 16" /></svg>
           <div className="sv-way sv-new">
+            <img className="sv-way-mascot" src="/assets/mascots/capture.svg" alt="" loading="lazy" />
             <small>With Quiet Studio</small>
-            {AFTER.map(([name, text]) => <div key={name}><h3>{name}</h3><p>{text}</p></div>)}
+            <ul>
+              {AFTER.map(([name, text]) => <li key={name}><i aria-hidden="true"><Check size={14} strokeWidth={3} /></i><h3>{name}</h3><p>{text}</p></li>)}
+            </ul>
           </div>
         </div>
       </section>

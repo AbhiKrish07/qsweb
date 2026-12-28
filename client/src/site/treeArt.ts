@@ -1,4 +1,4 @@
-/* Trees painted leaf by leaf on a canvas, lit from the top left. Each is drawn once and reused. */
+/* Trees built on a canvas from the island picture's own foliage, lit from the top left. Each is drawn once and reused. */
 
 export type TreeLook = "leaf" | "autumn" | "blossom" | "pine" | "palm";
 
@@ -38,94 +38,162 @@ function limb(ctx: CanvasRenderingContext2D, r: Random, from: [number, number], 
   }
 }
 
-function broadleaf(ctx: CanvasRenderingContext2D, r: Random, look: "leaf" | "autumn" | "blossom") {
-  const [hue, spread, sat, low, high] = FOLIAGE[look];
+/* the sky picture the islands come from; its bushes and rocks are the trees' leaves and bark */
+const PHOTO = "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/dc4ac5c7-4eee-48ab-814c-cbba3c9fd1b7.jpg";
+const BUSH = { x: 920, y: 1010, w: 440, h: 170 };
+const ROCK = { x: 800, y: 1190, w: 200, h: 120 };
+
+const sheet = (w: number, h: number) => {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  return canvas;
+};
+
+/* a ragged, leaf-edged cut of the bush, shaded below, lit above, and optionally recoloured */
+function tuft(photo: HTMLImageElement, r: Random, size: number, tint?: string) {
+  const d = Math.ceil(size * 2.6), c = d / 2;
+  const mask = sheet(d, d);
+  const m = mask.getContext("2d")!;
+  m.beginPath();
+  m.arc(c, c, size * 0.66, 0, Math.PI * 2);
+  m.fill();
+  for (let n = 0; n < size * 5; n++) {
+    const a = r() * Math.PI * 2, far = size * (0.45 + r() * 0.65);
+    m.beginPath();
+    m.ellipse(c + Math.cos(a) * far, c + Math.sin(a) * far, 3 + r() * 4, 1.4 + r() * 1.8, a + (r() - 0.5), 0, Math.PI * 2);
+    m.fill();
+  }
+  const out = sheet(d, d);
+  const o = out.getContext("2d")!;
+  const cut = 150;
+  o.drawImage(photo, BUSH.x + r() * (BUSH.w - cut), BUSH.y + r() * (BUSH.h - cut), cut, cut, 0, 0, d, d);
+  if (tint) {
+    o.globalCompositeOperation = "color";
+    o.fillStyle = tint;
+    o.fillRect(0, 0, d, d);
+    o.globalCompositeOperation = "soft-light";
+    o.fillStyle = "rgba(255, 255, 255, .7)";
+    o.fillRect(0, 0, d, d);
+  }
+  o.globalCompositeOperation = "source-atop";
+  const light = o.createLinearGradient(c - size * 0.6, c - size, c + size * 0.5, c + size);
+  light.addColorStop(0, "rgba(255, 244, 150, .42)");
+  light.addColorStop(0.45, "rgba(255, 244, 150, 0)");
+  light.addColorStop(1, "rgba(6, 26, 18, .6)");
+  o.fillStyle = light;
+  o.fillRect(0, 0, d, d);
+  o.globalCompositeOperation = "destination-in";
+  o.drawImage(mask, 0, 0);
+  return out;
+}
+
+/* rock texture laid over a trunk, so it has the island's grain rather than flat paint */
+function bark(ctx: CanvasRenderingContext2D, photo: HTMLImageElement, w: number, h: number) {
+  ctx.globalCompositeOperation = "source-atop";
+  ctx.globalAlpha = 0.5;
+  for (let y = 0; y < h; y += 110) for (let x = 0; x < w; x += 110) ctx.drawImage(photo, ROCK.x, ROCK.y, ROCK.w, ROCK.h, x, y, 112, 112);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = "source-over";
+}
+
+const TINT: Record<string, string | undefined> = { leaf: undefined, autumn: "#e8741c", blossom: "#f27fb2" };
+
+function broadleaf(ctx: CanvasRenderingContext2D, r: Random, look: "leaf" | "autumn" | "blossom", photo: HTMLImageElement) {
   limb(ctx, r, [150, 356], [144, 290], [152, 190], 30, 15);
   limb(ctx, r, [149, 262], [110, 232], [78, 168], 13, 4);
   limb(ctx, r, [152, 242], [190, 214], [228, 158], 12, 4);
   limb(ctx, r, [151, 205], [130, 160], [126, 96], 10, 3);
-  limb(ctx, r, [152, 200], [178, 160], [184, 102], 9, 3);
-  // root flare
   limb(ctx, r, [146, 342], [134, 354], [120, 357], 10, 3);
   limb(ctx, r, [155, 342], [170, 354], [184, 357], 10, 3);
-  const clumps = Array.from({ length: 30 }, (_, i) => {
+  bark(ctx, photo, 300, 360);
+  const clumps = Array.from({ length: 24 }, (_, i) => {
     const a = r() * Math.PI * 2, d = Math.sqrt(r()) * (i < 8 ? 0.45 : 1);
-    return { x: 150 + Math.cos(a) * d * 108, y: 128 + Math.sin(a) * d * 88, size: 24 + r() * 26 };
+    return { x: 150 + Math.cos(a) * d * 100, y: 128 + Math.sin(a) * d * 82, size: 30 + r() * 20 };
   }).sort((a, b) => a.y - b.y || a.x - b.x);
   for (const c of clumps) {
-    // the shade inside each clump, then its leaves, brighter towards the light
-    ctx.fillStyle = hsl(hue, sat, low);
-    ctx.globalAlpha = 0.55;
-    ctx.beginPath();
-    ctx.arc(c.x + 4, c.y + 8, c.size * 0.72, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    const count = Math.round(c.size * 7);
-    for (let n = 0; n < count; n++) {
-      const a = r() * Math.PI * 2, d = Math.sqrt(r()) * c.size * (r() > 0.93 ? 1.28 : 1);
-      const x = c.x + Math.cos(a) * d, y = c.y + Math.sin(a) * d;
-      const lit = ((c.x - x) * 0.5 + (c.y - y)) / c.size;
-      const height = (150 - y) / 120;
-      const l = low + (high - low) * Math.max(0, Math.min(1, 0.4 + lit * 0.34 + height * 0.22 + (r() - 0.5) * 0.34));
-      ctx.fillStyle = hsl(hue + (r() - 0.5) * spread, sat, l);
-      ctx.beginPath();
-      ctx.ellipse(x, y, 2.4 + r() * 3, 1.2 + r() * 1.5, r() * Math.PI, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    const art = tuft(photo, r, c.size, TINT[look]);
+    ctx.drawImage(art, c.x - art.width / 2, c.y - art.height / 2);
   }
 }
 
-function pine(ctx: CanvasRenderingContext2D, r: Random) {
+/* one bough or frond: draw its shape, fill it with the island's leaves, then light it from above */
+function textured(
+  ctx: CanvasRenderingContext2D, photo: HTMLImageElement, r: Random,
+  shape: (m: CanvasRenderingContext2D) => void, top: number, bottom: number, shade: string,
+) {
+  const { width: w, height: h } = ctx.canvas;
+  const part = sheet(w, h);
+  const m = part.getContext("2d")!;
+  m.lineCap = "round";
+  shape(m);
+  m.globalCompositeOperation = "source-in";
+  m.drawImage(photo, BUSH.x + r() * (BUSH.w - 220), BUSH.y + r() * (BUSH.h - 110), 220, 110, 0, top - 30, w, bottom - top + 60);
+  m.globalCompositeOperation = "source-atop";
+  m.fillStyle = shade;
+  m.fillRect(0, 0, w, h);
+  const light = m.createLinearGradient(0, top, 0, bottom);
+  light.addColorStop(0, "rgba(226, 250, 140, .55)");
+  light.addColorStop(0.45, "rgba(226, 250, 140, 0)");
+  light.addColorStop(1, "rgba(0, 18, 14, .62)");
+  m.fillStyle = light;
+  m.fillRect(0, top - 30, w, bottom - top + 60);
+  ctx.drawImage(part, 0, 0);
+}
+
+function pine(ctx: CanvasRenderingContext2D, r: Random, photo: HTMLImageElement) {
   limb(ctx, r, [120, 416], [118, 250], [120, 40], 20, 3);
-  ctx.lineCap = "round";
-  const tiers = 30;
+  bark(ctx, photo, 240, 420);
+  const tiers = 21;
   for (let i = 0; i < tiers; i++) {
     const t = i / (tiers - 1);
-    const y = 362 - t * 338;
-    const reach = 8 + (1 - t) * 100;
-    for (const side of [-1, 1, -0.55, 0.55, 0.15]) {
-      const length = reach * Math.abs(side) * (0.75 + r() * 0.4) + 6;
-      const way = Math.sign(side);
-      const droop = length * (0.2 + r() * 0.2);
-      const start = y + (r() - 0.5) * 12;
-      for (let n = 0; n < length * 2.4; n++) {
-        const along = r();
-        const x = 120 + way * along * length;
-        const by = start + droop * along * along - Math.max(0, along - 0.75) * droop;
-        const tip = (by - start) / Math.max(1, droop);
-        const l = 13 + (way < 0 ? 9 : 0) + along * 14 - tip * 5 + t * 6 + r() * 12;
-        ctx.strokeStyle = hsl(98 + r() * 34 - (way < 0 ? 12 : 0), 40 + r() * 18, l + (way < 0 ? 5 : 0));
-        ctx.lineWidth = 1 + r() * 0.9;
-        ctx.beginPath();
-        ctx.moveTo(x, by);
-        ctx.lineTo(x + way * (2 + r() * 6), by + 2 + r() * 9);
-        ctx.stroke();
-      }
+    const y = 345 - t * 315 + (r() - 0.5) * 8, reach = 12 + (1 - t) * 92;
+    // each tier is a few drooping boughs bristling with needles
+    for (const at of [-1, 1, -0.6, 0.6, 0.1]) {
+      const long = reach * at * (0.8 + r() * 0.35);
+      const drop = Math.abs(long) * (0.24 + r() * 0.16) + (Math.abs(at) < 0.2 ? 14 : 0);
+      const end = { x: 120 + long, y: y + drop };
+      textured(ctx, photo, r, (m) => {
+        const steps = 10 + Math.abs(long) / 2.4;
+        for (let n = 0; n <= steps; n++) {
+          const u = n / steps;
+          const x = 120 + long * u, by = y + drop * u * u;
+          const needle = 8 + (1 - u) * 15 * (1 - t * 0.6);
+          for (let k = 0; k < 10; k++) {
+            const a = Math.PI / 2 + (r() - 0.5) * 2.6;
+            m.lineWidth = 2.4 + r() * 2.2;
+            m.beginPath();
+            m.moveTo(x, by);
+            m.lineTo(x + Math.cos(a) * needle * (0.6 + r()), by + Math.sin(a) * needle * (0.5 + r() * 0.8) - 2);
+            m.stroke();
+          }
+        }
+      }, y - 6, end.y + 12, "rgba(10, 58, 34, .46)");
     }
   }
 }
 
-function palm(ctx: CanvasRenderingContext2D, r: Random) {
+function palm(ctx: CanvasRenderingContext2D, r: Random, photo: HTMLImageElement) {
   const head: [number, number] = [224, 138];
   const bend: [number, number] = [178, 290];
   limb(ctx, r, [196, 414], bend, head, 27, 15);
+  bark(ctx, photo, 400, 420);
   // the rings left by old fronds
   for (let i = 1; i < 26; i++) {
     const t = i / 26, u = 1 - t;
     const x = u * u * 196 + 2 * u * t * bend[0] + t * t * head[0];
     const y = u * u * 414 + 2 * u * t * bend[1] + t * t * head[1];
     const w = 27 - 12 * t;
-    ctx.strokeStyle = "rgba(36,22,10,.6)";
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(36, 22, 10, .7)";
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
     ctx.moveTo(x - w / 2, y - 1);
     ctx.quadraticCurveTo(x, y + 6, x + w / 2, y - 3);
     ctx.stroke();
   }
-  ctx.lineCap = "round";
-  // angle out from the crown, length, how far the tip hangs, and how much light it gets
-  const fronds = [[-95, 120, 30, 18], [-55, 150, 70, 22], [-130, 150, 70, 24], [-20, 175, 120, 30], [-165, 170, 125, 36], [8, 150, 135, 28], [188, 140, 130, 32], [-75, 135, 80, 36], [-115, 125, 75, 42]];
-  for (const [angle, length, hang, light] of fronds) {
+  // angle out from the crown, length, how far the tip hangs; the back fronds come first and are darker
+  const fronds = [[-95, 120, 30], [-55, 150, 70], [-130, 150, 70], [-20, 175, 120], [-165, 170, 125], [8, 150, 135], [188, 140, 130], [-75, 135, 80], [-115, 125, 75]];
+  fronds.forEach(([angle, length, hang], f) => {
     const a = (angle * Math.PI) / 180;
     const mid: [number, number] = [head[0] + Math.cos(a) * length * 0.7, head[1] + Math.sin(a) * length * 0.7 - 22];
     const end: [number, number] = [head[0] + Math.cos(a) * length, head[1] + Math.sin(a) * length + hang];
@@ -133,30 +201,33 @@ function palm(ctx: CanvasRenderingContext2D, r: Random) {
       const u = 1 - t;
       return [u * u * head[0] + 2 * u * t * mid[0] + t * t * end[0], u * u * head[1] + 2 * u * t * mid[1] + t * t * end[1]];
     };
-    for (let i = 3; i < 52; i++) {
-      const t = i / 52;
-      const [x, y] = at(t);
-      const [nx, ny] = at(t + 0.02);
-      const dir = Math.atan2(ny - y, nx - x);
-      const long = 10 + Math.sin(t * Math.PI) * 44;
-      for (const side of [-1, 1]) {
-        const out = dir + side * (0.95 + r() * 0.2);
-        const tx = x + Math.cos(out) * long * 0.8, ty = y + Math.sin(out) * long * 0.8 + long * 0.55;
-        ctx.strokeStyle = hsl(82 + r() * 28, 48 + r() * 14, light + (side < 0 ? 9 : 0) + r() * 10);
-        ctx.lineWidth = 2.6 - t * 1.3;
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.quadraticCurveTo(x + Math.cos(out) * long * 0.6, y + Math.sin(out) * long * 0.6, tx, ty);
-        ctx.stroke();
+    textured(ctx, photo, r, (m) => {
+      for (let i = 2; i < 34; i++) {
+        const t = i / 34;
+        const [x, y] = at(t);
+        const [nx, ny] = at(t + 0.02);
+        const dir = Math.atan2(ny - y, nx - x);
+        const long = 14 + Math.sin(t * Math.PI) * 48;
+        for (const side of [-1, 1]) {
+          const out = dir + side * (0.9 + r() * 0.2);
+          const cx = x + Math.cos(out) * long * 0.55, cy = y + Math.sin(out) * long * 0.55;
+          const tx = x + Math.cos(out) * long * 0.75, ty = y + Math.sin(out) * long * 0.75 + long * 0.5;
+          // a tapering leaflet
+          m.beginPath();
+          m.moveTo(x, y - 3);
+          m.quadraticCurveTo(cx, cy - 3, tx, ty);
+          m.quadraticCurveTo(cx, cy + 4, x, y + 3);
+          m.fill();
+        }
       }
-    }
-    ctx.strokeStyle = hsl(70, 45, light + 14);
+    }, Math.min(head[1], mid[1], end[1]) - 10, Math.max(head[1], end[1]) + 20, f < 4 ? "rgba(12, 66, 30, .48)" : "rgba(60, 130, 20, .28)");
+    ctx.strokeStyle = "#c6d873";
     ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.moveTo(head[0], head[1]);
     ctx.quadraticCurveTo(mid[0], mid[1], end[0], end[1]);
     ctx.stroke();
-  }
+  });
   for (const [x, y] of [[212, 148], [232, 152], [222, 162]]) {
     const shine = ctx.createRadialGradient(x - 4, y - 4, 1, x, y, 11);
     shine.addColorStop(0, "#b98a4c");
@@ -168,7 +239,7 @@ function palm(ctx: CanvasRenderingContext2D, r: Random) {
   }
 }
 
-/* warm light from the top left, cool shade opposite, a little paint grain, and grass round the foot */
+/* warm light from the top left, cool shade opposite, and grass round the foot */
 function finish(ctx: CanvasRenderingContext2D, r: Random, w: number, h: number, foot: number) {
   ctx.globalCompositeOperation = "source-atop";
   const light = ctx.createLinearGradient(w * 0.1, 0, w * 0.9, h * 0.8);
@@ -177,10 +248,6 @@ function finish(ctx: CanvasRenderingContext2D, r: Random, w: number, h: number, 
   light.addColorStop(1, "rgba(18, 40, 74, .34)");
   ctx.fillStyle = light;
   ctx.fillRect(0, 0, w, h);
-  for (let n = 0; n < (w * h) / 26; n++) {
-    ctx.fillStyle = r() > 0.5 ? "rgba(255, 250, 210, .2)" : "rgba(10, 30, 10, .22)";
-    ctx.fillRect(r() * w, r() * h, 1.6, 1.6);
-  }
   ctx.globalCompositeOperation = "source-over";
   ctx.lineCap = "round";
   for (let n = 0; n < 150; n++) {
@@ -198,7 +265,19 @@ function finish(ctx: CanvasRenderingContext2D, r: Random, w: number, h: number, 
 const drawn = new Map<string, HTMLCanvasElement>();
 
 /** Puts the tree on the given canvas. */
+let photo: Promise<HTMLImageElement> | undefined;
+const loadPhoto = () => (photo ??= new Promise((done, failed) => {
+  const img = new Image();
+  img.onload = () => done(img);
+  img.onerror = failed;
+  img.src = PHOTO;
+}));
+
 export function paintTree(canvas: HTMLCanvasElement, look: TreeLook, seed: number) {
+  loadPhoto().then((img) => paint(canvas, look, seed, img)).catch(() => {});
+}
+
+function paint(canvas: HTMLCanvasElement, look: TreeLook, seed: number, img: HTMLImageElement) {
   const [w, h] = SIZE[look];
   const key = `${look}-${seed}`;
   let art = drawn.get(key);
@@ -209,9 +288,9 @@ export function paintTree(canvas: HTMLCanvasElement, look: TreeLook, seed: numbe
     const ctx = art.getContext("2d");
     if (!ctx) return;
     const random = seeded(seed * 977 + look.length);
-    if (look === "pine") pine(ctx, random);
-    else if (look === "palm") palm(ctx, random);
-    else broadleaf(ctx, random, look);
+    if (look === "pine") pine(ctx, random, img);
+    else if (look === "palm") palm(ctx, random, img);
+    else broadleaf(ctx, random, look, img);
     finish(ctx, random, w, h, look === "pine" ? 120 : look === "palm" ? 196 : 150);
     drawn.set(key, art);
   }
