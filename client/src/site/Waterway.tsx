@@ -72,10 +72,26 @@ export default function Waterway() {
     if (!el || !ctx) return;
     let frame = 0;
     let visible = false;
+    let w = 0, h = 0, under = -1, measured = -1000, painted = -1000;
+    /* reading the page's layout is the slow part, so it is done now and then, not every frame */
+    const measure = () => {
+      w = el.clientWidth;
+      h = el.clientHeight;
+      const button = document.querySelector(".sk-hero .sk-pill--main")?.getBoundingClientRect();
+      under = button ? button.bottom - el.getBoundingClientRect().top + 10 : -1;
+    };
     const draw = (time: number) => {
-      const w = el.clientWidth;
-      const h = el.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      /* thirty frames a second is plenty for falling water */
+      if (!still && time - painted < 32) {
+        frame = visible ? requestAnimationFrame(draw) : 0;
+        return;
+      }
+      painted = time;
+      if (time - measured > 500) {
+        measured = time;
+        measure();
+      }
+      const dpr = 1;
       if (el.width !== Math.round(w * dpr) || el.height !== Math.round(h * dpr)) {
         el.width = Math.round(w * dpr);
         el.height = Math.round(h * dpr);
@@ -83,12 +99,9 @@ export default function Waterway() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       fall(ctx, w, h, still ? 0.6 : time / 1000);
-      const button = document.querySelector(".sk-hero .sk-pill--main")?.getBoundingClientRect();
-      if (button) {
-        const box = el.getBoundingClientRect();
+      if (under >= 0) {
         ctx.globalCompositeOperation = "destination-out";
         // no water above or around the button: the fall only begins underneath it
-        const under = button.bottom - box.top + 10;
         const wipe = ctx.createLinearGradient(0, under, 0, under + 50);
         wipe.addColorStop(0, "rgba(0,0,0,1)");
         wipe.addColorStop(1, "rgba(0,0,0,0)");
@@ -99,6 +112,7 @@ export default function Waterway() {
       frame = visible && !still ? requestAnimationFrame(draw) : 0;
     };
     const wake = () => {
+      measured = -1000;
       if (!frame && visible) frame = requestAnimationFrame(draw);
     };
     const seen = new IntersectionObserver(([entry]) => {

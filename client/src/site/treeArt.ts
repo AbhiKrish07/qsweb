@@ -273,8 +273,29 @@ const loadPhoto = () => (photo ??= new Promise((done, failed) => {
   img.src = PHOTO;
 }));
 
+/* trees are painted as they come near the screen, one a frame, so loading the page is not held up */
+const waiting: (() => void)[] = [];
+const next = () => {
+  waiting.shift()?.();
+  if (waiting.length) requestAnimationFrame(next);
+};
+const asked = new WeakMap<HTMLCanvasElement, () => void>();
+let near: IntersectionObserver | undefined;
+
 export function paintTree(canvas: HTMLCanvasElement, look: TreeLook, seed: number) {
-  loadPhoto().then((img) => paint(canvas, look, seed, img)).catch(() => {});
+  if (asked.has(canvas)) return;
+  // the right shape from the start, so nothing moves when the tree arrives
+  [canvas.width, canvas.height] = SIZE[look];
+  asked.set(canvas, () => void loadPhoto().then((img) => paint(canvas, look, seed, img)).catch(() => {}));
+  near ??= new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      near!.unobserve(entry.target);
+      const job = asked.get(entry.target as HTMLCanvasElement);
+      if (job && waiting.push(job) === 1) requestAnimationFrame(next);
+    }
+  }, { rootMargin: "300px" });
+  near.observe(canvas);
 }
 
 function paint(canvas: HTMLCanvasElement, look: TreeLook, seed: number, img: HTMLImageElement) {

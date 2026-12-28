@@ -1076,3 +1076,14 @@ main :is(.sv-card, .sv-step, .sv-plan, .sv-faq details, .product, .pcard, .ab-st
 @media (max-width: 1023px) { .bw .bw-card .bw-sky { bottom: auto; height: 330px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); } .bw .bw-card .crew.on-isle { bottom: auto; height: 330px; } .bw .bw-card { background: linear-gradient(#3a8de0, #3a8de0 320px, #8fcaf6); } }
 /* the headline sits in the open sky above the island */
 @media (min-width: 1024px) { .bw .bw-content > .bw-spacer { flex: 0 0 225px; min-height: 225px; } .bw .bw-headline { margin-left: 16px; } }
+/* phones: the headline breaks the same way before and after its font arrives */
+@media (max-width: 479px) { .bw .bw-headline span { display: block; } }
+/* phones: the logo and Menu sit in one roomy bar instead of floating at the edges */
+@media (max-width: 640px) {
+  .site-nav { top: max(12px, env(safe-area-inset-top)); width: calc(100% - 24px); }
+  .site-nav .site-gooey { padding: 8px; border-radius: 999px; background: rgba(255, 255, 255, .82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 12px 28px -16px rgba(18, 24, 14, .4); pointer-events: auto; }
+  .site-nav .site-gooey .site-mark { width: 44px; height: 44px; padding: 9px; background: #f0f1ea; box-shadow: none; backdrop-filter: none; }
+  .site-nav .site-menu-btn { height: 44px; box-shadow: none; }
+  .site-menu { margin-top: 8px; }
+}
+@media (max-width: 479px) { .bw .bw-mailrow > div:first-child { flex-basis: 100%; } }
