@@ -971,3 +971,6 @@ header.head.ab-head .crew { bottom: 29%; }
   .site-gooey .site-mark { display: none; }
   .site-gooey .gooey-nav { --gn-font: clamp(10.5px, 3.2vw, 13.5px); --gn-x: clamp(3px, 1.3vw, 7px); --gn-y: 9px; }
 }
+/* before and after: the two column names are subtitles */
+.sv-two .sv-way > small { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; color: var(--ink); }
+@media (max-width: 600px) { .sv-two .sv-way > small { font-size: 21px; } }
