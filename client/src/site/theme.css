@@ -1056,13 +1056,11 @@ header.head .crew.on-isle, .bw .crew.on-isle { display: block; position: absolut
 main .sv-two .sv-new { rotate: 1deg; box-shadow: 0 30px 50px -24px rgba(70, 100, 10, .55); }
 .sv-two .sv-new li { background: #fff; box-shadow: 0 10px 22px -16px rgba(40, 60, 0, .6); }
 main .sv-two .sv-new li i { background: var(--ink); color: var(--lime); }
-.sv-way-mascot { position: absolute; top: -34px; right: 24px; width: 72px; height: 72px; rotate: 8deg; filter: drop-shadow(0 8px 8px rgba(40, 60, 0, .3)); }
 .sv-turn { position: absolute; z-index: 2; left: 50%; top: -34px; width: 84px; height: 56px; translate: -50% 0; fill: none; stroke: #44542c; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 760px) {
   .sv-two { grid-template-columns: minmax(0, 1fr); gap: 62px; }
   .sv-two .sv-way { padding: 30px 16px 16px; }
   .sv-turn { position: static; translate: 0 0; rotate: 112deg; justify-self: center; margin: -52px 0; width: 54px; }
-  .sv-way-mascot { width: 58px; height: 58px; top: -28px; right: 14px; }
 }
 /* one corner and one shadow: 28px outside, 18px for what sits inside */
 :root { --r-card: 28px; --r-in: 18px; --lift: 0 22px 44px -26px rgba(24, 40, 20, .38); }

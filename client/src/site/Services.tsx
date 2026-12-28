@@ -132,7 +132,6 @@ export default function Services() {
           </div>
           <svg className="sv-turn" viewBox="0 0 90 60" aria-hidden="true"><path d="M6 40 C 24 8, 58 6, 80 30" /><path d="M66 28 L 82 33 L 80 16" /></svg>
           <div className="sv-way sv-new">
-            <img className="sv-way-mascot" src="/assets/mascots/capture.svg" alt="" loading="lazy" />
             <small>With Quiet Studio</small>
             <ul>
               {AFTER.map(([name, text]) => <li key={name}><i aria-hidden="true"><Check size={14} strokeWidth={3} /></i><h3>{name}</h3><p>{text}</p></li>)}
