@@ -389,7 +389,7 @@ function vitePluginPageMeta(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy(), vitePluginEmailApi(), vitePluginBitwipStatic(), vitePluginPageMeta()];
+const plugins = [react(), tailwindcss(), jsxLocPlugin(), { ...vitePluginManusRuntime(), apply: "serve" as const },vitePluginManusDebugCollector(), vitePluginStorageProxy(), vitePluginEmailApi(), vitePluginBitwipStatic(), vitePluginPageMeta()];
 
 export default defineConfig({
   plugins,

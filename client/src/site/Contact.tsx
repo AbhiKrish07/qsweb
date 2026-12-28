@@ -24,16 +24,28 @@ export default function Contact({ inPage = false }: { inPage?: boolean }) {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [tags, setTags] = useState<string[]>([]);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "mail">("idle");
 
   const toggle = (tag: string) => setTags((t) => (t.includes(tag) ? t.filter((x) => x !== tag) : [...t, tag]));
 
-  // There is no mail server behind this site yet, so the message opens in the visitor's own email app.
-  const submit = (e: FormEvent) => {
+  // Send through /api/contact; if that can't, open the message in the visitor's own email app.
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const website = new FormData(e.currentTarget).get("website");
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message, tags, website }),
+      });
+      if (res.ok && (await res.json()).ok) return setStatus("sent");
+    } catch {
+      /* fall through to the email app */
+    }
     const body = `${message}\n\nHelp with: ${tags.join(", ") || "not specified"}\n\n${name}\n${email}`;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Project enquiry from ${name}`)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setStatus("mail");
   };
 
   return (
@@ -66,14 +78,15 @@ export default function Contact({ inPage = false }: { inPage?: boolean }) {
                   </div>
                 </div>
                 <div className="bw-or"><i /><span>OR</span><i /></div>
-                {sent ? (
+                {status === "sent" || status === "mail" ? (
                   <div className="bw-ok" role="status">
                     <div className="bw-chk">✓</div>
-                    <h3>Almost there</h3>
-                    <p>Your email app should open with the message ready. Press send there.</p>
+                    <h3>{status === "sent" ? "Message sent" : "Almost there"}</h3>
+                    <p>{status === "sent" ? "Thanks. We'll reply to the email you gave." : "Your email app should open with the message ready. Press send there."}</p>
                   </div>
                 ) : (
                   <form onSubmit={submit}>
+                    <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1 }} />
                     <label className="bw-l">Tell us about your vision</label>
                     <div className="bw-row" style={{ marginTop: -8 }}>
                       <input className="bw-in" required placeholder="Full name" aria-label="Full name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -88,7 +101,7 @@ export default function Contact({ inPage = false }: { inPage?: boolean }) {
                         ))}
                       </div>
                     </div>
-                    <button className="bw-submit" type="submit">Send my message</button>
+                    <button className="bw-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send my message"}</button>
                   </form>
                 )}
               </div>

@@ -14,7 +14,7 @@ const LOOK: Record<string, { background: string; scale: number }> = {
 
 const ITEMS = PRODUCTS.map((p) => ({
   title: p.name,
-  image: `/assets/showcase/${p.name.toLowerCase()}.png`,
+  image: `/assets/showcase/${p.name.toLowerCase()}.webp`,
   backdrop: `/assets/art/bg/${p.name.toLowerCase()}.svg`,
   background: LOOK[p.name].background,
   color: "#12140f",

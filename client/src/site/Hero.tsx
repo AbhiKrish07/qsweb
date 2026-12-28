@@ -72,7 +72,7 @@ export default function Hero() {
   );
 
   /* sunlight over the sky; still for people who ask for less motion */
-  const rays = !reduceMotion && (
+  const rays = !reduceMotion && !phone && (
     <LightRays
       className="sk-rays" raysOrigin="top-center" raysColor="#ffffff" raysSpeed={1} lightSpread={0.5} rayLength={3}
       glow={0.6} haze={0.25} followMouse mouseInfluence={0.1} rayDensity={1} tilt={0} raySharpness={0.35}
@@ -84,13 +84,14 @@ export default function Hero() {
   return (
     <section className="sk-hero" ref={root}>
 
-      {phone && rays}
+      {/* phones get the same light as a still gradient: no canvas, no video to run */}
+      {phone && <div className="sk-rays-still" aria-hidden="true" />}
       {phone && copy}
       <div className="sk-stage">
         <div className="sk-frame">
           <div className="sk-scene">
             <div className="sk-plate" role="img" aria-label="A floating grassy island with a waterfall in a clear blue sky above the clouds" />
-            {!reduceMotion && <video className="sk-bgvid" src={PLATE_VIDEO} muted loop playsInline autoPlay preload="auto" aria-hidden="true" />}
+            {!reduceMotion && !phone && <video className="sk-bgvid" src={PLATE_VIDEO} muted loop playsInline autoPlay preload="auto" aria-hidden="true" />}
             {!phone && rays}
           </div>
           {!phone && copy}

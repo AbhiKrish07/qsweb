@@ -32,7 +32,7 @@ export default function ResearchStack() {
             </div>
             <a className="show-open" href={item.url} target="_blank" rel="noreferrer">Open it <ArrowUpRight size={16} /></a>
           </div>
-          <img src={`/assets/showcase/research-${item.shot}.png`} alt={`${item.name} screen`} />
+          <img src={`/assets/showcase/research-${item.shot}.webp`} alt={`${item.name} screen`} />
         </article>
       ))}
     </div>

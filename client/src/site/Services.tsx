@@ -13,8 +13,8 @@ import "./services.css";
 const PICTURES = [
   ["/assets/products/wrenote-phone.jpg", "/assets/products/capture-home_day.jpg", "/assets/products/kivuu.jpg"],
   ["/assets/products/tivex-bots.jpg", "/assets/products/capture-context_night.jpg", "/assets/products/kivuu.jpg"],
-  ["/assets/products/wrenote.jpg", "/assets/showcase/capture.png", "/assets/showcase/research-sctm.png"],
-  ["/assets/art/tivex-intro.jpg", "/assets/quiet/capture-reel-poster.jpg", "/assets/showcase/wrenote.png"],
+  ["/assets/products/wrenote.jpg", "/assets/showcase/capture.webp", "/assets/showcase/research-sctm.webp"],
+  ["/assets/art/tivex-intro.jpg", "/assets/quiet/capture-reel-poster.jpg", "/assets/showcase/wrenote.webp"],
 ];
 
 /** Three things under each service, in the same order as SERVICES. */

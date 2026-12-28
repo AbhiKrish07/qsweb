@@ -783,3 +783,9 @@ header.head:not(.capture) { min-height: clamp(600px, 50vw, 960px); background-po
   .sk-hero > .light-rays.sk-rays { z-index: 1; pointer-events: none; }
   .sk-hero .sk-copy, .sk-hero .sk-card, .sk-hero .sk-pill--main, .sk-hero .sk-tag, .sk-hero .sk-free { z-index: 2; }
 }
+
+.sk-rays-still { position: absolute; z-index: 1; inset: 0 0 auto; height: 75%; pointer-events: none; mix-blend-mode: screen;
+  background:
+    radial-gradient(120% 45% at 50% -8%, rgba(255, 255, 255, .55), transparent 70%),
+    repeating-conic-gradient(from 150deg at 50% -12%, transparent 0 5deg, rgba(255, 255, 255, .13) 8deg, transparent 11deg 14deg);
+  -webkit-mask-image: radial-gradient(90% 100% at 50% 0, #000, transparent 75%); mask-image: radial-gradient(90% 100% at 50% 0, #000, transparent 75%); }
