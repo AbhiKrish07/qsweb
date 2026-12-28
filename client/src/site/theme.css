@@ -949,3 +949,12 @@ header.head.ab-head { min-height: clamp(780px, 62vw, 1100px); }
 @media (max-width: 640px) { header.head.ab-head { min-height: 860px; } }
 header.head.ab-head .crew { bottom: 29%; }
 @media (max-width: 640px) { header.head.ab-head .crew { bottom: 31%; } }
+/* the valley sits low so the greenery in the card photo stands against open sky */
+.ab-lanyard.ab-lanyard { background-position: 50% calc(100% + 105px), 50% 0; }
+@media (max-width: 700px) { .ab-lanyard.ab-lanyard { background-position: 50% calc(100% + 90px), 50% 0; } }
+/* solid ground under the hiker: the painting's own meadow and path, brought back along the bottom */
+.ab-lanyard::before { z-index: 1; }
+.ab-lanyard::after { content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: 165px; pointer-events: none;
+  background: radial-gradient(34px 7px at calc(100% - 52px) calc(100% - 31px), rgba(28, 58, 14, .5), transparent), url(https://kedhar-components.pages.dev/vale-waitlist-footer/land.webp) 50% 100% / max(100%, 900px) auto no-repeat;
+  -webkit-mask: linear-gradient(transparent, #000 34%); mask: linear-gradient(transparent, #000 34%); }
+@media (max-width: 600px) { .ab-lanyard::after { height: 135px; background: radial-gradient(24px 5px at calc(100% - 32px) calc(100% - 27px), rgba(28, 58, 14, .5), transparent), url(https://kedhar-components.pages.dev/vale-waitlist-footer/land.webp) 50% 100% / max(100%, 760px) auto no-repeat; } }
