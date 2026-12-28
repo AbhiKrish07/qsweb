@@ -1,3 +1,4 @@
+import FarIslands from "./FarIslands";
 import Crew from "./Crew";
 import { FormEvent, useState } from "react";
 import "./build-with-us.css";
@@ -50,6 +51,7 @@ export default function Contact({ inPage = false }: { inPage?: boolean }) {
     <div className="bw">
       <div className="bw-card">
         <div className="bw-sky" aria-hidden="true" />
+        <FarIslands />
         <Crew names={["capture", "kivuu", "wrenote", "tivex", "qubit"]} className="crew-contact" />
         <div className="bw-content">
           <div className="bw-spacer" />

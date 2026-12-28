@@ -153,6 +153,10 @@ export default function Letter() {
         <p>If you want to say hi, write to <a href="mailto:hello@thequietstudio.space" onClick={copyAddress}>hello@thequietstudio.space</a>.{copied && <span className="letter-copied" role="status">Address copied</span>}</p>
         <p className="letter-sign">Warmly,<span>Abhinav</span></p>
       </article>
+      <p className="letter-hint" aria-hidden="true">
+        <svg viewBox="0 0 40 34"><path d="M36 30C22 30 9 22 7 4M2 11l5-8 7 6" /></svg>
+        <span>hold the note to crumple it</span>
+      </p>
     </div>
   );
 }

@@ -49,9 +49,9 @@ export default function About() {
 
       <section className="wrap split">
         <div className="ab-lanyard" role="img" aria-label="A name badge on a lanyard with Abhinav's photo. Drag it to swing it.">
-          <Suspense fallback={<img src="/assets/abhinav.png" alt="" />}>
+          <Suspense fallback={<img src="/assets/lanyard/front.jpg" alt="" />}>
             <Lanyard
-              frontImage="/assets/lanyard/front.png" backImage="/assets/lanyard/back.png" strapImage="/assets/lanyard/band.png"
+              frontImage="/assets/lanyard/front.jpg" backImage="/assets/lanyard/back.png" strapImage="/assets/lanyard/band.png"
               imageFit="cover" cardColor="#ffffff" orientation="portrait" finish="glossy" cornerRadius={0.3} size={0.6}
               anchor="center" strapLength={0.5} strapColor="#111111" strapWidth={0.65} metal="silver" gravity={1}
               damping={0.5} elasticity={0.5} breeze={0.5} interactive intro

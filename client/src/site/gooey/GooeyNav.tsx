@@ -684,6 +684,15 @@ const GooeyNav = ({
         }
       }
 
+      // Quiet Studio: after a stalled frame the drops can land before emptying the tab they left,
+      // which stranded a black dot there. Once none are in the air, everything belongs to the target.
+      if (!drops.length) {
+        for (const [index, state] of Array.from(pills)) {
+          state.outgoing = 0;
+          state.mass = index === target ? 1 : 0;
+        }
+      }
+
       const zeta = reduced ? 1 : 1 - 0.72 * clamp01(s.wobble);
       const omega = 26;
       const steps = Math.max(1, Math.ceil(dt / (1 / 240)));

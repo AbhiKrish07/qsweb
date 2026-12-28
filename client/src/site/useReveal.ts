@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const TARGETS = ".head > *, .hs h2, .show, .hs-say, .hs-lime > div, .bw-card, main .box, main .rows li, main .title, main .wrap > *, .sv-sec > h2, .sv-card, .sv-way, .sv-band li, .sv-faq details, .ab-story > p, .ab-quote blockquote, .ab-thread li";
+const TARGETS = ".head > *, .hs h2, .show, .hs-say, .hs-lime > div, .bw-card, main .box, main .rows li, main .title, main .wrap > *, .sv-sec > h2, .sv-way, .sv-band li, .sv-faq details, .ab-story > p, .ab-quote blockquote, .ab-thread li";
 
 /** Fades and lifts blocks in as they scroll into view. Content stays visible if scripting or motion is off. */
 export function useReveal(route: string) {

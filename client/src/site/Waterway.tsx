@@ -83,6 +83,19 @@ export default function Waterway() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       fall(ctx, w, h, still ? 0.6 : time / 1000);
+      const button = document.querySelector(".sk-hero .sk-pill--main")?.getBoundingClientRect();
+      if (button) {
+        const box = el.getBoundingClientRect();
+        ctx.globalCompositeOperation = "destination-out";
+        // no water above or around the button: the fall only begins underneath it
+        const under = button.bottom - box.top + 10;
+        const wipe = ctx.createLinearGradient(0, under, 0, under + 50);
+        wipe.addColorStop(0, "rgba(0,0,0,1)");
+        wipe.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = wipe;
+        ctx.fillRect(0, 0, w, under + 50);
+        ctx.globalCompositeOperation = "source-over";
+      }
       frame = visible && !still ? requestAnimationFrame(draw) : 0;
     };
     const wake = () => {

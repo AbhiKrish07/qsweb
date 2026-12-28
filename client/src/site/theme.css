@@ -241,7 +241,6 @@ main .sv-band :is(h2, h3) { color: var(--ink); }
 .site-gooey > * { pointer-events: auto; }
 .site-mark { width: 48px; height: 48px; padding: 11px; border-radius: 999px; background: rgba(240, 240, 243, .85); backdrop-filter: blur(20px); box-shadow: 0 6px 16px -10px rgba(24, 24, 27, .3); color: var(--ink); }
 .site-mark svg { display: block; }
-@media (min-width: 641px) and (max-width: 760px) { .site-gooey { zoom: .88; } }
 
 /* the letter: a crumpled sheet, taped down */
 .letter-wrap { position: relative; max-width: 620px; margin: 0 auto 48px; rotate: -.8deg; filter: drop-shadow(0 1px 2px rgba(18, 20, 15, .16)) drop-shadow(0 22px 24px rgba(18, 20, 15, .16)); }
@@ -478,11 +477,8 @@ header.sv-hero h1.sv-title { position: relative; width: max-content; max-width: 
 .reader-sheet pre { max-height: 210px; }
 @media (max-width: 560px) { .sv-band ul li { padding: 14px 10px 14px 14px; column-gap: 6px; font-size: 13px; } .sv-band ul li > span { padding: 7px 10px; } }
 
-/* badge backdrop: orange paper covered in small doodles */
-.ab-lanyard { background: #ff7a2f url(/assets/art/bg/about-doodles.svg) center / 520px 520px repeat; }
-@media (max-width: 600px) { .ab-lanyard { background-size: 380px 380px; } }
-
-/* about: room between the badge and the hello, less between the hello and what follows */
+/* badge backdrop: a painted valley, the meadows laid over its sky */
+.ab-lanyard { background: url(https://kedhar-components.pages.dev/vale-waitlist-footer/land.webp) 50% 100% / cover no-repeat, url(https://kedhar-components.pages.dev/vale-waitlist-footer/sky.webp) 50% 0 / cover no-repeat, #bfdcf2; }
 .split .ab-lanyard + div > h2.title { margin: 0 0 16px; }
 .split .ab-lanyard + div > .lead { margin-top: 0; }
 @media (max-width: 900px) { .split .ab-lanyard + div { padding-top: 24px; } }
@@ -848,3 +844,103 @@ header.head:not(.capture) { min-height: clamp(600px, 50vw, 960px); background-po
 .waterway { position: absolute; left: 0; width: 100%; pointer-events: none; }
 .water-top { top: -190px; height: 420px; }
 .flow .foot { background: transparent; border: 0; }
+/* more islands, further off, on the contact page */
+.far-isles { position: absolute; inset: 0 0 auto; height: 620px; overflow: hidden; pointer-events: none; }
+.isle { position: absolute; display: block; aspect-ratio: 1056 / 600; container-type: inline-size; animation: isle-float 7s ease-in-out infinite alternate; }
+.isle .ground, .isle .turf, .isle .cut, .isle .cut > span { position: absolute; inset: 0; display: block; }
+.isle .ground { -webkit-mask-image: radial-gradient(ellipse 54% 62% at 50% 40%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 54% 62% at 50% 40%, #000 72%, transparent 100%); }
+.isle .cut { -webkit-mask-image: linear-gradient(transparent, #000 6%); mask-image: linear-gradient(transparent, #000 6%); }
+.isle .cut > span { overflow: hidden; filter: url(#no-sky); }
+.isle img { position: absolute; width: 227.3%; max-width: none; left: -63.6%; top: -143.75%; }
+/* the top of each island, recoloured on its own so rock and water stay as they are */
+.isle .turf { -webkit-mask-image: radial-gradient(ellipse 52% 36% at 50% 22%, #000 78%, transparent 100%); mask-image: radial-gradient(ellipse 52% 36% at 50% 22%, #000 78%, transparent 100%); }
+.isle-autumn .turf { filter: hue-rotate(-48deg) saturate(1.25); }
+.isle-sand .turf { filter: sepia(1) saturate(2) brightness(1.5) hue-rotate(-8deg); }
+.isle-blossom .turf { filter: hue-rotate(32deg) saturate(.95) brightness(1.08); }
+.isle-pines .turf { filter: hue-rotate(-24deg) saturate(1.35) brightness(1.15); }
+.tree { position: absolute; display: block; translate: -50% -100%; filter: drop-shadow(0 .8cqw .8cqw rgba(20, 40, 20, .35)); }
+.tree canvas { display: block; width: 100%; height: auto; }
+.isle-autumn { width: min(330px, 27%); left: 1%; top: 140px; }
+.isle-sand { width: min(280px, 23%); right: 2%; top: 195px; animation-delay: -2s; }
+.isle-blossom { width: min(185px, 15%); left: 31%; top: 150px; filter: saturate(.92); animation-delay: -4s; }
+.isle-pines { width: min(180px, 15%); right: 28%; top: 128px; filter: saturate(.9); animation-delay: -5.5s; }
+.isle-sand > .ground, .isle-pines > .ground { scale: -1 1; }
+@keyframes isle-float { to { translate: 0 -10px; } }
+@media (max-width: 640px) { .far-isles { height: 560px; } .isle-autumn { width: 34%; left: -5%; top: 128px; } .isle-sand { width: 32%; right: -4%; top: 180px; } .isle-blossom { width: 23%; left: 34%; top: 92px; } .isle-pines { width: 21%; right: 9%; top: 90px; } }
+@media (prefers-reduced-motion: reduce) { .isle { animation: none; } }
+.sv-plan strong { font-size: 32px; }
+.sv-plan strong small { display: block; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+/* services: pricing, and a closing invitation */
+.sv-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; text-align: left; margin-top: 28px; }
+.sv-plan { display: flex; padding: 14px; border-radius: 34px; border: 3px solid #fff; background: linear-gradient(#fbfbf8 45%, color-mix(in srgb, var(--plan) 38%, #fbfbf8)); box-shadow: 0 18px 40px -24px rgba(18, 20, 15, .35); }
+.sv-plan-in { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 22px 18px; border-radius: 24px; border: 1px solid #fff; background: rgba(255, 255, 255, .5); box-shadow: 0 0 0 1px rgba(18, 20, 15, .05); }
+.sv-plan-isle { display: flex; align-items: flex-end; justify-content: center; align-self: stretch; height: 232px; }
+.sv-plan-isle .isle { position: relative; width: 100%; max-width: 250px; }
+.sv-plan-isle .isle-plan-premium .turf { filter: saturate(1.15) brightness(1.05); }
+.sv-plan h3 { margin: 18px 0 4px; font-size: 26px; }
+.sv-plan strong { font-size: 18px; color: color-mix(in srgb, var(--plan) 65%, #12140f); }
+.sv-plan p { margin: 10px 0 0; max-width: 240px; font-size: 14px; color: var(--muted); }
+.sv-plan-rule { display: flex; align-items: center; gap: 12px; align-self: stretch; margin: 18px 0; font-size: 18px; color: var(--plan); }
+.sv-plan-rule::before, .sv-plan-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--plan)); }
+.sv-plan-rule::after { scale: -1 1; }
+.sv-plan ul { align-self: stretch; list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; text-align: left; font-size: 14.5px; font-weight: 600; }
+.sv-plan li { display: flex; gap: 10px; align-items: center; }
+.sv-plan li i { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #12140f; color: #fff; }
+.sv-plan li.is-off { color: #8b8d86; font-weight: 500; }
+.sv-plan li.is-off i { background: #a9aba4; }
+.sv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sv-plan-btn { align-self: stretch; margin-top: auto; padding: 16px; border-radius: 999px; background: #12140f; color: #fff; font-weight: 600; text-decoration: none; transition: translate .2s; }
+.sv-plan-btn:hover { translate: 0 -2px; }
+.sv-sec.sv-cta { text-align: center; padding: 64px 24px; border-radius: 28px; background: var(--lime); max-width: 1000px; margin-bottom: 72px; }
+.sv-cta h2 { margin: 0 0 12px; }
+.sv-cta p { margin: 0 auto 24px; max-width: 440px; }
+@media (max-width: 860px) { .sv-plans { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin-left: auto; margin-right: auto; } }
+@media (max-width: 560px) { .sv-sec.sv-cta { margin-left: 14px; margin-right: 14px; } }
+/* nothing may make a phone page wider than the screen */
+html, body { overflow-x: clip; }
+/* the intro film's still holds the product name, so on a phone it keeps its own shape */
+@media (max-width: 640px) { img.sb-film { height: auto; flex: none; aspect-ratio: 1000 / 540; } }
+@media (max-width: 640px) {
+  .magic-bento__card.magic-bento__card:has(img.sb-film) { height: auto; min-height: 0; max-height: none; aspect-ratio: auto; }
+  .magic-bento__card.magic-bento__card:has(img.sb-film) .magic-bento__content { flex: none; }
+  .magic-bento__card.magic-bento__card:has(img.sb-film) .magic-bento__visual { flex: none; container-type: normal; }
+}
+/* the traveller, mirrored to face left; he stays behind the badge */
+.ab-lanyard { position: relative; }
+.ab-lanyard > * { position: relative; z-index: 1; }
+.ab-lanyard::before { content: ""; position: absolute; right: 4%; bottom: 5%; height: 31%; aspect-ratio: 277 / 720; background: url(https://kedhar-components.pages.dev/vale-waitlist-footer/hiker.webp) center / contain no-repeat; scale: -1 1; pointer-events: none; }
+@media (max-width: 600px) { .ab-lanyard::before { right: 2%; height: 25%; } }
+/* the biggest plan's island has a sandy shore down its right side */
+.sv-plan-isle .isle-plan-enterprise .turf.beach { filter: sepia(1) saturate(1.9) brightness(1.55) hue-rotate(-8deg);
+  -webkit-mask-image: radial-gradient(ellipse 30% 25% at 77% 25%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 30% 25% at 77% 25%, #000 72%, transparent 100%); }
+/* the biggest plan's island is wider than the others and has the mascots living on it */
+.sv-plan-isle .isle-plan-enterprise { flex: none; width: 122%; max-width: 330px; }
+.isle img.isle-mascot { position: absolute; z-index: 2; width: 13%; aspect-ratio: 1; object-fit: contain; translate: -50% -100%; filter: drop-shadow(0 4px 4px rgba(20, 40, 20, .4)); }
+.isle img.isle-mascot-0 { left: 21%; top: 38%; }
+.isle img.isle-mascot-1 { left: 36%; top: 34%; }
+.isle img.isle-mascot-2 { left: 50%; top: 41%; }
+.isle img.isle-mascot-3 { left: 64%; top: 34%; }
+.isle img.isle-mascot-4 { left: 79%; top: 39%; }
+/* two more falls down the sides, each a copy of the island's own */
+.isle .spill { position: absolute; inset: 0; display: block; -webkit-mask-image: radial-gradient(ellipse 7% 23% at 50% 76%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 7% 23% at 50% 76%, #000 62%, transparent 100%); }
+.isle .spill-west { translate: -25% -12%; scale: .92; }
+.isle .spill-east { translate: 25% -13%; scale: .86; }
+/* lets the drifting islands be moved without repainting their filtered pictures */
+.isle { will-change: translate; }
+/* the quote: a taped paper card on the orange doodle paper that used to be behind the lanyard */
+.ab-quote.ab-quote { padding: 90px 16px; background: #ff7a2f url(/assets/art/bg/about-doodles.svg) center / 360px 360px repeat; }
+.ab-quote.ab-quote figure { position: relative; width: fit-content; max-width: min(880px, calc(100% - 16px)); margin: 0 auto; padding: 48px 56px 36px; border-radius: 28px; background: #fbfaf4; rotate: -.6deg; box-shadow: 0 24px 40px -22px rgba(60, 22, 0, .55); }
+.ab-quote.ab-quote figure::before { content: ""; position: absolute; top: -14px; left: 50%; width: 120px; height: 28px; translate: -50% 0; rotate: 2deg; background: #cbec63; opacity: .9; }
+@media (max-width: 600px) { .ab-quote.ab-quote { padding: 56px 10px; background-size: 300px 300px; } .ab-quote.ab-quote figure { padding: 34px 18px 26px; } }
+/* the hint under the letter */
+.letter-hint { position: absolute; right: 4px; top: calc(100% + 6px); display: flex; align-items: flex-start; gap: 6px; font: 500 24px/1 Caveat, cursive; color: var(--ink); rotate: -3deg; pointer-events: none; transition: opacity .2s; }
+.letter-hint svg { width: 40px; height: 34px; margin-top: -10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.letter-hint span { margin-top: 14px; }
+.letter-wrap.is-balled .letter-hint { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .letter-hint { display: none; } }
+.letter-wrap.letter-wrap { margin-bottom: 92px; }
+/* the typed words sit on a marker swipe, not a flat block */
+.sk-hero .hw-hot.hw-hot::before { inset: .06em -.14em -.04em; border-radius: 0; box-shadow: none;
+  background: linear-gradient(178deg, rgba(255, 255, 255, .4), transparent 34%), repeating-linear-gradient(-3deg, transparent 0 .11em, rgba(255, 255, 255, .16) .12em .14em, transparent .15em .2em), var(--lime);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%2020C60%208%20150%2013%20230%208c60-3%20120%200%20163%206%206%209-2%2018%203%2027%205%2011-5%2020%200%2031%203%209-6%2015-13%2017-70%207-150%201-222%206-52%204-104%201-147-4-10-8-3-17-10-27-5-9%204-18-1-27-3-7%200-13%206-17Z%27/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%2020C60%208%20150%2013%20230%208c60-3%20120%200%20163%206%206%209-2%2018%203%2027%205%2011-5%2020%200%2031%203%209-6%2015-13%2017-70%207-150%201-222%206-52%204-104%201-147-4-10-8-3-17-10-27-5-9%204-18-1-27-3-7%200-13%206-17Z%27/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.sk-hero .hw-hot.hw-hot { filter: drop-shadow(0 .07em 0 rgba(18, 40, 90, .22)); }

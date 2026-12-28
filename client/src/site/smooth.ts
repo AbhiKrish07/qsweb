@@ -14,7 +14,7 @@ export function scrollPage(top: number, immediate = false) {
   else window.scrollTo({ top, behavior: immediate ? "instant" : "smooth" });
 }
 
-const REVEAL = ".sv-sec > h2, .sv-band h2, .sv-card, .sv-svc:not(.scroll-stack-card), .sv-step, .sv-way, .sv-faq details, .product, .ab-story > *, .ab-thread li, .ab-quote figure";
+const REVEAL = ".sv-sec > h2, .sv-band h2, .sv-svc:not(.scroll-stack-card), .sv-step, .sv-way, .sv-faq details, .product, .ab-story > *, .ab-thread li, .ab-quote figure";
 
 /** Smooth scrolling, and things rising into place as they arrive. */
 export function useSmoothScroll(location: string) {
