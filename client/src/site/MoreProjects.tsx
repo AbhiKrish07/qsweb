@@ -125,7 +125,7 @@ export default function MoreProjects() {
       </div>
       <div className="more-board">
       <div ref={grid} className={`more-grid${spot === null ? "" : " has-spot"}`}>
-        <span className="more-scrawl" aria-hidden="true">drag the pages around ↓</span>
+        <span className="more-scrawl" aria-hidden="true">open a folder ↓</span>
         {FOLDERS.map((folder, i) => (
           <div key={folder.label} className={`more-cell${spot === i ? " is-spot" : ""}`}>
             <Folder
@@ -137,7 +137,7 @@ export default function MoreProjects() {
               onItemClick={(_, index) => setReading({ folder: i, page: index })}
               mode="flap" variant="solid" layout="spread" color={folder.color} paperColor="#ffffff" tabPosition="right"
               openOn="click" size={size} frost={0.25} tilt={0.5} speed={1} bounce={0.4}
-              peek intro draggable zoomOnClick theme="light"
+              peek intro draggable={false} zoomOnClick theme="light"
             />
             {spot === i ? (
               <div className="more-typed">

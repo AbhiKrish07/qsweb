@@ -71,24 +71,27 @@ export default function Hero() {
     </section>
   );
 
+  /* sunlight over the sky; still for people who ask for less motion */
+  const rays = !reduceMotion && (
+    <LightRays
+      className="sk-rays" raysOrigin="top-center" raysColor="#ffffff" raysSpeed={1} lightSpread={0.5} rayLength={3}
+      glow={0.6} haze={0.25} followMouse mouseInfluence={0.1} rayDensity={1} tilt={0} raySharpness={0.35}
+      atmosphere={1} intensity={1} fadeDistance={1} saturation={1} noiseAmount={0} distortion={0}
+      pulsating={false} cursorShadow clickPulse intro lightMode={false}
+    />
+  );
+
   return (
     <section className="sk-hero" ref={root}>
 
+      {phone && rays}
       {phone && copy}
       <div className="sk-stage">
         <div className="sk-frame">
           <div className="sk-scene">
             <div className="sk-plate" role="img" aria-label="A floating grassy island with a waterfall in a clear blue sky above the clouds" />
             {!reduceMotion && <video className="sk-bgvid" src={PLATE_VIDEO} muted loop playsInline autoPlay preload="auto" aria-hidden="true" />}
-            {/* sunlight over the sky; still for people who ask for less motion */}
-            {!reduceMotion && (
-              <LightRays
-                className="sk-rays" raysOrigin="top-center" raysColor="#ffffff" raysSpeed={1} lightSpread={0.5} rayLength={3}
-                glow={0.6} haze={0.25} followMouse mouseInfluence={0.1} rayDensity={1} tilt={0} raySharpness={0.35}
-                atmosphere={1} intensity={1} fadeDistance={1} saturation={1} noiseAmount={0} distortion={0}
-                pulsating={false} cursorShadow clickPulse intro lightMode={false}
-              />
-            )}
+            {!phone && rays}
           </div>
           {!phone && copy}
           <span className="sk-tag sk-tag--l">Starts with Capture!</span>
