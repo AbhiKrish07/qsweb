@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { scrollPage } from "./smooth";
 import GooeyNav from "./gooey/GooeyNav";
@@ -26,6 +27,15 @@ export default function SiteNav() {
   const [location, navigate] = useLocation();
   const active = ITEMS.find((i) => i.href !== "/" && location.startsWith(i.href))?.href ?? (location === "/" ? "/" : "");
 
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [location]);
+  useEffect(() => {
+    if (!open) return;
+    const esc = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [open]);
+
   return (
     <div className="site-nav">
       {/* every link stays on screen, phones included */}
@@ -36,7 +46,17 @@ export default function SiteNav() {
           theme="light" color="#12140f" size="md" frame particleCount={15} spread={56} animationTime={600}
           timeVariance={300} gooeyness={0.5} wobble={0.5} hoverEffect onChange={(_, item) => navigate(item.href ?? "/")}
         />
+        <button type="button" className="site-menu-btn" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>
+          <span aria-hidden="true"><i /><i /></span>{open ? "Close" : "Menu"}
+        </button>
       </div>
+      {open && (
+        <nav id="site-menu" className="site-menu" aria-label="Pages">
+          {ITEMS.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={item.href === active ? "page" : undefined} onClick={() => { setOpen(false); scrollPage(0); }}>{item.label}</Link>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }

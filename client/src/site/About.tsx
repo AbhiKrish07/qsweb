@@ -29,7 +29,7 @@ export default function About() {
       <header className="head ab-head">
         <h1>About</h1>
         <p>Meet Abhinav, the brain behind all this. A college student who designs the apps, writes the code, runs the research and answers the emails. Quiet Studio is an independent product studio run by one person.</p>
-        <Crew names={["capture", "wrenote", "tivex"]} />
+        <Crew names={["capture", "wrenote", "tivex"]} onIsle />
       </header>
 
       <section className="wrap ab-studio">

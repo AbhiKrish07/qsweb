@@ -62,7 +62,6 @@ body .site-water { display: none; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .hs-shot img { animation: shot-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    .head { animation: sky-drift linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
   }
 }
 @keyframes shot-rise { from { transform: translateY(60px) scale(.96); } to { transform: none; } }
@@ -966,11 +965,77 @@ header.head.ab-head .crew { bottom: 29%; }
 .sv-plan h3 { margin-top: 10px; }
 .sv-plan .sv-plan-rule { margin: 12px 0; }
 .sv-plan li.sv-plan-plus { color: var(--muted); font-weight: 500; }
-/* phones: the home link stands in for the mark, so the words can be a readable size */
-@media (max-width: 640px) {
-  .site-gooey .site-mark { display: none; }
-  .site-gooey .gooey-nav { --gn-font: clamp(10.5px, 3.2vw, 13.5px); --gn-x: clamp(3px, 1.3vw, 7px); --gn-y: 9px; }
-}
 /* before and after: the two column names are subtitles */
 .sv-two .sv-way > small { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; color: var(--ink); }
 @media (max-width: 600px) { .sv-two .sv-way > small { font-size: 21px; } }
+/* phones: a menu button in place of the row of links */
+.site-menu-btn, .site-menu { display: none; }
+@media (max-width: 640px) {
+  .site-nav .site-gooey { justify-content: space-between; }
+  .site-gooey .gooey-nav { display: none; }
+  .site-gooey .site-mark { display: grid; flex: none; width: 46px; height: 46px; padding: 10px; }
+  .site-menu-btn { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: #12140f; color: #fff; font: 600 15px/1 Inter, sans-serif; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .4); }
+  .site-menu-btn span { display: grid; gap: 5px; }
+  .site-menu-btn i { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s; }
+  .site-menu-btn[aria-expanded="true"] i:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .site-menu-btn[aria-expanded="true"] i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .site-menu { display: grid; gap: 4px; margin-top: 10px; padding: 10px; border-radius: 26px; background: #fff; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .45); pointer-events: auto; animation: menu-in .25s cubic-bezier(.16, 1, .3, 1); }
+  .site-menu a { display: block; padding: 14px 18px; border-radius: 18px; color: #12140f; font: 600 19px/1.2 Inter, sans-serif; text-decoration: none; }
+  .site-menu a[aria-current] { background: #cbec63; }
+}
+@keyframes menu-in { from { opacity: 0; translate: 0 -10px; } }
+
+/* contact: the form is in the first screen */
+@media (min-width: 1024px) {
+  .bw .bw-card { min-height: max(calc(100vh - 32px), 840px); }
+  .bw .bw-formwrap { position: absolute; z-index: 3; top: 84px; right: 28px; width: min(440px, 38%); }
+  .bw .bw-sky { left: -26%; right: auto; width: 126%; }
+  .bw .crew-contact { padding-right: 36%; }
+  .bw .far-isles { right: 37%; }
+  .bw .far-isles .isle-pines { display: none; }
+}
+@media (max-width: 1023px) {
+  .bw .far-isles { display: none; }
+  .bw .bw-sky { height: 330px; }
+  .bw .crew-contact { padding-top: 138px; }
+  .bw .bw-spacer { min-height: 40px; flex-basis: 40px; }
+}
+
+/* the message leaves as a paper plane */
+.bw-plane { position: absolute; z-index: 20; width: 74px; right: 16%; top: 46%; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(10, 30, 70, .35)); animation: plane-away 2.4s cubic-bezier(.45, 0, .35, 1) forwards; }
+@keyframes plane-away { 0% { opacity: 0; transform: scale(.4); } 12% { opacity: 1; transform: scale(1.1); } 45% { transform: translate(-18vw, 60px) rotate(-14deg); } 100% { opacity: 0; transform: translate(-58vw, -34vh) rotate(12deg) scale(.25); } }
+@media (prefers-reduced-motion: reduce) { .bw-plane { display: none; } }
+
+/* mascots answer back */
+.crew img { pointer-events: auto; cursor: pointer; transition: rotate .25s ease-out; }
+.crew img.is-hop { animation: crew-hop .6s cubic-bezier(.3, 1.6, .5, 1), crew-bob 3.6s ease-in-out infinite alternate; }
+@keyframes crew-hop { 0%, 100% { transform: none; } 20% { transform: scale(1.15, .82); } 55% { transform: translateY(-28px) scale(.94, 1.1); } }
+
+/* lost island */
+.lost { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 120px 20px 60px; text-align: center; color: #fff; background: linear-gradient(#2f86de, #7cc4f6 62%, var(--paper)); }
+.lost h1 { margin: 0; max-width: 700px; color: #fff; font-size: clamp(36px, 6vw, 68px); font-weight: 800; line-height: 1.08; }
+.lost p { margin: 0; font-size: 18px; }
+.lost-isle { display: block; width: min(440px, 92vw); margin: 40px 0 20px; }
+.lost-isle .isle { position: relative; width: 100%; }
+.lost .isle img.isle-mascot-0 { left: 40%; top: 37%; width: 18%; }
+
+@media (min-width: 1024px) {
+  .bw .crew-contact { position: absolute; top: 0; left: 0; right: 0; }
+  .bw .bw-content { position: static; min-height: max(calc(100vh - 32px), 840px); }
+  .bw .bw-bottom { position: relative; z-index: 3; }
+  .bw .bw-bottom > .bw-headline { position: relative; }
+  .bw .bw-bottom { position: static; }
+  .bw .bw-headline { position: relative; z-index: 3; }
+}
+.lost .btn { position: static; align-self: center; margin: 0; }
+@media (min-width: 1024px) { .bw .bw-content > .bw-spacer { flex: 1 1 auto; } }
+/* mascots pinned to the grass: the box matches the sky picture's box, and the sizes follow its "cover" crop (1.6 : 1) */
+header.head .crew.on-isle, .bw .crew.on-isle { display: block; position: absolute; z-index: 1; inset: 0; margin: 0; padding: 0; container-type: size; }
+.crew.on-isle img { --s: max(100cqw, 160cqh); --d: min(calc(var(--s) * .054), 16cqw); position: absolute; width: var(--d); height: var(--d);
+  left: calc(50cqw + (var(--x) - .5) * min(var(--s), 250cqw) - var(--d) / 2);
+  top: calc((100cqh - var(--s) * .625) * var(--py, .8) + var(--y) * var(--s) * .625 - var(--d));
+  transform-origin: 50% 100%; animation: none; filter: drop-shadow(0 5px 3px rgba(16, 36, 6, .6)); }
+.crew.on-isle img.is-hop { animation: crew-hop .6s cubic-bezier(.3, 1.6, .5, 1); }
+.bw .crew.on-isle { --py: .88; z-index: 2; bottom: auto; height: 620px; }
+@media (min-width: 1024px) { .bw .crew.on-isle { left: -26%; right: auto; width: 126%; } }
+@media (max-width: 1023px) { .bw .crew.on-isle { height: 330px; } .bw .bw-content > .bw-spacer { min-height: 230px; flex-basis: 230px; } }

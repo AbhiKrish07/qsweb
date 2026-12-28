@@ -50,7 +50,10 @@ export default function Contact({ inPage = false }: { inPage?: boolean }) {
       <div className="bw-card">
         <div className="bw-sky" aria-hidden="true" />
         <FarIslands />
-        <Crew names={["capture", "kivuu", "wrenote", "tivex", "qubit"]} className="crew-contact" />
+        <Crew names={["capture", "kivuu", "wrenote", "tivex", "qubit"]} className="crew-contact" onIsle />
+        {status === "sent" && (
+          <svg className="bw-plane" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 30 60 6 44 58 30 40z" fill="#fff" /><path d="M30 40 60 6 24 36v16z" fill="#cbdcf5" /></svg>
+        )}
         <div className="bw-content">
           <div className="bw-spacer" />
           <div className="bw-bottom">
@@ -78,7 +81,7 @@ export default function Contact({ inPage = false }: { inPage?: boolean }) {
                 </div>
                 <div className="bw-or"><i /><span>OR</span><i /></div>
                 {status === "sent" || status === "mail" ? (
-                  <div className="bw-ok" role="status">
+                  <div className="bw-ok show" role="status">
                     <div className="bw-chk">✓</div>
                     <h3>{status === "sent" ? "Message sent" : "Almost there"}</h3>
                     <p>{status === "sent" ? "Thanks. We'll reply to the email you gave." : "Your email app should open with the message ready. Press send there."}</p>

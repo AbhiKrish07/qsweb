@@ -1,3 +1,4 @@
+import { Isle, NoSky } from "./FarIslands";
 import Crew from "./Crew";
 import { scrollPage } from "./smooth";
 import Phone from "./Phone";
@@ -14,7 +15,7 @@ function PageHead({ title, children, crew }: { title: string; children: ReactNod
     <header className="head">
       <h1>{title}</h1>
       <p>{children}</p>
-      {crew && <Crew names={crew} />}
+      {crew && <Crew names={crew} onIsle />}
     </header>
   );
 }
@@ -134,8 +135,13 @@ export function Research() {
 export function Missing() {
   return (
     <>
-      <PageHead title="Page not found" crew={["capture"]}>That page has moved or never existed.</PageHead>
-      <section className="wrap"><Link href="/" className="btn">Back to the home page</Link></section>
+      <header className="lost">
+        <h1>You found an empty island</h1>
+        <p>That page has moved or never existed.</p>
+        <NoSky />
+        <span className="lost-isle"><Isle name="lost" trees={[["palm", 68, 27, 30]]} mascots={["capture"]} /></span>
+        <Link href="/" className="btn">Take me home</Link>
+      </header>
     </>
   );
 }
