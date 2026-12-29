@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, Check, X } from "lucide-react";
 import { Isle, NoSky, type Planting } from "./FarIslands";
@@ -55,6 +55,39 @@ function Offer() {
     return () => query.removeEventListener("change", change);
   }, []);
 
+  /* narrow or short screens: a card taller than the screen scrolls through, holds at its foot, and the next slides over it */
+  const deck = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = deck.current;
+    if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards = Array.from(box.children) as HTMLElement[];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const tops = cards.map((card) => card.getBoundingClientRect().top);
+      cards.forEach((card, i) => {
+        const hold = Math.min(84, window.innerHeight - card.offsetHeight - 12);
+        card.style.top = `${hold}px`;
+        /* how far the next card has come up over this one */
+        const covered = i + 1 < cards.length ? Math.min(1, Math.max(0, (window.innerHeight - tops[i + 1]) / (window.innerHeight * 0.85))) : 0;
+        card.style.scale = String(1 - covered * 0.1);
+        card.style.filter = covered ? `brightness(${1 - covered * 0.22})` : "";
+      });
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const sized = new ResizeObserver(schedule);
+    cards.forEach((card) => sized.observe(card));
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      sized.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [stacked]);
+
   const cards = OFFER.map((service, i) => {
     const name = `sv-svc sv-${service.tone}${i % 2 ? " is-flip" : ""}`;
     const body = (
@@ -77,7 +110,7 @@ function Offer() {
       : <article key={service.name} className={name}>{body}</article>;
   });
 
-  if (!stacked) return <>{cards}</>;
+  if (!stacked) return <div className="svc-deck" ref={deck}>{cards}</div>;
   return (
     <ScrollStack useWindowScroll smoothScroll={false} stackPosition={88} itemStackDistance={18} itemDistance={120} baseScale={0.9} itemScale={0.03} dimAmount={0.1} holdDistance={120} className="svc-stack">
       {cards}
